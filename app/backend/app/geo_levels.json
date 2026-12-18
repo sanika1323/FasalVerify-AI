@@ -1,0 +1,15 @@
+{
+  "_comment": "How administrative levels are named per country. Keys are ISO 3166-1 alpha-2 codes (lower case). 'osm_admin_level' maps OpenStreetMap admin_level values to FasalVerify levels; 'nominatim_addresstype' maps Nominatim address types. 'children' says which admin_level (or place type) lists the next level down. Edit this file to support more countries; no country is required.",
+  "default": {
+    "labels": { "country": "Country", "state": "State / Province", "district": "District", "subdistrict": "Sub-district", "village": "Locality" },
+    "osm_admin_level": { "2": "country", "4": "state", "5": "district", "6": "district", "7": "subdistrict", "8": "subdistrict" },
+    "nominatim_addresstype": { "country": "country", "state": "state", "province": "state", "region": "state", "state_district": "district", "county": "district", "municipality": "subdistrict", "city": "village", "town": "village", "village": "village", "hamlet": "village", "suburb": "village" },
+    "children": { "country": { "admin_level": 4 }, "state": { "admin_level": 6 }, "district": { "admin_level": 8 }, "subdistrict": { "place": "village|town|hamlet" } }
+  },
+  "in": {
+    "labels": { "country": "Country", "state": "State / UT", "district": "District", "subdistrict": "Taluka / Tehsil", "village": "Village" },
+    "osm_admin_level": { "2": "country", "4": "state", "5": "district", "6": "subdistrict" },
+    "nominatim_addresstype": { "country": "country", "state": "state", "state_district": "district", "county": "subdistrict", "city": "village", "town": "village", "village": "village", "hamlet": "village", "suburb": "village" },
+    "children": { "country": { "admin_level": 4 }, "state": { "admin_level": 5 }, "district": { "admin_level": 6 }, "subdistrict": { "place": "village|town|hamlet" } }
+  }
+}

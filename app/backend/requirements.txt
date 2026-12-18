@@ -1,0 +1,12 @@
+# FasalVerify AI backend: Phase 1 runtime dependencies
+starlette>=0.47,<2
+uvicorn[standard]>=0.30
+pydantic>=2.7,<3
+python-multipart>=0.0.9
+
+# Production database driver (needed when FV_DATABASE_URL is postgresql://)
+psycopg[binary]>=3.2
+
+# Tests
+pytest>=8
+requests>=2.31

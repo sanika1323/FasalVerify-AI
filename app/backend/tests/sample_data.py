@@ -1,0 +1,302 @@
+"""TEST FIXTURE ONLY — generated sample data used by the automated test-suite.
+
+Never imported by the application. Deterministic data for exercising the legacy
+parcel / case / dashboard modules on a throw-away test database.
+
+Every generated row is flagged is_demo=1 and sourced 'DEMO-SYNTHETIC'. Talukas use real names with
+approximate centre coordinates; villages, parcels, DCS declarations, predictions and cases are synthetic.
+Nothing here is a real satellite observation, government record or validated AI prediction.
+"""
+from __future__ import annotations
+
+import math
+import random
+from datetime import date, datetime, timedelta, timezone
+
+from app import audit
+from app.db import db, dumps
+from app.security import hash_password
+from app.util import iso, new_id, now, now_iso
+
+DEMO_PASSWORD = "FasalVerify@2026"           # development only — documented in README
+DEMO_ADMIN_TOTP = "JBSWY3DPEHPK3PXPFASALV2D"  # development only — admin MFA secret (base32)
+DEMO_SOURCE = "SAMPLE-DATASET"
+
+DISTRICTS = {
+    "MH-NGP": ("Nagpur", "नागपूर", 21.15, 79.09, [
+        ("MH-NGP-HNG", "Hingna", "हिंगणा", 21.07, 78.96), ("MH-NGP-KTL", "Katol", "काटोल", 21.27, 78.58),
+        ("MH-NGP-SVN", "Savner", "सावनेर", 21.39, 78.92), ("MH-NGP-UMR", "Umred", "उमरेड", 20.85, 79.33),
+        ("MH-NGP-RMT", "Ramtek", "रामटेक", 21.40, 79.33)]),
+    "MH-AMR": ("Amravati", "अमरावती", 20.93, 77.75, [
+        ("MH-AMR-MRS", "Morshi", "मोर्शी", 21.34, 78.01), ("MH-AMR-WRD", "Warud", "वरूड", 21.47, 78.27),
+        ("MH-AMR-ACH", "Achalpur", "अचलपूर", 21.26, 77.51), ("MH-AMR-DRY", "Daryapur", "दर्यापूर", 20.93, 77.32),
+        ("MH-AMR-BTK", "Bhatkuli", "भातकुली", 20.95, 77.62)]),
+}
+VILLAGE_ROOTS = [("Pimpalgaon", "पिंपळगाव"), ("Wadgaon", "वडगाव"), ("Borgaon", "बोरगाव"), ("Shivni", "शिवणी"),
+                 ("Dhanora", "धानोरा"), ("Khairi", "खैरी"), ("Mahalgaon", "महालगाव"), ("Takli", "टाकळी")]
+SEASONS = [("KH-2025", "Kharif 2025", "kharif", "2025-06-01", "2025-10-31", 0),
+           ("RB-2025", "Rabi 2025–26", "rabi", "2025-11-01", "2026-03-31", 0),
+           ("KH-2026", "Kharif 2026", "kharif", "2026-06-01", "2026-10-31", 1)]
+CROPS = [("soybean", "Soybean", "सोयाबीन", "#D7A94D", 1), ("cotton", "Cotton", "कापूस", "#9B8AFB", 1),
+         ("tur", "Pigeon pea (Tur)", "तूर", "#37C9E8", 1), ("other", "Other / fallow", "इतर", "#777F8C", 1),
+         ("wheat", "Wheat", "गहू", "#6558F5", 0), ("gram", "Gram (Chana)", "हरभरा", "#E08A6B", 0)]
+ALIASES = {"soybean": ["Soybean", "Soyabean", "सोयाबीन", "SOYA"], "cotton": ["Cotton", "Kapus", "कापूस"],
+           "tur": ["Tur", "Arhar", "Pigeon pea", "तूर"], "other": ["Other", "Fallow", "Padit"], "wheat": ["Wheat", "गहू"], "gram": ["Gram", "Chana", "हरभरा"]}
+
+USERS = [
+    ("admin@fasalverify.demo", "Aarti Deshpande", "State Programme Administrator", "state_admin", [("state", "MH")], True),
+    ("officer.amravati@fasalverify.demo", "Rahul Ingole", "District Agriculture Officer, Amravati", "district_officer", [("district", "MH-AMR")], False),
+    ("officer.nagpur@fasalverify.demo", "Sneha Wankhede", "District Agriculture Officer, Nagpur", "district_officer", [("district", "MH-NGP")], False),
+    ("talathi.morshi@fasalverify.demo", "Ganesh Thakare", "Talathi, Morshi", "talathi", [("taluka", "MH-AMR-MRS")], False),
+    ("talathi.hingna@fasalverify.demo", "Priya Bawane", "Talathi, Hingna", "talathi", [("taluka", "MH-NGP-HNG")], False),
+    ("auditor@fasalverify.demo", "Meera Kulkarni", "Independent Auditor", "auditor", [("state", "MH")], False),
+    ("ml.lead@fasalverify.demo", "Kunal Joshi", "ML Lead", "ml_lead", [("state", "MH")], False),
+    ("product.owner@fasalverify.demo", "Nikhil Patil", "Product Owner", "product_owner", [("state", "MH")], False),
+]
+
+
+def _dt(d: str, add_days: float = 0) -> datetime:
+    return datetime.fromisoformat(d).replace(tzinfo=timezone.utc) + timedelta(days=add_days)
+
+
+def _square(lat: float, lon: float, size_deg: float, rng: random.Random) -> dict:
+    j = size_deg * 0.12
+    h = size_deg / 2
+    pts = [(lon - h + rng.uniform(-j, j), lat - h + rng.uniform(-j, j)), (lon + h + rng.uniform(-j, j), lat - h + rng.uniform(-j, j)),
+           (lon + h + rng.uniform(-j, j), lat + h + rng.uniform(-j, j)), (lon - h + rng.uniform(-j, j), lat + h + rng.uniform(-j, j))]
+    pts.append(pts[0])
+    return {"type": "Polygon", "coordinates": [[[round(x, 6), round(y, 6)] for x, y in pts]]}
+
+
+def _probs(rng: random.Random, top: str, p_top: float, crops=("soybean", "cotton", "tur", "other")) -> dict:
+    rest = [c for c in crops if c != top]
+    w = [rng.random() + 0.05 for _ in rest]
+    s = sum(w)
+    out = {top: round(p_top, 3)}
+    for c, wi in zip(rest, w):
+        out[c] = round((1 - p_top) * wi / s, 3)
+    return out
+
+
+def seed_test_reference() -> None:
+    db.insert("data_sources", {"id": "ds_demo", "name": "Test sample dataset", "kind": "demo", "status": "demo", "config": "{}",
+                               "provenance": "Generated by the test-suite", "last_success_at": now_iso(), "last_attempt_at": now_iso(), "last_error": None})
+    for code, name, mr, color, scope in CROPS:
+        db.insert("crops", {"code": code, "name": name, "name_mr": mr, "color": color, "in_model_scope": scope})
+        for a in ALIASES[code]:
+            db.insert("crop_catalog", {"alias": a.lower(), "crop_code": code})
+    for s in SEASONS:
+        db.insert("seasons", dict(zip(["code", "name", "kind", "start_date", "end_date", "is_current"], s)))
+
+
+def seed_demo() -> dict:
+    seed_test_reference()
+    rng = random.Random(20261218)
+    created = now_iso()
+    org_id = "org_demo"
+    db.insert("organisations", {"id": org_id, "name": "Maharashtra Pilot Organisation",
+                                "department": "Agriculture", "state_code": "MH", "created_at": created})
+    db.insert("states", {"code": "MH", "name": "Maharashtra", "name_mr": "महाराष्ट्र"})
+
+    villages = []
+    for dcode, (dname, dmr, dlat, dlon, tks) in DISTRICTS.items():
+        db.insert("districts", {"code": dcode, "state_code": "MH", "name": dname, "name_mr": dmr, "lat": dlat, "lon": dlon})
+        for tcode, tname, tmr, tlat, tlon in tks:
+            db.insert("talukas", {"code": tcode, "district_code": dcode, "name": tname, "name_mr": tmr, "lat": tlat, "lon": tlon})
+            roots = rng.sample(VILLAGE_ROOTS, 4)
+            for k, (vn, vmr) in enumerate(roots):
+                ang = k * math.pi / 2 + rng.uniform(-0.4, 0.4)
+                vlat, vlon = tlat + 0.05 * math.sin(ang), tlon + 0.05 * math.cos(ang)
+                vcode = f"{tcode}-V{k + 1:02d}"
+                db.insert("villages", {"code": vcode, "taluka_code": tcode, "name": vn, "name_mr": vmr,
+                                       "lat": round(vlat, 5), "lon": round(vlon, 5), "is_demo": 1})
+                villages.append((vcode, vlat, vlon, dcode, tcode))
+
+    # ---- users
+    user_ids = {}
+    pw = hash_password(DEMO_PASSWORD)
+    for email, name, desig, role, juris, mfa in USERS:
+        uid = new_id("usr")
+        user_ids[email] = uid
+        db.insert("users", {"id": uid, "organisation_id": org_id, "email": email, "full_name": name, "designation": desig, "phone": None,
+                            "password_hash": pw, "status": "active", "mfa_enabled": 1 if mfa else 0, "mfa_secret": DEMO_ADMIN_TOTP if mfa else None,
+                            "failed_logins": 0, "locked_until": None, "last_login_at": None, "onboarding_completed": 0,
+                            "preferences": dumps({"theme": "light", "language": "en", "season": "KH-2026"}), "created_at": created, "updated_at": created})
+        db.insert("user_roles", {"user_id": uid, "role_id": role})
+        for lvl, code in juris:
+            db.insert("user_jurisdictions", {"user_id": uid, "level": lvl, "code": code})
+
+    # ---- model version (demo, not validated)
+    mv = "mdl_demo_rf_010"
+    db.insert("model_versions", {"id": mv, "name": "fv-crop-classifier", "version": "0.1.0-pilot", "task": "crop_classification",
+                                 "validation_status": "not_validated", "deployment_status": "draft",
+                                 "training_dataset_ref": "none — not yet trained on labelled field data", "metrics": dumps({}), "is_demo": 1, "created_at": created})
+
+    # ---- parcels, boundaries, DCS, predictions
+    parcels, bounds, dcs, preds = [], [], [], []
+    crop_w = [("soybean", .48), ("cotton", .32), ("tur", .12), ("other", .08)]
+    rabi_w = [("wheat", .45), ("gram", .40), ("other", .15)]
+    pick = lambda w: rng.choices([c for c, _ in w], [p for _, p in w])[0]
+    parcel_rows = []
+    for vcode, vlat, vlon, dcode, tcode in villages:
+        n = rng.randint(38, 52)
+        cols = 8
+        for k in range(n):
+            area = round(max(0.12, rng.lognormvariate(0.2, 0.55)), 2)
+            size_deg = math.sqrt(area * 10000) / 111000
+            r_, c_ = divmod(k, cols)
+            lat = vlat + (r_ - 3) * 0.0016 + rng.uniform(-0.0002, 0.0002)
+            lon = vlon + (c_ - 4) * 0.0017 + rng.uniform(-0.0002, 0.0002)
+            pid = new_id("prc")
+            code = f"{vcode}/{100 + k}"
+            parcels.append({"id": pid, "parcel_code": code, "village_code": vcode, "area_ha": area, "centroid_lat": round(lat, 6),
+                            "centroid_lon": round(lon, 6), "eligibility": "too_small" if area < 0.25 else "eligible",
+                            "source": DEMO_SOURCE, "is_demo": 1, "created_at": created})
+            bounds.append({"id": new_id("bnd"), "parcel_id": pid, "geojson": dumps(_square(lat, lon, min(size_deg, 0.0014), rng)),
+                           "valid_from": "2025-01-01", "valid_to": None, "source": DEMO_SOURCE})
+            parcel_rows.append((pid, area, dcode, vcode))
+    db.insert_many("parcels", parcels)
+    db.insert_many("parcel_boundaries", bounds)
+
+    outcome_w = [("consistent", .66), ("potential_discrepancy", .10), ("inconclusive", .11), ("insufficient_evidence", .07)]
+    case_rows, assignments = [], []
+    talathi_by_taluka = {"MH-AMR-MRS": user_ids["talathi.morshi@fasalverify.demo"], "MH-NGP-HNG": user_ids["talathi.hingna@fasalverify.demo"]}
+    case_n = 0
+    for season, sdate in (("KH-2025", "2025-06-01"), ("RB-2025", "2025-11-01"), ("KH-2026", "2026-06-01")):
+        for pid, area, dcode, vcode in parcel_rows:
+            if season == "RB-2025" and rng.random() < 0.55:
+                continue  # many Kharif parcels are not cropped in Rabi
+            declared = pick(rabi_w if season == "RB-2025" else crop_w)
+            raw = rng.choice(ALIASES[declared])
+            did = new_id("dcs")
+            rec_on = iso(_dt(sdate, rng.uniform(30, 75)))
+            dcs.append({"id": did, "parcel_id": pid, "season_code": season, "declared_crop_raw": raw, "declared_crop": declared,
+                        "declared_area_ha": area, "recorded_on": rec_on, "source_ref": f"SMP/{season}/{pid[-6:]}", "is_demo": 1, "imported_at": created})
+            if season == "RB-2025":
+                continue  # Phase 1 demo model covers Kharif only
+            if area < 0.25:
+                outcome, pred, probs, conf, q = "not_assessable", None, {}, None, None
+            else:
+                outcome = pick(outcome_w)
+                q = round(rng.uniform(0.55, 0.98), 2)
+                if outcome == "consistent":
+                    pred, conf = declared, rng.uniform(0.72, 0.97)
+                elif outcome == "potential_discrepancy":
+                    pred = rng.choice([c for c in ("soybean", "cotton", "tur", "other") if c != declared])
+                    conf = rng.uniform(0.66, 0.93)
+                elif outcome == "inconclusive":
+                    pred, conf = rng.choice(["soybean", "cotton", "tur"]), rng.uniform(0.42, 0.58)
+                else:
+                    pred, conf, q = None, rng.uniform(0.3, 0.5), round(rng.uniform(0.2, 0.45), 2)
+                probs = _probs(rng, pred or declared, conf)
+                conf = round(conf, 3)
+            prid = new_id("prd")
+            preds.append({"id": prid, "parcel_id": pid, "season_code": season, "model_version_id": mv, "predicted_crop": pred,
+                          "class_probs": dumps(probs), "confidence": conf, "quality_factor": q, "outcome": outcome, "is_demo": 1,
+                          "created_at": iso(_dt(sdate, 140))})
+            if outcome == "potential_discrepancy":
+                case_n += 1
+                risk = round((1 - probs.get(declared, 0)) * q * (1 + 0.15 * min(area / 1.5, 2)), 3)
+                priority = "high" if risk >= 0.7 else "medium" if risk >= 0.5 else "low"
+                if season == "KH-2025":
+                    status = rng.choices(["closed_confirmed", "closed_discrepancy", "closed_inconclusive"], [.45, .40, .15])[0]
+                else:
+                    status = rng.choices(["generated", "pending_approval", "assigned", "in_field", "submitted"], [.18, .26, .28, .16, .12])[0]
+                tal = talathi_by_taluka.get(vcode.rsplit("-V", 1)[0])
+                cid = new_id("case")
+                created_case = iso(_dt(sdate, 145 + rng.uniform(0, 20)))
+                case_rows.append({"id": cid, "case_ref": f"FV-{season[:2]}{season[-2:]}-{case_n:05d}", "parcel_id": pid, "season_code": season,
+                                  "prediction_id": prid, "dcs_record_id": did, "priority": priority, "risk_score": risk, "status": status,
+                                  "assigned_to": tal if status in ("assigned", "in_field", "submitted") or status.startswith("closed") else None,
+                                  "is_demo": 1, "created_at": created_case, "updated_at": iso(_dt(created_case[:10], rng.uniform(1, 12)))})
+                if tal and status in ("assigned", "in_field", "submitted"):
+                    assignments.append({"id": new_id("fa"), "case_id": cid, "parcel_id": pid, "assignee_id": tal,
+                                        "status": {"assigned": "assigned", "in_field": "in_progress", "submitted": "submitted"}[status],
+                                        "due_at": iso(now() + timedelta(days=rng.randint(-3, 10))), "is_qa_sample": 0, "is_demo": 1, "created_at": created_case})
+    db.insert_many("dcs_records", dcs)
+    db.insert_many("crop_predictions", preds)
+    db.insert_many("verification_cases", case_rows)
+    # QA-sample assignments (random parcels checked regardless of model output)
+    for tcode, tal in talathi_by_taluka.items():
+        pool = [p for p in parcel_rows if p[3].startswith(tcode)]
+        for pid, *_ in rng.sample(pool, 6):
+            assignments.append({"id": new_id("fa"), "case_id": None, "parcel_id": pid, "assignee_id": tal, "status": "assigned",
+                                "due_at": iso(now() + timedelta(days=rng.randint(2, 14))), "is_qa_sample": 1, "is_demo": 1, "created_at": created})
+    db.insert_many("field_assignments", assignments)
+
+    # ---- satellite scenes (demo catalogue entries, not real acquisitions)
+    scenes = []
+    for season, sdate, edate in (("KH-2025", "2025-06-01", "2025-10-31"), ("KH-2026", "2026-06-01", "2026-10-31")):
+        for dcode in DISTRICTS:
+            d = _dt(sdate)
+            while d <= _dt(edate):
+                st = "processed" if rng.random() > 0.04 else "failed"
+                scenes.append({"id": new_id("scn"), "platform": "sentinel-1", "product_id": f"SMP_S1_IW_GRDH_{d:%Y%m%d}_{dcode[-3:]}",
+                               "acquired_at": iso(d), "cloud_pct": None, "district_code": dcode, "status": st, "is_demo": 1})
+                d += timedelta(days=12)
+            d = _dt(sdate, 2)
+            while d <= _dt(edate):
+                monsoon = d.month in (6, 7, 8, 9)
+                cloud = round(min(100, max(0, rng.gauss(78 if monsoon else 22, 18))), 1)
+                scenes.append({"id": new_id("scn"), "platform": "sentinel-2", "product_id": f"SMP_S2_MSIL2A_{d:%Y%m%d}_{dcode[-3:]}",
+                               "acquired_at": iso(d), "cloud_pct": cloud, "district_code": dcode, "status": "processed" if cloud < 60 else "available",
+                               "is_demo": 1})
+                d += timedelta(days=5)
+    db.insert_many("satellite_scenes", scenes)
+
+    # ---- ingestion jobs, agent runs, approvals
+    jobs = []
+    for k in range(14):
+        st = rng.choices(["succeeded", "failed", "running", "queued"], [.75, .1, .1, .05])[0]
+        t0 = now() - timedelta(hours=k * 7 + rng.uniform(0, 3))
+        jobs.append({"id": new_id("job"), "data_source_id": rng.choice(["ds_demo"]), "kind": rng.choice(["scene_ingest", "parcel_features", "batch_inference", "dcs_import"]),
+                     "status": st, "detail": dumps({"note": "sample job record", "records": rng.randint(200, 4000)}),
+                     "started_at": iso(t0), "finished_at": iso(t0 + timedelta(minutes=rng.randint(3, 60))) if st in ("succeeded", "failed") else None, "is_demo": 1})
+    db.insert_many("ingestion_jobs", jobs)
+    runs = []
+    agents = ["Supervisor", "Data Quality", "Crop Intelligence", "DCS Reconciliation", "Field Investigation", "Reporting"]
+    open_cases = [c for c in case_rows if c["season_code"] == "KH-2026"]
+    for k in range(40):
+        st = rng.choices(["succeeded", "failed", "running", "awaiting_approval"], [.72, .06, .08, .14])[0]
+        t0 = now() - timedelta(minutes=k * 47 + rng.uniform(0, 30))
+        dur = rng.randint(800, 42000)
+        c = rng.choice(open_cases) if open_cases else None
+        runs.append({"id": new_id("run"), "workflow": "case_investigation" if k % 5 else "district_report", "agent": rng.choice(agents),
+                     "status": st, "trace_id": new_id("trc"), "case_id": c["id"] if c else None,
+                     "summary": "Sample run record — no LLM endpoint is configured.", "started_at": iso(t0),
+                     "finished_at": iso(t0 + timedelta(milliseconds=dur)) if st in ("succeeded", "failed") else None,
+                     "duration_ms": dur if st in ("succeeded", "failed") else None, "is_demo": 1})
+    db.insert_many("agent_runs", runs)
+    approvals = []
+    for c in [c for c in case_rows if c["status"] == "pending_approval"][:40]:
+        dcode = "MH-AMR" if "-AMR-" in [p for p in parcel_rows if p[0] == c["parcel_id"]][0][3] else "MH-NGP"
+        approvals.append({"id": new_id("apr"), "kind": "worklist", "subject_ref": c["id"], "title": f"Approve field verification for {c['case_ref']}",
+                          "requested_by": None, "approver_role": "district_officer", "status": "pending", "district_code": dcode, "is_demo": 1,
+                          "created_at": c["created_at"], "decided_at": None, "decided_by": None})
+    approvals.append({"id": new_id("apr"), "kind": "model_promotion", "subject_ref": mv, "title": "Promote fv-crop-classifier 0.1.0-pilot to shadow",
+                      "requested_by": user_ids["ml.lead@fasalverify.demo"], "approver_role": "product_owner", "status": "pending", "district_code": None,
+                      "is_demo": 1, "created_at": now_iso(), "decided_at": None, "decided_by": None})
+    db.insert_many("approvals", approvals)
+    db.insert("datasets", {"id": "dset_demo_v1", "data_source_id": "ds_demo", "name": "Pilot sample dataset", "version": "v1",
+                           "season_code": "KH-2026", "record_count": len(parcels), "is_demo": 1, "created_at": created})
+
+    # ---- notifications
+    notes = []
+    for email, uid in user_ids.items():
+        base = [("pipeline", "Sample data loaded", "A generated sample dataset is active. Live government sources are not connected yet.", "/settings/data-sources", "info"),
+                ("data", "Sentinel integration not configured", "Configure Copernicus credentials to ingest real Sentinel-1/2 scenes.", "/admin/system-health", "warning")]
+        if "officer" in email:
+            base.append(("approval", "Worklist drafts awaiting your approval", "Field-verification drafts are waiting in your approval queue.", "/verification/cases?status=pending_approval", "action"))
+        if "talathi" in email:
+            base.append(("assignment", "New parcels assigned to you", "You have new field verification assignments, including random QA-sample parcels.", "/verification/field", "action"))
+        if email in ("product.owner@fasalverify.demo", "admin@fasalverify.demo"):
+            base.append(("model", "Model promotion requested", "fv-crop-classifier 0.1.0-pilot awaits second approval. It is NOT validated.", "/trust/model-approvals", "action"))
+        for i, (kind, title, body, link, sev) in enumerate(base):
+            notes.append({"id": new_id("ntf"), "user_id": uid, "kind": kind, "title": title, "body": body, "link": link, "severity": sev,
+                          "read_at": None, "created_at": iso(now() - timedelta(hours=i * 3 + 1))})
+    db.insert_many("notifications", notes)
+
+    from app.services.workspaces import seed_templates
+    seed_templates()
+    audit.record("system.seed_demo", "data", actor_email="system", detail={"parcels": len(parcels), "cases": len(case_rows), "label": DEMO_SOURCE})
+    return {"parcels": len(parcels), "dcs_records": len(dcs), "predictions": len(preds), "cases": len(case_rows), "scenes": len(scenes)}

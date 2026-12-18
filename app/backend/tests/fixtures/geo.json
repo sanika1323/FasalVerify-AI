@@ -1,0 +1,352 @@
+{
+ "_note": "TEST FIXTURE ONLY - simplified squares used by the automated tests; not real boundaries.",
+ "areas": [
+  {
+   "id": "fx:IN",
+   "name": "India",
+   "level": "country",
+   "country_code": "in",
+   "parent_id": null,
+   "parents": [],
+   "bbox": [
+    71.0,
+    14.0,
+    87.0,
+    30.0
+   ],
+   "center": {
+    "lat": 22.0,
+    "lon": 79.0
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       71.0,
+       14.0
+      ],
+      [
+       87.0,
+       14.0
+      ],
+      [
+       87.0,
+       30.0
+      ],
+      [
+       71.0,
+       30.0
+      ],
+      [
+       71.0,
+       14.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:MH",
+   "name": "Maharashtra",
+   "level": "state",
+   "country_code": "in",
+   "parent_id": "fx:IN",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    }
+   ],
+   "bbox": [
+    73.5,
+    16.5,
+    79.5,
+    22.5
+   ],
+   "center": {
+    "lat": 19.5,
+    "lon": 76.5
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       73.5,
+       16.5
+      ],
+      [
+       79.5,
+       16.5
+      ],
+      [
+       79.5,
+       22.5
+      ],
+      [
+       73.5,
+       22.5
+      ],
+      [
+       73.5,
+       16.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:KA",
+   "name": "Karnataka",
+   "level": "state",
+   "country_code": "in",
+   "parent_id": "fx:IN",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    }
+   ],
+   "bbox": [
+    73.5,
+    12.0,
+    78.5,
+    17.0
+   ],
+   "center": {
+    "lat": 14.5,
+    "lon": 76.0
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       73.5,
+       12.0
+      ],
+      [
+       78.5,
+       12.0
+      ],
+      [
+       78.5,
+       17.0
+      ],
+      [
+       73.5,
+       17.0
+      ],
+      [
+       73.5,
+       12.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:NGP",
+   "name": "Nagpur",
+   "level": "district",
+   "country_code": "in",
+   "parent_id": "fx:MH",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    },
+    {
+     "name": "Maharashtra",
+     "level": "state"
+    }
+   ],
+   "bbox": [
+    78.5,
+    20.5,
+    79.69999999999999,
+    21.700000000000003
+   ],
+   "center": {
+    "lat": 21.1,
+    "lon": 79.1
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.5,
+       20.5
+      ],
+      [
+       79.69999999999999,
+       20.5
+      ],
+      [
+       79.69999999999999,
+       21.700000000000003
+      ],
+      [
+       78.5,
+       21.700000000000003
+      ],
+      [
+       78.5,
+       20.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:AMR",
+   "name": "Amravati",
+   "level": "district",
+   "country_code": "in",
+   "parent_id": "fx:MH",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    },
+    {
+     "name": "Maharashtra",
+     "level": "state"
+    }
+   ],
+   "bbox": [
+    77.10000000000001,
+    20.299999999999997,
+    78.3,
+    21.5
+   ],
+   "center": {
+    "lat": 20.9,
+    "lon": 77.7
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.10000000000001,
+       20.299999999999997
+      ],
+      [
+       78.3,
+       20.299999999999997
+      ],
+      [
+       78.3,
+       21.5
+      ],
+      [
+       77.10000000000001,
+       21.5
+      ],
+      [
+       77.10000000000001,
+       20.299999999999997
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:HNG",
+   "name": "Hingna",
+   "level": "subdistrict",
+   "country_code": "in",
+   "parent_id": "fx:NGP",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    },
+    {
+     "name": "Maharashtra",
+     "level": "state"
+    },
+    {
+     "name": "Nagpur",
+     "level": "district"
+    }
+   ],
+   "bbox": [
+    78.83,
+    20.959999999999997,
+    79.07000000000001,
+    21.2
+   ],
+   "center": {
+    "lat": 21.08,
+    "lon": 78.95
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.83,
+       20.959999999999997
+      ],
+      [
+       79.07000000000001,
+       20.959999999999997
+      ],
+      [
+       79.07000000000001,
+       21.2
+      ],
+      [
+       78.83,
+       21.2
+      ],
+      [
+       78.83,
+       20.959999999999997
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fx:WDG",
+   "name": "Wanadongri",
+   "level": "village",
+   "country_code": "in",
+   "parent_id": "fx:HNG",
+   "parents": [
+    {
+     "name": "India",
+     "level": "country"
+    },
+    {
+     "name": "Maharashtra",
+     "level": "state"
+    },
+    {
+     "name": "Nagpur",
+     "level": "district"
+    },
+    {
+     "name": "Hingna",
+     "level": "subdistrict"
+    }
+   ],
+   "bbox": [
+    78.97999999999999,
+    21.08,
+    79.0,
+    21.1
+   ],
+   "center": {
+    "lat": 21.09,
+    "lon": 78.99
+   },
+   "geometry": null
+  }
+ ]
+}
