@@ -7,8 +7,9 @@ export type Member = { user_id: string; full_name: string; email: string; role: 
 export type Workspace = {
   id: string; name: string; description?: string | null; purpose?: string | null; icon?: string | null; scope_mode: 'single' | 'multi';
   season_kind?: string | null; season_label?: string | null; season_year?: number | null; period_start?: string | null; period_end?: string | null;
-  status: 'active' | 'archived'; created_at: string; updated_at: string; archived_at?: string | null; my_role: string; my_role_label: string;
+  status: 'active' | 'draft' | 'archived'; created_at: string; updated_at: string; archived_at?: string | null; my_role: string; my_role_label: string;
   my_function?: string | null; geographies: Area[]; bbox?: number[] | null; map_state: { camera?: any; selected_area_id?: string | null };
+  coverage?: { countries: string[]; states: string[]; districts: string[]; areas: string[] }; zone_count?: number; dataset_count?: number;
   member_count: number; can_manage: boolean; can_edit_map: boolean; is_owner: boolean; members?: Member[]; last_opened_at?: string | null;
 };
 export type GeoConfig = { roles: { id: string; name: string }[]; seasons: { id: string; name: string }[]; attribution: string; provider: string };
@@ -22,7 +23,7 @@ export function setActive(id: string | null) {
 
 export const listKey = (status = 'active') => `ws:list:${status}`;
 export const loadList = (status = 'active') => api<{ items: Workspace[] }>(`/workspaces?status=${status}`);
-export const refreshWorkspaces = async () => { invalidate('ws:'); await fetchQuery(listKey(), () => loadList()); };
+export const refreshWorkspaces = async () => { invalidate('ws:'); invalidate('hub:'); await fetchQuery(listKey(), () => loadList()); };
 
 const areaCache = new Map<string, Promise<Area>>();
 export function getArea(id: string): Promise<Area> {

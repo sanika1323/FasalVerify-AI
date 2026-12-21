@@ -33,6 +33,43 @@ macOS/Linux: `sh scripts/run-dev.sh`.
 
 ---
 
+## What Phase 1 · Workspace Hub adds
+
+**Application shell (light theme by default)**
+- Light design system: background `#F4F7FB`, white surfaces, navy sidebar `#142B50`, primary blue `#2864DC`, cyan `#24B9D0`, AI indigo `#7167D9`. Dark theme still available.
+- **Collapsible navy sidebar** in four groups: Workspace, Data Intelligence, Verification, Governance, plus Administration for admins. Collapsed, it shows icons with tooltips. The footer shows your name, role and organisation, with Profile and Logout.
+- **Header:** breadcrumb (Home / page), search (Ctrl/⌘ K), organisation, notifications, a **theme-settings gear** and the profile menu.
+  - The gear opens light/dark/system previews, ambient background effects, reduce motion and language.
+- **Effects:** animated aurora in the sidebar, flowing header line, drifting background glow, page transitions, count-up statistics, card spotlight and lift, boundary outlines that draw themselves.
+  - All effects switch off with *Reduce motion* or the operating-system setting.
+- Modules that aren't built yet (GIS Command Centre, Data Uploads, Dataset Registry, Satellite Observations, Crop Intelligence, DCS Verification, Investigation Cases, Reports, FasalAgent, FasalTrust) open a **"Coming soon" page** that says what they will do. They show no sample or simulated data.
+
+**After sign-in** you land on the **Earth Explorer**, now inside the shell.
+
+**Workspace Hub** (`/#/workspace-hub`)
+- Welcome header with **Create Workspace**.
+- Counts from the server: total, active, draft, archived.
+- Workspace cards showing:
+  - real boundary outline, status, country/state and districts, season and year, type;
+  - zones, datasets and members, last updated;
+  - **Open Workspace** (or **Continue setup** for drafts).
+- Card menu: **Edit**, **Duplicate**, **Archive/Restore**, **Delete**. Delete is for the owner, only for drafts or archived workspaces, and asks for confirmation.
+- Search, status tabs, state and season filters, and sort by recently modified or A–Z.
+- **Recent activity** from the audit trail ("You created …", with the time).
+- When you have no workspaces: *"Your intelligence journey starts here."* No workspace is ever created automatically.
+
+**My Workspaces** (`/#/workspaces`): the same cards, filters and sorting for all your workspaces.
+
+**Create Workspace in two steps**
+1. **Basic information:** name (required), description, season (Kharif / Rabi / Zaid / All Seasons), year, and type (single or multi region).
+   - **Save as draft** stores it without a geography.
+   - **Continue** opens step 2.
+2. **Geography on the globe:** pick real OpenStreetMap boundaries, then **Finish workspace** (it becomes active) or **Save draft**.
+
+Duplicate clicks are blocked, and errors appear next to the field they concern.
+
+**Old databases:** migration `0003` deactivates the old `@fasalverify.demo` sample accounts automatically. For a completely clean start, stop the app and delete `backend\data\fasalverify.db`.
+
 ## What Step 1 delivers
 
 **After sign-in: the Earth Explorer** (`/#/earth`)

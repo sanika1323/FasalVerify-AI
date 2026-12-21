@@ -28,7 +28,7 @@ export const useCan = () => { const u = app.use((s) => s.user); return (p: strin
 export function applyTheme(theme: AppState['theme']) {
   const resolved = theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
   document.documentElement.setAttribute('data-theme', resolved);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', resolved === 'light' ? '#F5F5F2' : '#17191F');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', resolved === 'light' ? '#F4F7FB' : '#17191F');
   localStorage.setItem('fv.theme', theme);
 }
 

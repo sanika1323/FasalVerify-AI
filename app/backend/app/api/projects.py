@@ -24,7 +24,7 @@ ROLES = {
 }
 MANAGE = {"owner", "admin"}
 EDIT_MAP = {"owner", "admin", "gis_analyst", "agri_officer", "data_analyst"}
-SEASONS = {"kharif": "Kharif", "rabi": "Rabi", "zaid": "Zaid / Summer", "annual": "Full year", "custom": "Custom period"}
+SEASONS = {"kharif": "Kharif", "rabi": "Rabi", "zaid": "Zaid / Summer", "annual": "All seasons", "custom": "Custom period"}
 RoleT = Literal["owner", "admin", "gis_analyst", "agri_officer", "field_officer", "data_analyst", "auditor"]
 MemberRoleT = Literal["admin", "gis_analyst", "agri_officer", "field_officer", "data_analyst", "auditor"]
 
@@ -82,7 +82,8 @@ class WorkspaceIn(BaseModel):
     purpose: Optional[str] = Field(default=None, max_length=200)
     icon: Optional[str] = Field(default=None, max_length=32)
     scope_mode: Literal["single", "multi"]
-    area_ids: list[str] = Field(min_length=1, max_length=25)
+    area_ids: list[str] = Field(default_factory=list, max_length=25)
+    draft: bool = False              # save basic information now, choose the geography later
     function: Optional[RoleT] = None
     season_kind: Optional[Literal["kharif", "rabi", "zaid", "annual", "custom"]] = None
     season_year: Optional[int] = Field(default=None, ge=2000, le=2100)
@@ -118,7 +119,27 @@ class MemberPatch(BaseModel):
 
 
 class ListQ(BaseModel):
-    status: Literal["active", "archived", "all"] = "active"
+    status: Literal["active", "draft", "archived", "all"] = "active"
+
+
+class ActivityQ(BaseModel):
+    limit: int = Field(default=20, ge=1, le=100)
+
+
+def _status(w: dict) -> str:
+    return "archived" if w["status"] == "archived" else "draft" if w.get("is_draft") else "active"
+
+
+def _coverage(areas: list[dict]) -> dict:
+    """Country / state / district names for the workspace's areas, from the areas themselves and their parents."""
+    out: dict[str, list[str]] = {"countries": [], "states": [], "districts": [], "areas": [a["name"] for a in areas]}
+    key = {"country": "countries", "state": "states", "district": "districts"}
+    for a in areas:
+        for item in [*a.get("parents", []), {"name": a["name"], "level": a["level"]}]:
+            k = key.get(item.get("level"))
+            if k and item["name"] not in out[k]:
+                out[k].append(item["name"])
+    return out
 
 
 def _membership(ctx: Ctx, wid: str) -> tuple[dict, dict]:
@@ -156,8 +177,9 @@ def _bbox_union(areas: list[dict]) -> list | None:
 def _payload(w: dict, m: dict, detail: bool = False) -> dict:
     areas = _areas_for(w["id"])
     out = {"id": w["id"], "name": w["name"], "description": w["description"], "purpose": w["purpose"], "icon": w["icon"], "scope_mode": w["scope_mode"],
+           "coverage": _coverage(areas), "zone_count": 0, "dataset_count": 0,   # zones and datasets arrive in later steps; none can exist yet
            "season_kind": w["season_kind"], "season_label": SEASONS.get(w["season_kind"] or "", None), "season_year": w["season_year"],
-           "period_start": w["period_start"], "period_end": w["period_end"], "status": w["status"], "created_at": w["created_at"],
+           "period_start": w["period_start"], "period_end": w["period_end"], "status": _status(w), "created_at": w["created_at"],
            "updated_at": w["updated_at"], "archived_at": w["archived_at"], "my_role": m["role"], "my_role_label": ROLES[m["role"]],
            "my_function": m["function"], "geographies": areas, "bbox": _bbox_union(areas), "map_state": loads(w["map_state"], {}),
            "member_count": db.scalar("SELECT COUNT(*) AS n FROM workspace_members WHERE workspace_id=:w", {"w": w["id"]}),
@@ -191,17 +213,39 @@ def _resolve_members(ctx: Ctx, members: list[MemberIn]) -> list[tuple[dict, str]
 @route("GET", "/workspaces", query=ListQ, tags=["workspaces"], summary="Workspaces I belong to")
 def list_workspaces(ctx: Ctx):
     st = ctx.query.status
+    cond = {"all": "", "active": " AND w.status='active' AND w.is_draft=0", "draft": " AND w.status='active' AND w.is_draft=1",
+            "archived": " AND w.status='archived'"}[st]
     rows = db.all("SELECT w.*, m.role AS m_role, m.function AS m_function, m.last_opened_at FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id "
-                  "WHERE m.user_id=:u" + ("" if st == "all" else " AND w.status=:s") +
-                  " ORDER BY COALESCE(m.last_opened_at, w.updated_at) DESC", {"u": ctx.user.id, "s": st})
-    return {"items": [_payload(r, {"role": r["m_role"], "function": r["m_function"]}) | {"last_opened_at": r["last_opened_at"]} for r in rows]}
+                  "WHERE m.user_id=:u" + cond + " ORDER BY COALESCE(m.last_opened_at, w.updated_at) DESC", {"u": ctx.user.id})
+    c = db.one("SELECT COUNT(*) AS total, SUM(CASE WHEN w.status='active' AND w.is_draft=0 THEN 1 ELSE 0 END) AS active, "
+               "SUM(CASE WHEN w.status='active' AND w.is_draft=1 THEN 1 ELSE 0 END) AS draft, SUM(CASE WHEN w.status='archived' THEN 1 ELSE 0 END) AS archived "
+               "FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id WHERE m.user_id=:u", {"u": ctx.user.id})
+    counts = {k: int(c[k] or 0) for k in ("total", "active", "draft", "archived")}
+    return {"items": [_payload(r, {"role": r["m_role"], "function": r["m_function"]}) | {"last_opened_at": r["last_opened_at"]} for r in rows], "counts": counts}
+
+
+@route("GET", "/activity/workspaces", query=ActivityQ, tags=["workspaces"], summary="Recent events across the workspaces I belong to")
+def my_workspace_activity(ctx: Ctx):
+    ids = [r["workspace_id"] for r in db.all("SELECT workspace_id FROM workspace_members WHERE user_id=:u", {"u": ctx.user.id})]
+    if not ids:
+        return {"items": []}
+    names = {r["id"]: r["name"] for r in db.all(f"SELECT id, name FROM workspaces WHERE id IN ({', '.join(f':w{i}' for i in range(len(ids)))})",
+                                                 {f"w{i}": v for i, v in enumerate(ids)})}
+    rows = db.all(f"SELECT a.ts, a.action, a.actor_email, a.entity_id, a.detail, u.full_name AS actor_name FROM audit_logs a "
+                  f"LEFT JOIN users u ON lower(u.email)=lower(a.actor_email) WHERE a.entity_type='workspace' AND a.entity_id IN "
+                  f"({', '.join(f':w{i}' for i in range(len(ids)))}) ORDER BY a.seq DESC LIMIT :lim",
+                  {**{f"w{i}": v for i, v in enumerate(ids)}, "lim": ctx.query.limit})
+    return {"items": [{"ts": r["ts"], "action": r["action"], "workspace_id": r["entity_id"], "workspace_name": names.get(r["entity_id"]),
+                       "actor_name": r["actor_name"] or r["actor_email"], "actor_email": r["actor_email"], "detail": loads(r["detail"], {})} for r in rows]}
 
 
 @route("POST", "/workspaces", body=WorkspaceIn, status=201, tags=["workspaces"], summary="Create a workspace (you become its owner)")
 def create_workspace(ctx: Ctx):
     b = ctx.body
     ids = list(dict.fromkeys(a.strip() for a in b.area_ids))
-    if b.scope_mode == "single" and len(ids) != 1:
+    if not ids and not b.draft:
+        raise ApiError(422, "validation_error", "Choose at least one area, or save the workspace as a draft.", [{"field": "area_ids", "message": "Choose at least one area."}])
+    if b.scope_mode == "single" and len(ids) > 1:
         raise ApiError(422, "validation_error", "A single-region workspace covers exactly one area.", [{"field": "area_ids", "message": "Choose one area, or switch to multi-region."}])
     if any(a.startswith("coord:") for a in ids):
         raise ApiError(422, "validation_error", "Choose administrative areas, not coordinates.", [{"field": "area_ids", "message": "Coordinates have no boundary."}])
@@ -217,7 +261,8 @@ def create_workspace(ctx: Ctx):
                                  "purpose": (b.purpose or "").strip() or None, "icon": b.icon, "scope_mode": b.scope_mode, "season_kind": b.season_kind,
                                  "season_year": b.season_year, "period_start": b.period_start.isoformat() if b.period_start else None,
                                  "period_end": b.period_end.isoformat() if b.period_end else None, "status": "active", "map_state": "{}", "preferences": "{}",
-                                 "created_by": ctx.user.id, "updated_by": ctx.user.id, "created_at": t, "updated_at": t, "archived_at": None})
+                                 "created_by": ctx.user.id, "updated_by": ctx.user.id, "created_at": t, "updated_at": t, "archived_at": None,
+                                 "is_draft": 1 if not ids else 0})
         db.insert("workspace_members", {"workspace_id": wid, "user_id": ctx.user.id, "role": "owner", "function": b.function, "added_by": ctx.user.id,
                                         "added_at": t, "last_opened_at": t})
         for a in areas:
@@ -225,7 +270,7 @@ def create_workspace(ctx: Ctx):
         for u, role in members:
             db.insert("workspace_members", {"workspace_id": wid, "user_id": u["id"], "role": role, "function": None, "added_by": ctx.user.id, "added_at": t, "last_opened_at": None})
     audit.record("workspace.created", "workspace", actor=ctx.user, entity_type="workspace", entity_id=wid, ip=ctx.ip,
-                 detail={"name": b.name.strip(), "areas": [a["id"] for a in areas], "members": [u["email"] for u, _ in members]})
+                 detail={"name": b.name.strip(), "areas": [a["id"] for a in areas], "members": [u["email"] for u, _ in members], "draft": not ids})
     w, m = _membership(ctx, wid)
     return _payload(w, m, detail=True)
 
@@ -243,6 +288,20 @@ def open_workspace(ctx: Ctx):
     db.execute("UPDATE workspace_members SET last_opened_at=:t WHERE workspace_id=:w AND user_id=:u",
                {"t": now().isoformat(timespec="microseconds"), "w": w["id"], "u": ctx.user.id})
     return {"ok": True}
+
+
+@route("POST", "/workspaces/{wid}/activate", tags=["workspaces"], summary="Finish a draft workspace once its geography is chosen")
+def activate_workspace(ctx: Ctx):
+    w, m = _membership(ctx, ctx.path["wid"])
+    _require(m, MANAGE, "complete this workspace")
+    if not w.get("is_draft"):
+        return _payload(w, m, detail=True)
+    if not db.scalar("SELECT COUNT(*) AS n FROM workspace_geographies WHERE workspace_id=:w", {"w": w["id"]}):
+        raise ApiError(422, "no_geography", "Choose at least one area before completing the workspace.")
+    db.execute("UPDATE workspaces SET is_draft=0, updated_at=:t, updated_by=:u WHERE id=:id", {"t": now_iso(), "u": ctx.user.id, "id": w["id"]})
+    audit.record("workspace.activated", "workspace", actor=ctx.user, entity_type="workspace", entity_id=w["id"], ip=ctx.ip, detail={"name": w["name"]})
+    w, m = _membership(ctx, w["id"])
+    return _payload(w, m, detail=True)
 
 
 @route("PATCH", "/workspaces/{wid}", body=WorkspacePatch, tags=["workspaces"], summary="Rename or edit a workspace")
@@ -308,11 +367,11 @@ def restore_workspace(ctx: Ctx):
     return {"ok": True}
 
 
-@route("DELETE", "/workspaces/{wid}", tags=["workspaces"], summary="Delete a workspace (owner only, archived first)")
+@route("DELETE", "/workspaces/{wid}", tags=["workspaces"], summary="Delete a workspace (owner only; drafts, or archived workspaces)")
 def delete_workspace(ctx: Ctx):
     w, m = _membership(ctx, ctx.path["wid"])
     _require(m, {"owner"}, "delete this workspace")
-    if w["status"] != "archived":
+    if w["status"] != "archived" and not w.get("is_draft"):
         raise ApiError(409, "not_archived", "Archive the workspace before deleting it.")
     with db.transaction():
         db.execute("DELETE FROM workspace_geographies WHERE workspace_id=:w", {"w": w["id"]})
@@ -334,7 +393,7 @@ def duplicate_workspace(ctx: Ctx):
     nid, t = new_id("wsp"), now_iso()
     with db.transaction():
         db.insert("workspaces", {**{k: w[k] for k in ("organisation_id", "description", "purpose", "icon", "scope_mode", "season_kind", "season_year",
-                                                       "period_start", "period_end", "map_state", "preferences")},
+                                                       "period_start", "period_end", "map_state", "preferences", "is_draft")},
                                  "id": nid, "name": name[:80], "status": "active", "created_by": ctx.user.id, "updated_by": ctx.user.id,
                                  "created_at": t, "updated_at": t, "archived_at": None})
         db.insert("workspace_members", {"workspace_id": nid, "user_id": ctx.user.id, "role": "owner", "function": m["function"], "added_by": ctx.user.id,
@@ -370,7 +429,7 @@ def remove_geography(ctx: Ctx):
     w, m = _membership(ctx, ctx.path["wid"])
     _require(m, MANAGE, "change the workspace's geography")
     n = db.scalar("SELECT COUNT(*) AS n FROM workspace_geographies WHERE workspace_id=:w", {"w": w["id"]})
-    if n <= 1:
+    if n <= 1 and not w.get("is_draft"):
         raise ApiError(409, "last_area", "A workspace needs at least one area.")
     db.execute("DELETE FROM workspace_geographies WHERE workspace_id=:w AND area_id=:a", {"w": w["id"], "a": ctx.path["area_id"]})
     audit.record("workspace.geography_removed", "workspace", actor=ctx.user, entity_type="workspace", entity_id=w["id"], ip=ctx.ip, detail={"area": ctx.path["area_id"]})
