@@ -18,7 +18,7 @@ Push-Location frontend; node build.mjs; Pop-Location
 
 Write-Host ""
 Write-Host "FasalVerify AI is starting at http://localhost:8000  (Ctrl+C to stop)"
-Write-Host "Demo sign-in: officer.amravati@fasalverify.demo / FasalVerify@2026"
+Write-Host "First account created becomes Platform Administrator."
 Push-Location backend
 & ..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 Pop-Location

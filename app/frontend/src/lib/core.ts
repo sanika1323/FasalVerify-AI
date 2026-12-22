@@ -53,6 +53,11 @@ export class ApiError extends Error {
 }
 let csrfToken = '';
 export const setCsrf = (t: string) => { csrfToken = t; };
+export const getCsrf = () => csrfToken;
+/** Active project: sent with every request so workspace-level data endpoints return that project's data only. */
+let projectScope = '';
+export const setProjectScope = (p: string | null) => { projectScope = p || ''; };
+export const getProjectScope = () => projectScope;
 const authListeners = new Set<() => void>();
 export const onUnauthenticated = (f: () => void) => { authListeners.add(f); return () => authListeners.delete(f); };
 
@@ -61,6 +66,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (method !== 'GET' && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+  if (projectScope) headers['X-Project-Id'] = projectScope;
   let res: Response;
   try {
     res = await fetch('/api/v1' + path, { method, headers, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined, credentials: 'same-origin', signal: opts.signal });

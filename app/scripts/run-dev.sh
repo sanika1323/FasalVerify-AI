@@ -7,5 +7,5 @@ cd "$(dirname "$0")/.."
 (cd frontend && npm install --no-audit --no-fund)
 (cd frontend && node build.mjs)
 echo "FasalVerify AI is starting at http://localhost:8000  (Ctrl+C to stop)"
-echo "Demo sign-in: officer.amravati@fasalverify.demo / FasalVerify@2026"
+echo "First account created becomes Platform Administrator."
 cd backend && ../.venv/bin/python -m uvicorn app.main:app --reload --port 8000

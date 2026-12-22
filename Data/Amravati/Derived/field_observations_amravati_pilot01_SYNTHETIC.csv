@@ -1,0 +1,296 @@
+observation_id,parcel_id,observed_crop,sown_status,growth_stage,observation_date,observer,longitude,latitude,data_status
+OBS-0001,AMR-P01-0004,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.636949,20.934772,SYNTHETIC field observation — for model-training tests only
+OBS-0002,AMR-P01-0005,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.654086,20.934587,SYNTHETIC field observation — for model-training tests only
+OBS-0003,AMR-P01-0009,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.616259,20.933622,SYNTHETIC field observation — for model-training tests only
+OBS-0004,AMR-P01-0011,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.618719,20.934192,SYNTHETIC field observation — for model-training tests only
+OBS-0005,AMR-P01-0015,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.623719,20.933986,SYNTHETIC field observation — for model-training tests only
+OBS-0006,AMR-P01-0016,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.625347,20.933792,SYNTHETIC field observation — for model-training tests only
+OBS-0007,AMR-P01-0018,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.627074,20.934489,SYNTHETIC field observation — for model-training tests only
+OBS-0008,AMR-P01-0019,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.627496,20.933644,SYNTHETIC field observation — for model-training tests only
+OBS-0009,AMR-P01-0022,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.631497,20.934278,SYNTHETIC field observation — for model-training tests only
+OBS-0010,AMR-P01-0025,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.635851,20.934192,SYNTHETIC field observation — for model-training tests only
+OBS-0011,AMR-P01-0026,Orange (orchard),Sown,Perennial,2026-11-24,Talathi (synthetic),77.636635,20.933536,SYNTHETIC field observation — for model-training tests only
+OBS-0012,AMR-P01-0030,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.643629,20.933826,SYNTHETIC field observation — for model-training tests only
+OBS-0013,AMR-P01-0032,Tur (Pigeon pea),Sown,Flowering,2026-11-24,Talathi (synthetic),77.64765,20.933625,SYNTHETIC field observation — for model-training tests only
+OBS-0014,AMR-P01-0034,Orange (orchard),Sown,Perennial,2026-11-28,Talathi (synthetic),77.649507,20.934394,SYNTHETIC field observation — for model-training tests only
+OBS-0015,AMR-P01-0037,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.653898,20.933559,SYNTHETIC field observation — for model-training tests only
+OBS-0016,AMR-P01-0039,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.616557,20.932939,SYNTHETIC field observation — for model-training tests only
+OBS-0017,AMR-P01-0043,Gram (Chana),Sown,Branching,2026-11-28,Talathi (synthetic),77.62055,20.933156,SYNTHETIC field observation — for model-training tests only
+OBS-0018,AMR-P01-0052,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.646663,20.933393,SYNTHETIC field observation — for model-training tests only
+OBS-0019,AMR-P01-0053,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.647507,20.932723,SYNTHETIC field observation — for model-training tests only
+OBS-0020,AMR-P01-0057,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.655867,20.933402,SYNTHETIC field observation — for model-training tests only
+OBS-0021,AMR-P01-0062,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.617574,20.931956,SYNTHETIC field observation — for model-training tests only
+OBS-0022,AMR-P01-0063,Gram (Chana),Sown,Vegetative,2026-11-28,Talathi (synthetic),77.619308,20.931648,SYNTHETIC field observation — for model-training tests only
+OBS-0023,AMR-P01-0066,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.623003,20.932435,SYNTHETIC field observation — for model-training tests only
+OBS-0024,AMR-P01-0072,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.63495,20.932422,SYNTHETIC field observation — for model-training tests only
+OBS-0025,AMR-P01-0081,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.653892,20.932001,SYNTHETIC field observation — for model-training tests only
+OBS-0026,AMR-P01-0082,Gram (Chana),Sown,Vegetative,2026-11-25,Talathi (synthetic),77.655843,20.932083,SYNTHETIC field observation — for model-training tests only
+OBS-0027,AMR-P01-0084,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.620786,20.931209,SYNTHETIC field observation — for model-training tests only
+OBS-0028,AMR-P01-0086,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.624322,20.931127,SYNTHETIC field observation — for model-training tests only
+OBS-0029,AMR-P01-0088,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.628313,20.930912,SYNTHETIC field observation — for model-training tests only
+OBS-0030,AMR-P01-0090,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.630842,20.930667,SYNTHETIC field observation — for model-training tests only
+OBS-0031,AMR-P01-0091,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.632356,20.931269,SYNTHETIC field observation — for model-training tests only
+OBS-0032,AMR-P01-0092,Orange (orchard),Sown,Perennial,2026-11-25,Talathi (synthetic),77.633465,20.931165,SYNTHETIC field observation — for model-training tests only
+OBS-0033,AMR-P01-0093,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.636827,20.931335,SYNTHETIC field observation — for model-training tests only
+OBS-0034,AMR-P01-0097,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.646265,20.931165,SYNTHETIC field observation — for model-training tests only
+OBS-0035,AMR-P01-0099,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.648728,20.931381,SYNTHETIC field observation — for model-training tests only
+OBS-0036,AMR-P01-0102,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.656148,20.931214,SYNTHETIC field observation — for model-training tests only
+OBS-0037,AMR-P01-0109,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.624419,20.929658,SYNTHETIC field observation — for model-training tests only
+OBS-0038,AMR-P01-0115,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.636397,20.929553,SYNTHETIC field observation — for model-training tests only
+OBS-0039,AMR-P01-0118,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.640927,20.930307,SYNTHETIC field observation — for model-training tests only
+OBS-0040,AMR-P01-0119,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.642029,20.930173,SYNTHETIC field observation — for model-training tests only
+OBS-0041,AMR-P01-0121,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.647679,20.929931,SYNTHETIC field observation — for model-training tests only
+OBS-0042,AMR-P01-0122,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.650112,20.930025,SYNTHETIC field observation — for model-training tests only
+OBS-0043,AMR-P01-0128,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.659946,20.930041,SYNTHETIC field observation — for model-training tests only
+OBS-0044,AMR-P01-0130,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.618367,20.929234,SYNTHETIC field observation — for model-training tests only
+OBS-0045,AMR-P01-0131,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.619562,20.929127,SYNTHETIC field observation — for model-training tests only
+OBS-0046,AMR-P01-0133,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.621389,20.92909,SYNTHETIC field observation — for model-training tests only
+OBS-0047,AMR-P01-0135,Orange (orchard),Sown,Perennial,2026-11-25,Talathi (synthetic),77.6264,20.929061,SYNTHETIC field observation — for model-training tests only
+OBS-0048,AMR-P01-0136,Orange (orchard),Sown,Perennial,2026-11-25,Talathi (synthetic),77.628318,20.929007,SYNTHETIC field observation — for model-training tests only
+OBS-0049,AMR-P01-0138,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.631864,20.928585,SYNTHETIC field observation — for model-training tests only
+OBS-0050,AMR-P01-0140,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.637986,20.929217,SYNTHETIC field observation — for model-training tests only
+OBS-0051,AMR-P01-0141,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.642731,20.928836,SYNTHETIC field observation — for model-training tests only
+OBS-0052,AMR-P01-0143,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.645132,20.928519,SYNTHETIC field observation — for model-training tests only
+OBS-0053,AMR-P01-0144,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.649979,20.92946,SYNTHETIC field observation — for model-training tests only
+OBS-0054,AMR-P01-0146,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.616283,20.927796,SYNTHETIC field observation — for model-training tests only
+OBS-0055,AMR-P01-0147,Orange (orchard),Sown,Perennial,2026-11-24,Talathi (synthetic),77.621874,20.927572,SYNTHETIC field observation — for model-training tests only
+OBS-0056,AMR-P01-0148,Tur (Pigeon pea),Sown,Flowering,2026-11-24,Talathi (synthetic),77.622044,20.92834,SYNTHETIC field observation — for model-training tests only
+OBS-0057,AMR-P01-0149,Gram (Chana),Sown,Branching,2026-11-26,Talathi (synthetic),77.624471,20.928046,SYNTHETIC field observation — for model-training tests only
+OBS-0058,AMR-P01-0151,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.627016,20.928224,SYNTHETIC field observation — for model-training tests only
+OBS-0059,AMR-P01-0152,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.630074,20.928229,SYNTHETIC field observation — for model-training tests only
+OBS-0060,AMR-P01-0153,Gram (Chana),Sown,Vegetative,2026-11-29,Talathi (synthetic),77.633833,20.928188,SYNTHETIC field observation — for model-training tests only
+OBS-0061,AMR-P01-0157,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.642854,20.927571,SYNTHETIC field observation — for model-training tests only
+OBS-0062,AMR-P01-0163,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.655865,20.928488,SYNTHETIC field observation — for model-training tests only
+OBS-0063,AMR-P01-0164,Tur (Pigeon pea),Sown,Flowering,2026-11-26,Talathi (synthetic),77.658142,20.927859,SYNTHETIC field observation — for model-training tests only
+OBS-0064,AMR-P01-0165,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.659645,20.928303,SYNTHETIC field observation — for model-training tests only
+OBS-0065,AMR-P01-0166,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.660646,20.928119,SYNTHETIC field observation — for model-training tests only
+OBS-0066,AMR-P01-0168,Tur (Pigeon pea),Sown,Flowering,2026-11-24,Talathi (synthetic),77.619979,20.927205,SYNTHETIC field observation — for model-training tests only
+OBS-0067,AMR-P01-0169,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.621478,20.926726,SYNTHETIC field observation — for model-training tests only
+OBS-0068,AMR-P01-0171,Gram (Chana),Sown,Branching,2026-11-26,Talathi (synthetic),77.625282,20.927369,SYNTHETIC field observation — for model-training tests only
+OBS-0069,AMR-P01-0172,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.627079,20.926734,SYNTHETIC field observation — for model-training tests only
+OBS-0070,AMR-P01-0178,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.634536,20.926786,SYNTHETIC field observation — for model-training tests only
+OBS-0071,AMR-P01-0183,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.648637,20.926695,SYNTHETIC field observation — for model-training tests only
+OBS-0072,AMR-P01-0187,Gram (Chana),Sown,Branching,2026-11-27,Talathi (synthetic),77.616134,20.926446,SYNTHETIC field observation — for model-training tests only
+OBS-0073,AMR-P01-0189,Orange (orchard),Sown,Perennial,2026-11-27,Talathi (synthetic),77.618722,20.925834,SYNTHETIC field observation — for model-training tests only
+OBS-0074,AMR-P01-0190,Gram (Chana),Sown,Vegetative,2026-11-28,Talathi (synthetic),77.620724,20.92567,SYNTHETIC field observation — for model-training tests only
+OBS-0075,AMR-P01-0192,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.6228,20.926026,SYNTHETIC field observation — for model-training tests only
+OBS-0076,AMR-P01-0193,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.623944,20.92626,SYNTHETIC field observation — for model-training tests only
+OBS-0077,AMR-P01-0194,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.625369,20.925581,SYNTHETIC field observation — for model-training tests only
+OBS-0078,AMR-P01-0199,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.644214,20.925759,SYNTHETIC field observation — for model-training tests only
+OBS-0079,AMR-P01-0203,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.653308,20.926222,SYNTHETIC field observation — for model-training tests only
+OBS-0080,AMR-P01-0211,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.623491,20.924901,SYNTHETIC field observation — for model-training tests only
+OBS-0081,AMR-P01-0213,Tur (Pigeon pea),Sown,Flowering,2026-11-28,Talathi (synthetic),77.628461,20.925116,SYNTHETIC field observation — for model-training tests only
+OBS-0082,AMR-P01-0215,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.630383,20.924524,SYNTHETIC field observation — for model-training tests only
+OBS-0083,AMR-P01-0216,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.631685,20.925336,SYNTHETIC field observation — for model-training tests only
+OBS-0084,AMR-P01-0218,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.637215,20.92547,SYNTHETIC field observation — for model-training tests only
+OBS-0085,AMR-P01-0219,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.639425,20.924689,SYNTHETIC field observation — for model-training tests only
+OBS-0086,AMR-P01-0222,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.650209,20.924963,SYNTHETIC field observation — for model-training tests only
+OBS-0087,AMR-P01-0223,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.650978,20.925342,SYNTHETIC field observation — for model-training tests only
+OBS-0088,AMR-P01-0229,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.622579,20.923589,SYNTHETIC field observation — for model-training tests only
+OBS-0089,AMR-P01-0236,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.634754,20.924398,SYNTHETIC field observation — for model-training tests only
+OBS-0090,AMR-P01-0237,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.636203,20.924261,SYNTHETIC field observation — for model-training tests only
+OBS-0091,AMR-P01-0238,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.64005,20.924106,SYNTHETIC field observation — for model-training tests only
+OBS-0092,AMR-P01-0239,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.64298,20.923528,SYNTHETIC field observation — for model-training tests only
+OBS-0093,AMR-P01-0240,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.648766,20.92399,SYNTHETIC field observation — for model-training tests only
+OBS-0094,AMR-P01-0243,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.654618,20.923983,SYNTHETIC field observation — for model-training tests only
+OBS-0095,AMR-P01-0245,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.657945,20.923608,SYNTHETIC field observation — for model-training tests only
+OBS-0096,AMR-P01-0249,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.617696,20.922993,SYNTHETIC field observation — for model-training tests only
+OBS-0097,AMR-P01-0250,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.621329,20.923067,SYNTHETIC field observation — for model-training tests only
+OBS-0098,AMR-P01-0251,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.622489,20.922548,SYNTHETIC field observation — for model-training tests only
+OBS-0099,AMR-P01-0252,Gram (Chana),Sown,Branching,2026-11-29,Talathi (synthetic),77.623894,20.922572,SYNTHETIC field observation — for model-training tests only
+OBS-0100,AMR-P01-0256,Tur (Pigeon pea),Sown,Flowering,2026-11-26,Talathi (synthetic),77.627421,20.922585,SYNTHETIC field observation — for model-training tests only
+OBS-0101,AMR-P01-0264,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.636675,20.922869,SYNTHETIC field observation — for model-training tests only
+OBS-0102,AMR-P01-0266,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.638328,20.923306,SYNTHETIC field observation — for model-training tests only
+OBS-0103,AMR-P01-0268,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.640508,20.922739,SYNTHETIC field observation — for model-training tests only
+OBS-0104,AMR-P01-0277,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.657603,20.922687,SYNTHETIC field observation — for model-training tests only
+OBS-0105,AMR-P01-0278,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.658589,20.92323,SYNTHETIC field observation — for model-training tests only
+OBS-0106,AMR-P01-0280,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.620892,20.922089,SYNTHETIC field observation — for model-training tests only
+OBS-0107,AMR-P01-0281,Orange (orchard),Sown,Perennial,2026-11-24,Talathi (synthetic),77.624861,20.92172,SYNTHETIC field observation — for model-training tests only
+OBS-0108,AMR-P01-0282,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.625941,20.921984,SYNTHETIC field observation — for model-training tests only
+OBS-0109,AMR-P01-0285,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.631914,20.922177,SYNTHETIC field observation — for model-training tests only
+OBS-0110,AMR-P01-0294,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.652493,20.921653,SYNTHETIC field observation — for model-training tests only
+OBS-0111,AMR-P01-0297,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.659423,20.922422,SYNTHETIC field observation — for model-training tests only
+OBS-0112,AMR-P01-0304,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.624269,20.921294,SYNTHETIC field observation — for model-training tests only
+OBS-0113,AMR-P01-0305,Tur (Pigeon pea),Sown,Flowering,2026-11-26,Talathi (synthetic),77.626462,20.920936,SYNTHETIC field observation — for model-training tests only
+OBS-0114,AMR-P01-0308,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.633948,20.921443,SYNTHETIC field observation — for model-training tests only
+OBS-0115,AMR-P01-0309,Gram (Chana),Sown,Branching,2026-11-25,Talathi (synthetic),77.635988,20.921259,SYNTHETIC field observation — for model-training tests only
+OBS-0116,AMR-P01-0310,Orange (orchard),Sown,Perennial,2026-11-27,Talathi (synthetic),77.638451,20.921471,SYNTHETIC field observation — for model-training tests only
+OBS-0117,AMR-P01-0311,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.639679,20.921087,SYNTHETIC field observation — for model-training tests only
+OBS-0118,AMR-P01-0313,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.642473,20.92143,SYNTHETIC field observation — for model-training tests only
+OBS-0119,AMR-P01-0316,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.650457,20.920795,SYNTHETIC field observation — for model-training tests only
+OBS-0120,AMR-P01-0318,Orange (orchard),Sown,Perennial,2026-11-28,Talathi (synthetic),77.653862,20.921223,SYNTHETIC field observation — for model-training tests only
+OBS-0121,AMR-P01-0319,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.657929,20.921035,SYNTHETIC field observation — for model-training tests only
+OBS-0122,AMR-P01-0323,Gram (Chana),Sown,Vegetative,2026-11-29,Talathi (synthetic),77.61939,20.919802,SYNTHETIC field observation — for model-training tests only
+OBS-0123,AMR-P01-0324,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.62192,20.920005,SYNTHETIC field observation — for model-training tests only
+OBS-0124,AMR-P01-0327,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.626686,20.919612,SYNTHETIC field observation — for model-training tests only
+OBS-0125,AMR-P01-0329,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.628854,20.919674,SYNTHETIC field observation — for model-training tests only
+OBS-0126,AMR-P01-0333,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.636295,20.92009,SYNTHETIC field observation — for model-training tests only
+OBS-0127,AMR-P01-0334,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.637663,20.920266,SYNTHETIC field observation — for model-training tests only
+OBS-0128,AMR-P01-0336,Gram (Chana),Sown,Branching,2026-11-25,Talathi (synthetic),77.639391,20.920039,SYNTHETIC field observation — for model-training tests only
+OBS-0129,AMR-P01-0337,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.640168,20.920381,SYNTHETIC field observation — for model-training tests only
+OBS-0130,AMR-P01-0339,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.641692,20.920133,SYNTHETIC field observation — for model-training tests only
+OBS-0131,AMR-P01-0344,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.655435,20.91961,SYNTHETIC field observation — for model-training tests only
+OBS-0132,AMR-P01-0350,Orange (orchard),Sown,Perennial,2026-11-28,Talathi (synthetic),77.62425,20.918572,SYNTHETIC field observation — for model-training tests only
+OBS-0133,AMR-P01-0354,Gram (Chana),Sown,Branching,2026-11-26,Talathi (synthetic),77.63313,20.919309,SYNTHETIC field observation — for model-training tests only
+OBS-0134,AMR-P01-0357,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.640672,20.919193,SYNTHETIC field observation — for model-training tests only
+OBS-0135,AMR-P01-0361,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.645207,20.91857,SYNTHETIC field observation — for model-training tests only
+OBS-0136,AMR-P01-0367,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.658957,20.918539,SYNTHETIC field observation — for model-training tests only
+OBS-0137,AMR-P01-0371,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.621712,20.918153,SYNTHETIC field observation — for model-training tests only
+OBS-0138,AMR-P01-0375,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.631383,20.917542,SYNTHETIC field observation — for model-training tests only
+OBS-0139,AMR-P01-0376,Tur (Pigeon pea),Sown,Pod formation,2026-11-25,Talathi (synthetic),77.632395,20.917737,SYNTHETIC field observation — for model-training tests only
+OBS-0140,AMR-P01-0377,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.633062,20.918183,SYNTHETIC field observation — for model-training tests only
+OBS-0141,AMR-P01-0381,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.637431,20.918045,SYNTHETIC field observation — for model-training tests only
+OBS-0142,AMR-P01-0382,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.638059,20.917767,SYNTHETIC field observation — for model-training tests only
+OBS-0143,AMR-P01-0384,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.639232,20.917735,SYNTHETIC field observation — for model-training tests only
+OBS-0144,AMR-P01-0385,Gram (Chana),Sown,Vegetative,2026-11-24,Talathi (synthetic),77.644548,20.917674,SYNTHETIC field observation — for model-training tests only
+OBS-0145,AMR-P01-0390,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.656923,20.91836,SYNTHETIC field observation — for model-training tests only
+OBS-0146,AMR-P01-0392,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.659874,20.918361,SYNTHETIC field observation — for model-training tests only
+OBS-0147,AMR-P01-0393,Gram (Chana),Sown,Branching,2026-11-27,Talathi (synthetic),77.616296,20.916748,SYNTHETIC field observation — for model-training tests only
+OBS-0148,AMR-P01-0397,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.626664,20.917046,SYNTHETIC field observation — for model-training tests only
+OBS-0149,AMR-P01-0400,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.639923,20.917413,SYNTHETIC field observation — for model-training tests only
+OBS-0150,AMR-P01-0404,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.645485,20.917303,SYNTHETIC field observation — for model-training tests only
+OBS-0151,AMR-P01-0406,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.648434,20.916767,SYNTHETIC field observation — for model-training tests only
+OBS-0152,AMR-P01-0412,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.617873,20.91616,SYNTHETIC field observation — for model-training tests only
+OBS-0153,AMR-P01-0417,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.625738,20.915622,SYNTHETIC field observation — for model-training tests only
+OBS-0154,AMR-P01-0418,Orange (orchard),Sown,Perennial,2026-11-28,Talathi (synthetic),77.626252,20.916388,SYNTHETIC field observation — for model-training tests only
+OBS-0155,AMR-P01-0419,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.629495,20.915627,SYNTHETIC field observation — for model-training tests only
+OBS-0156,AMR-P01-0420,Orange (orchard),Sown,Perennial,2026-11-25,Talathi (synthetic),77.631348,20.915691,SYNTHETIC field observation — for model-training tests only
+OBS-0157,AMR-P01-0421,Orange (orchard),Sown,Perennial,2026-11-25,Talathi (synthetic),77.63254,20.916408,SYNTHETIC field observation — for model-training tests only
+OBS-0158,AMR-P01-0422,Gram (Chana),Sown,Vegetative,2026-11-28,Talathi (synthetic),77.634067,20.916315,SYNTHETIC field observation — for model-training tests only
+OBS-0159,AMR-P01-0432,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.650435,20.915789,SYNTHETIC field observation — for model-training tests only
+OBS-0160,AMR-P01-0433,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.652549,20.915599,SYNTHETIC field observation — for model-training tests only
+OBS-0161,AMR-P01-0436,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.659369,20.916455,SYNTHETIC field observation — for model-training tests only
+OBS-0162,AMR-P01-0438,Gram (Chana),Sown,Branching,2026-11-28,Talathi (synthetic),77.620673,20.914691,SYNTHETIC field observation — for model-training tests only
+OBS-0163,AMR-P01-0439,Tur (Pigeon pea),Sown,Flowering,2026-11-26,Talathi (synthetic),77.622187,20.914971,SYNTHETIC field observation — for model-training tests only
+OBS-0164,AMR-P01-0446,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.646497,20.914595,SYNTHETIC field observation — for model-training tests only
+OBS-0165,AMR-P01-0447,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.647679,20.914718,SYNTHETIC field observation — for model-training tests only
+OBS-0166,AMR-P01-0448,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.648478,20.914827,SYNTHETIC field observation — for model-training tests only
+OBS-0167,AMR-P01-0449,Tur (Pigeon pea),Sown,Pod formation,2026-11-25,Talathi (synthetic),77.649623,20.91536,SYNTHETIC field observation — for model-training tests only
+OBS-0168,AMR-P01-0451,Tur (Pigeon pea),Sown,Flowering,2026-11-28,Talathi (synthetic),77.653954,20.915292,SYNTHETIC field observation — for model-training tests only
+OBS-0169,AMR-P01-0455,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.65813,20.914932,SYNTHETIC field observation — for model-training tests only
+OBS-0170,AMR-P01-0456,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.660125,20.914909,SYNTHETIC field observation — for model-training tests only
+OBS-0171,AMR-P01-0457,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.61674,20.913589,SYNTHETIC field observation — for model-training tests only
+OBS-0172,AMR-P01-0460,Gram (Chana),Sown,Vegetative,2026-11-29,Talathi (synthetic),77.6194,20.913712,SYNTHETIC field observation — for model-training tests only
+OBS-0173,AMR-P01-0465,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.628985,20.914474,SYNTHETIC field observation — for model-training tests only
+OBS-0174,AMR-P01-0466,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.630975,20.913789,SYNTHETIC field observation — for model-training tests only
+OBS-0175,AMR-P01-0471,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.636368,20.914246,SYNTHETIC field observation — for model-training tests only
+OBS-0176,AMR-P01-0473,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.643961,20.914114,SYNTHETIC field observation — for model-training tests only
+OBS-0177,AMR-P01-0474,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.650409,20.913894,SYNTHETIC field observation — for model-training tests only
+OBS-0178,AMR-P01-0477,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.653124,20.913609,SYNTHETIC field observation — for model-training tests only
+OBS-0179,AMR-P01-0486,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.619336,20.913295,SYNTHETIC field observation — for model-training tests only
+OBS-0180,AMR-P01-0487,Gram (Chana),Sown,Vegetative,2026-11-25,Talathi (synthetic),77.621071,20.912853,SYNTHETIC field observation — for model-training tests only
+OBS-0181,AMR-P01-0488,Gram (Chana),Sown,Branching,2026-11-24,Talathi (synthetic),77.622994,20.912479,SYNTHETIC field observation — for model-training tests only
+OBS-0182,AMR-P01-0489,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.625436,20.912609,SYNTHETIC field observation — for model-training tests only
+OBS-0183,AMR-P01-0490,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.627057,20.912768,SYNTHETIC field observation — for model-training tests only
+OBS-0184,AMR-P01-0491,Gram (Chana),Sown,Branching,2026-11-28,Talathi (synthetic),77.627842,20.912655,SYNTHETIC field observation — for model-training tests only
+OBS-0185,AMR-P01-0492,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.629457,20.913016,SYNTHETIC field observation — for model-training tests only
+OBS-0186,AMR-P01-0495,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.6335,20.913258,SYNTHETIC field observation — for model-training tests only
+OBS-0187,AMR-P01-0497,Orange (orchard),Sown,Perennial,2026-11-26,Talathi (synthetic),77.637579,20.912957,SYNTHETIC field observation — for model-training tests only
+OBS-0188,AMR-P01-0500,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.641381,20.913295,SYNTHETIC field observation — for model-training tests only
+OBS-0189,AMR-P01-0501,Tur (Pigeon pea),Sown,Flowering,2026-11-24,Talathi (synthetic),77.643258,20.913027,SYNTHETIC field observation — for model-training tests only
+OBS-0190,AMR-P01-0505,Orange (orchard),Sown,Perennial,2026-11-27,Talathi (synthetic),77.652398,20.912696,SYNTHETIC field observation — for model-training tests only
+OBS-0191,AMR-P01-0511,Gram (Chana),Sown,Branching,2026-11-29,Talathi (synthetic),77.628578,20.912128,SYNTHETIC field observation — for model-training tests only
+OBS-0192,AMR-P01-0512,Orange (orchard),Sown,Perennial,2026-11-28,Talathi (synthetic),77.631197,20.912463,SYNTHETIC field observation — for model-training tests only
+OBS-0193,AMR-P01-0515,Gram (Chana),Sown,Branching,2026-11-28,Talathi (synthetic),77.636934,20.912068,SYNTHETIC field observation — for model-training tests only
+OBS-0194,AMR-P01-0517,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.643044,20.912434,SYNTHETIC field observation — for model-training tests only
+OBS-0195,AMR-P01-0519,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.653035,20.912008,SYNTHETIC field observation — for model-training tests only
+OBS-0196,AMR-P01-0520,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.657053,20.912122,SYNTHETIC field observation — for model-training tests only
+OBS-0197,AMR-P01-0525,Fallow / harvested,Not sown,Not sown,2026-11-28,Talathi (synthetic),77.622926,20.910594,SYNTHETIC field observation — for model-training tests only
+OBS-0198,AMR-P01-0530,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.634476,20.911053,SYNTHETIC field observation — for model-training tests only
+OBS-0199,AMR-P01-0534,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.639275,20.911474,SYNTHETIC field observation — for model-training tests only
+OBS-0200,AMR-P01-0542,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.653974,20.910702,SYNTHETIC field observation — for model-training tests only
+OBS-0201,AMR-P01-0545,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.616332,20.909536,SYNTHETIC field observation — for model-training tests only
+OBS-0202,AMR-P01-0551,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.627524,20.910437,SYNTHETIC field observation — for model-training tests only
+OBS-0203,AMR-P01-0557,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.640274,20.910343,SYNTHETIC field observation — for model-training tests only
+OBS-0204,AMR-P01-0560,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.647886,20.910296,SYNTHETIC field observation — for model-training tests only
+OBS-0205,AMR-P01-0561,Gram (Chana),Sown,Vegetative,2026-11-28,Talathi (synthetic),77.649151,20.909929,SYNTHETIC field observation — for model-training tests only
+OBS-0206,AMR-P01-0562,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.651701,20.910429,SYNTHETIC field observation — for model-training tests only
+OBS-0207,AMR-P01-0570,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.625174,20.908616,SYNTHETIC field observation — for model-training tests only
+OBS-0208,AMR-P01-0571,Gram (Chana),Sown,Vegetative,2026-11-29,Talathi (synthetic),77.626735,20.909353,SYNTHETIC field observation — for model-training tests only
+OBS-0209,AMR-P01-0573,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.630851,20.908622,SYNTHETIC field observation — for model-training tests only
+OBS-0210,AMR-P01-0574,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.632318,20.90912,SYNTHETIC field observation — for model-training tests only
+OBS-0211,AMR-P01-0576,Gram (Chana),Sown,Vegetative,2026-11-26,Talathi (synthetic),77.634628,20.908599,SYNTHETIC field observation — for model-training tests only
+OBS-0212,AMR-P01-0583,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.646722,20.908878,SYNTHETIC field observation — for model-training tests only
+OBS-0213,AMR-P01-0585,Tur (Pigeon pea),Sown,Flowering,2026-11-25,Talathi (synthetic),77.649712,20.909067,SYNTHETIC field observation — for model-training tests only
+OBS-0214,AMR-P01-0590,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.619744,20.908234,SYNTHETIC field observation — for model-training tests only
+OBS-0215,AMR-P01-0591,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.62314,20.908075,SYNTHETIC field observation — for model-training tests only
+OBS-0216,AMR-P01-0592,Gram (Chana),Sown,Vegetative,2026-11-24,Talathi (synthetic),77.625866,20.907493,SYNTHETIC field observation — for model-training tests only
+OBS-0217,AMR-P01-0595,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.63766,20.908465,SYNTHETIC field observation — for model-training tests only
+OBS-0218,AMR-P01-0596,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.638942,20.908313,SYNTHETIC field observation — for model-training tests only
+OBS-0219,AMR-P01-0598,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.642221,20.90834,SYNTHETIC field observation — for model-training tests only
+OBS-0220,AMR-P01-0599,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.643362,20.908179,SYNTHETIC field observation — for model-training tests only
+OBS-0221,AMR-P01-0600,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.644397,20.907703,SYNTHETIC field observation — for model-training tests only
+OBS-0222,AMR-P01-0603,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.647654,20.908348,SYNTHETIC field observation — for model-training tests only
+OBS-0223,AMR-P01-0605,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.650189,20.908343,SYNTHETIC field observation — for model-training tests only
+OBS-0224,AMR-P01-0607,Gram (Chana),Sown,Vegetative,2026-11-27,Talathi (synthetic),77.65228,20.907886,SYNTHETIC field observation — for model-training tests only
+OBS-0225,AMR-P01-0610,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.617348,20.907133,SYNTHETIC field observation — for model-training tests only
+OBS-0226,AMR-P01-0615,Tur (Pigeon pea),Sown,Flowering,2026-11-27,Talathi (synthetic),77.629299,20.906886,SYNTHETIC field observation — for model-training tests only
+OBS-0227,AMR-P01-0617,Tur (Pigeon pea),Sown,Pod formation,2026-11-29,Talathi (synthetic),77.632556,20.906877,SYNTHETIC field observation — for model-training tests only
+OBS-0228,AMR-P01-0621,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.638762,20.906663,SYNTHETIC field observation — for model-training tests only
+OBS-0229,AMR-P01-0628,Gram (Chana),Sown,Branching,2026-11-26,Talathi (synthetic),77.657314,20.906547,SYNTHETIC field observation — for model-training tests only
+OBS-0230,AMR-P01-0630,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.660101,20.906998,SYNTHETIC field observation — for model-training tests only
+OBS-0231,AMR-P01-0633,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.617637,20.905869,SYNTHETIC field observation — for model-training tests only
+OBS-0232,AMR-P01-0634,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.619593,20.906018,SYNTHETIC field observation — for model-training tests only
+OBS-0233,AMR-P01-0635,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.625176,20.90583,SYNTHETIC field observation — for model-training tests only
+OBS-0234,AMR-P01-0639,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.633776,20.906297,SYNTHETIC field observation — for model-training tests only
+OBS-0235,AMR-P01-0640,Gram (Chana),Sown,Branching,2026-11-29,Talathi (synthetic),77.635147,20.905621,SYNTHETIC field observation — for model-training tests only
+OBS-0236,AMR-P01-0643,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.641781,20.90642,SYNTHETIC field observation — for model-training tests only
+OBS-0237,AMR-P01-0645,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.64521,20.905784,SYNTHETIC field observation — for model-training tests only
+OBS-0238,AMR-P01-0646,Gram (Chana),Sown,Vegetative,2026-11-24,Talathi (synthetic),77.646128,20.905869,SYNTHETIC field observation — for model-training tests only
+OBS-0239,AMR-P01-0647,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.647969,20.906214,SYNTHETIC field observation — for model-training tests only
+OBS-0240,AMR-P01-0655,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.618849,20.905345,SYNTHETIC field observation — for model-training tests only
+OBS-0241,AMR-P01-0658,Gram (Chana),Sown,Vegetative,2026-11-29,Talathi (synthetic),77.623731,20.905437,SYNTHETIC field observation — for model-training tests only
+OBS-0242,AMR-P01-0659,Tur (Pigeon pea),Sown,Flowering,2026-11-26,Talathi (synthetic),77.625081,20.90482,SYNTHETIC field observation — for model-training tests only
+OBS-0243,AMR-P01-0660,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.631245,20.904832,SYNTHETIC field observation — for model-training tests only
+OBS-0244,AMR-P01-0663,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.638016,20.904969,SYNTHETIC field observation — for model-training tests only
+OBS-0245,AMR-P01-0668,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.650289,20.905402,SYNTHETIC field observation — for model-training tests only
+OBS-0246,AMR-P01-0670,Fallow / harvested,Not sown,Not sown,2026-11-27,Talathi (synthetic),77.653843,20.904748,SYNTHETIC field observation — for model-training tests only
+OBS-0247,AMR-P01-0672,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.658598,20.905202,SYNTHETIC field observation — for model-training tests only
+OBS-0248,AMR-P01-0677,Fallow / harvested,Not sown,Not sown,2026-11-25,Talathi (synthetic),77.621961,20.904195,SYNTHETIC field observation — for model-training tests only
+OBS-0249,AMR-P01-0678,Fallow / harvested,Not sown,Not sown,2026-11-29,Talathi (synthetic),77.622868,20.903865,SYNTHETIC field observation — for model-training tests only
+OBS-0250,AMR-P01-0679,Orange (orchard),Sown,Perennial,2026-11-24,Talathi (synthetic),77.624779,20.903989,SYNTHETIC field observation — for model-training tests only
+OBS-0251,AMR-P01-0683,Cotton,Sown,Boll opening,2026-11-27,Talathi (synthetic),77.633021,20.903737,SYNTHETIC field observation — for model-training tests only
+OBS-0252,AMR-P01-0684,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.633861,20.904129,SYNTHETIC field observation — for model-training tests only
+OBS-0253,AMR-P01-0685,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.634648,20.90423,SYNTHETIC field observation — for model-training tests only
+OBS-0254,AMR-P01-0692,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.648787,20.904279,SYNTHETIC field observation — for model-training tests only
+OBS-0255,AMR-P01-0696,Fallow / harvested,Not sown,Not sown,2026-11-24,Talathi (synthetic),77.656907,20.904478,SYNTHETIC field observation — for model-training tests only
+OBS-0256,AMR-P01-0698,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.618384,20.90314,SYNTHETIC field observation — for model-training tests only
+OBS-0257,AMR-P01-0712,Fallow / harvested,Not sown,Not sown,2026-11-26,Talathi (synthetic),77.657855,20.903136,SYNTHETIC field observation — for model-training tests only
+OBS-0258,AMR-P01-0714,Cotton,Sown,Picking,2026-11-29,Talathi (synthetic),77.61606,20.902247,SYNTHETIC field observation — for model-training tests only
+OBS-0259,AMR-P01-0717,Tur (Pigeon pea),Sown,Pod formation,2026-11-25,Talathi (synthetic),77.620457,20.902059,SYNTHETIC field observation — for model-training tests only
+OBS-0260,AMR-P01-0722,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.633096,20.90199,SYNTHETIC field observation — for model-training tests only
+OBS-0261,AMR-P01-0723,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.638235,20.902002,SYNTHETIC field observation — for model-training tests only
+OBS-0262,AMR-P01-0725,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.64272,20.901742,SYNTHETIC field observation — for model-training tests only
+OBS-0263,AMR-P01-0726,Cotton,Sown,Picking,2026-11-24,Talathi (synthetic),77.644478,20.901603,SYNTHETIC field observation — for model-training tests only
+OBS-0264,AMR-P01-0731,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.649504,20.901885,SYNTHETIC field observation — for model-training tests only
+OBS-0265,AMR-P01-0732,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.650193,20.901967,SYNTHETIC field observation — for model-training tests only
+OBS-0266,AMR-P01-0740,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.620306,20.901158,SYNTHETIC field observation — for model-training tests only
+OBS-0267,AMR-P01-0743,Cotton,Sown,Boll opening,2026-11-25,Talathi (synthetic),77.62957,20.900763,SYNTHETIC field observation — for model-training tests only
+OBS-0268,AMR-P01-0745,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.636287,20.901146,SYNTHETIC field observation — for model-training tests only
+OBS-0269,AMR-P01-0749,Tur (Pigeon pea),Sown,Pod formation,2026-11-28,Talathi (synthetic),77.648133,20.900536,SYNTHETIC field observation — for model-training tests only
+OBS-0270,AMR-P01-0753,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.656831,20.901299,SYNTHETIC field observation — for model-training tests only
+OBS-0271,AMR-P01-0754,Cotton,Sown,Boll opening,2026-11-26,Talathi (synthetic),77.658652,20.901349,SYNTHETIC field observation — for model-training tests only
+OBS-0272,AMR-P01-0756,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.620471,20.899906,SYNTHETIC field observation — for model-training tests only
+OBS-0273,AMR-P01-0758,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.624913,20.900021,SYNTHETIC field observation — for model-training tests only
+OBS-0274,AMR-P01-0767,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.649837,20.899777,SYNTHETIC field observation — for model-training tests only
+OBS-0275,AMR-P01-0773,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.616984,20.899374,SYNTHETIC field observation — for model-training tests only
+OBS-0276,AMR-P01-0775,Orange (orchard),Sown,Perennial,2026-11-24,Talathi (synthetic),77.621888,20.898737,SYNTHETIC field observation — for model-training tests only
+OBS-0277,AMR-P01-0776,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.624678,20.898806,SYNTHETIC field observation — for model-training tests only
+OBS-0278,AMR-P01-0781,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.637508,20.898853,SYNTHETIC field observation — for model-training tests only
+OBS-0279,AMR-P01-0794,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.617855,20.897677,SYNTHETIC field observation — for model-training tests only
+OBS-0280,AMR-P01-0803,Cotton,Sown,Boll opening,2026-11-28,Talathi (synthetic),77.648462,20.89829,SYNTHETIC field observation — for model-training tests only
+OBS-0281,AMR-P01-0807,Orange (orchard),Sown,Perennial,2026-11-29,Talathi (synthetic),77.65654,20.898133,SYNTHETIC field observation — for model-training tests only
+OBS-0282,AMR-P01-0810,Tur (Pigeon pea),Sown,Flowering,2026-11-24,Talathi (synthetic),77.616302,20.896819,SYNTHETIC field observation — for model-training tests only
+OBS-0283,AMR-P01-0811,Tur (Pigeon pea),Sown,Pod formation,2026-11-26,Talathi (synthetic),77.620006,20.897269,SYNTHETIC field observation — for model-training tests only
+OBS-0284,AMR-P01-0812,Tur (Pigeon pea),Sown,Flowering,2026-11-29,Talathi (synthetic),77.620732,20.896726,SYNTHETIC field observation — for model-training tests only
+OBS-0285,AMR-P01-0813,Cotton,Sown,Picking,2026-11-28,Talathi (synthetic),77.621175,20.897433,SYNTHETIC field observation — for model-training tests only
+OBS-0286,AMR-P01-0820,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.628496,20.896729,SYNTHETIC field observation — for model-training tests only
+OBS-0287,AMR-P01-0822,Tur (Pigeon pea),Sown,Pod formation,2026-11-27,Talathi (synthetic),77.630322,20.897332,SYNTHETIC field observation — for model-training tests only
+OBS-0288,AMR-P01-0828,Cotton,Sown,Boll opening,2026-11-24,Talathi (synthetic),77.638417,20.897242,SYNTHETIC field observation — for model-training tests only
+OBS-0289,AMR-P01-0830,Cotton,Sown,Picking,2026-11-26,Talathi (synthetic),77.641897,20.897004,SYNTHETIC field observation — for model-training tests only
+OBS-0290,AMR-P01-0832,Tur (Pigeon pea),Sown,Pod formation,2026-11-24,Talathi (synthetic),77.644408,20.896911,SYNTHETIC field observation — for model-training tests only
+OBS-0291,AMR-P01-0836,Tur (Pigeon pea),Sown,Pod formation,2026-11-25,Talathi (synthetic),77.653329,20.897341,SYNTHETIC field observation — for model-training tests only
+OBS-0292,AMR-P01-0837,Cotton,Sown,Picking,2026-11-27,Talathi (synthetic),77.655352,20.897205,SYNTHETIC field observation — for model-training tests only
+OBS-0293,AMR-P01-0838,Cotton,Sown,Boll opening,2026-11-29,Talathi (synthetic),77.658212,20.897048,SYNTHETIC field observation — for model-training tests only
+OBS-0294,AMR-P01-0841,Cotton,Sown,Picking,2026-11-25,Talathi (synthetic),77.646956,20.896426,SYNTHETIC field observation — for model-training tests only
+OBS-0295,AMR-P01-0842,Tur (Pigeon pea),Sown,Pod formation,2026-11-25,Talathi (synthetic),77.652982,20.896422,SYNTHETIC field observation — for model-training tests only

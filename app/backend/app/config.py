@@ -54,7 +54,9 @@ class Settings:
     geo_lookup_url: str = os.getenv("FV_GEO_LOOKUP_URL", "https://nominatim.openstreetmap.org/lookup")
     geo_overpass_url: str = os.getenv("FV_GEO_OVERPASS_URL", "https://overpass-api.de/api/interpreter")
     # Satellite imagery tile servers the browser may load from (Content-Security-Policy).
-    imagery_hosts: str = os.getenv("FV_IMAGERY_HOSTS", "https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov")
+    storage_dir: Path = Path(os.getenv("FV_STORAGE_DIR", str(BASE_DIR / "data" / "files")))
+    max_upload_mb: int = int(os.getenv("FV_MAX_UPLOAD_MB", "4096"))
+    imagery_hosts: str = os.getenv("FV_IMAGERY_HOSTS", "https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://tile.openstreetmap.org https://server.arcgisonline.com https://*.tile.opentopomap.org")
     allow_signup: bool = _bool("FV_ALLOW_SIGNUP", os.getenv("FV_ENV", "development") != "production")
     # Integrations: empty means "not configured" — the platform never pretends a connection exists.
     copernicus_client_id: str = os.getenv("FV_COPERNICUS_CLIENT_ID", "")

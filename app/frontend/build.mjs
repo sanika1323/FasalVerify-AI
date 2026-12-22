@@ -67,6 +67,7 @@ async function buildAll() {
   fs.writeFileSync(path.join(dist, 'index.html'), html);
   fs.cpSync(path.join(root, 'public'), path.join(dist, 'assets'), { recursive: true });
   copyCesium();
+  copyMaplibre();
   const kb = (fs.statSync(path.join(dist, 'assets', 'app.js')).size / 1024).toFixed(0);
   console.log(`built in ${Date.now() - t0} ms · app.js ${kb} KB · app.css ${(css.length / 1024).toFixed(0)} KB`);
   return result;
@@ -88,6 +89,24 @@ function copyCesium() {
   fs.cpSync(src, out, { recursive: true });
   fs.writeFileSync(marker, version);
   console.log(`copied CesiumJS ${version} to dist/cesium`);
+}
+
+// MapLibre GL JS (2D GIS map) is loaded at runtime from /maplibre/, like Cesium, so its workers and CSS stay separate.
+function copyMaplibre() {
+  const src = path.join(root, 'node_modules', 'maplibre-gl', 'dist');
+  const out = path.join(dist, 'maplibre');
+  if (!fs.existsSync(path.join(src, 'maplibre-gl.js'))) {
+    if (!fs.existsSync(path.join(out, 'maplibre-gl.js'))) console.warn('! MapLibre GL JS is not installed (run `npm install` in frontend/). The GIS workspace will show an install notice.');
+    return;
+  }
+  const version = JSON.parse(fs.readFileSync(path.join(root, 'node_modules', 'maplibre-gl', 'package.json'), 'utf8')).version;
+  const marker = path.join(out, '.version');
+  if (fs.existsSync(marker) && fs.readFileSync(marker, 'utf8') === version) return;
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+  for (const f of ['maplibre-gl.js', 'maplibre-gl.css']) fs.copyFileSync(path.join(src, f), path.join(out, f));
+  fs.writeFileSync(marker, version);
+  console.log(`copied MapLibre GL JS ${version} to dist/maplibre`);
 }
 
 await buildAll();

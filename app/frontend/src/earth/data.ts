@@ -9,7 +9,8 @@ export type Workspace = {
   season_kind?: string | null; season_label?: string | null; season_year?: number | null; period_start?: string | null; period_end?: string | null;
   status: 'active' | 'draft' | 'archived'; created_at: string; updated_at: string; archived_at?: string | null; my_role: string; my_role_label: string;
   my_function?: string | null; geographies: Area[]; bbox?: number[] | null; map_state: { camera?: any; selected_area_id?: string | null };
-  coverage?: { countries: string[]; states: string[]; districts: string[]; areas: string[] }; zone_count?: number; dataset_count?: number;
+  coverage?: { countries: string[]; states: string[]; districts: string[]; areas: string[] }; zone_count?: number; dataset_count?: number; aoi_count?: number;
+  study_region?: string | null; focus?: { lon: number; lat: number } | null;
   member_count: number; can_manage: boolean; can_edit_map: boolean; is_owner: boolean; members?: Member[]; last_opened_at?: string | null;
 };
 export type GeoConfig = { roles: { id: string; name: string }[]; seasons: { id: string; name: string }[]; attribution: string; provider: string };

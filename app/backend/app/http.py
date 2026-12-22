@@ -5,6 +5,7 @@ Mirrors FastAPI conventions so moving to FastAPI later is mechanical.
 """
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -48,6 +49,7 @@ class Ctx:
     user_agent: str = ""
     cookies_out: list = field(default_factory=list)   # (name, value, kwargs) to set
     cookies_clear: list = field(default_factory=list)
+    upload: Optional[dict] = None                      # {path, size, filename} for raw-body upload routes
 
     @property
     def user(self) -> Principal:
@@ -75,18 +77,51 @@ class RouteSpec:
     status: int
     rate_limit: Optional[int]
     allow_pending_onboarding: bool = True
+    upload: bool = False
 
 
 ROUTES: list[RouteSpec] = []
 
 
 def route(method: str, path: str, *, summary: str = "", tags: list | None = None, auth: bool = True, perm: str | None = None,
-          body: Type[BaseModel] | None = None, query: Type[BaseModel] | None = None, status: int = 200, rate_limit: int | None = None):
+          body: Type[BaseModel] | None = None, query: Type[BaseModel] | None = None, status: int = 200, rate_limit: int | None = None,
+          upload: bool = False):
     def deco(fn):
         ROUTES.append(RouteSpec(method.upper(), path, fn, summary or (fn.__doc__ or "").strip().split("\n")[0], tags or [], auth, perm,
-                                body, query, status, rate_limit))
+                                body, query, status, rate_limit, upload=upload))
         return fn
     return deco
+
+
+async def _receive_upload(request: Request) -> dict:
+    """Stream a raw request body to a temporary file (no size held in memory)."""
+    from urllib.parse import unquote
+    name = unquote(request.headers.get("x-filename", "")).replace("\\", "/").split("/")[-1].strip()[:200]
+    if not name:
+        raise ApiError(400, "missing_filename", "The upload has no file name.")
+    limit = settings.max_upload_mb * 1024 * 1024
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > limit:
+        raise ApiError(413, "too_large", f"The file is larger than the {settings.max_upload_mb} MB upload limit.")
+    tmp_dir = settings.storage_dir / "tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    path = str(tmp_dir / f"up_{uuid.uuid4().hex}")
+    size = 0
+    try:
+        with open(path, "wb") as f:
+            async for chunk in request.stream():
+                size += len(chunk)
+                if size > limit:
+                    raise ApiError(413, "too_large", f"The file is larger than the {settings.max_upload_mb} MB upload limit.")
+                f.write(chunk)
+    except BaseException:
+        if os.path.exists(path):
+            os.remove(path)
+        raise
+    if size == 0:
+        os.remove(path)
+        raise ApiError(400, "empty_file", "The file is empty.")
+    return {"path": path, "size": size, "filename": name}
 
 
 def _client_ip(request: Request) -> str:
@@ -139,7 +174,13 @@ def _make_endpoint(spec: RouteSpec):
                                    [{"field": ".".join(str(x) for x in er["loc"]), "message": er["msg"]} for er in e.errors()])
             ctx = Ctx(request=request, principal=principal, body=body, query=query, path=dict(request.path_params), ip=ip,
                       user_agent=request.headers.get("user-agent", "")[:300])
-            result = await run_in_threadpool(spec.handler, ctx)
+            if spec.upload:
+                ctx.upload = await _receive_upload(request)
+            try:
+                result = await run_in_threadpool(spec.handler, ctx)
+            finally:
+                if ctx.upload and os.path.exists(ctx.upload["path"]):
+                    os.remove(ctx.upload["path"])             # handlers move what they keep
             if isinstance(result, Response):
                 resp = result
             else:

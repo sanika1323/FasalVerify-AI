@@ -9,12 +9,25 @@ import { AppShell } from './shell/AppShell';
 import { Button, ConfirmHost, EmptyState, PageHeader, Spinner, Toaster } from './components/ui';
 import { AcceptInvitePage, ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/Auth';
 import EarthExplorer from './earth/EarthExplorer';
+import { PlatformShell } from './platform/Shell';
+import OverviewPage from './platform/pages/Overview';
+import ProjectsPage from './platform/pages/Projects';
+import DataPage from './platform/pages/Data';
+import MapPage from './platform/pages/MapPage';
+import ProcessingPage from './platform/pages/Processing';
+import ModelsPage from './platform/pages/Models';
+import IntelligencePage from './platform/pages/Intelligence';
+import AgentsPage from './platform/pages/Agents';
+import ReportsPage from './platform/pages/Reports';
+import { findPNav } from './platform/nav';
 import { MyWorkspacesPage, WorkspaceHubPage } from './pages/Workspaces';
 import { AuditPage, DataSourcesPage, RolesPage, SettingsPage, SystemHealthPage, UsersPage } from './pages/Admin';
 
 const PUBLIC = ['/login', '/signup', '/forgot-password', '/reset-password', '/accept-invite'];
 
 const PAGES: Record<string, React.ComponentType> = {
+  '/overview': OverviewPage, '/projects': ProjectsPage, '/data': DataPage, '/processing': ProcessingPage, '/models': ModelsPage,
+  '/intelligence': IntelligencePage, '/agents': AgentsPage, '/reports': ReportsPage,
   '/workspace-hub': WorkspaceHubPage, '/workspaces': MyWorkspacesPage,
   '/admin/users': UsersPage, '/admin/roles': RolesPage,
   '/admin/data-sources': DataSourcesPage, '/admin/audit': AuditPage, '/admin/system-health': SystemHealthPage, '/settings': SettingsPage,
@@ -23,7 +36,7 @@ const PAGES: Record<string, React.ComponentType> = {
 function Planned({ path }: { path: string }) {
   const nav = findNav(path);
   const t = useT();
-  if (!nav) return <EmptyState title="Page not found" description="This address does not exist." action={<Button onClick={() => navigate('/earth')}>Open Earth Explorer</Button>} />;
+  if (!nav) return <EmptyState title="Page not found" description="This address does not exist." action={<Button onClick={() => navigate('/overview')}>Go to overview</Button>} />;
   const Icon = nav.icon;
   return (
     <div className="space-y-6">
@@ -47,7 +60,7 @@ function Planned({ path }: { path: string }) {
         </section>
         <section className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]">
           <h2 className="text-[14.5px] font-semibold text-fg">Available now</h2>
-          <div className="mt-2 space-y-1">{[['/workspace-hub', 'Workspace Hub'], ['/workspaces', 'My Workspaces'], ['/earth', 'Earth Explorer']].map(([p, l]) => { const n = findNav(p)!; return <button key={p} onClick={() => navigate(p)} className="group flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition hover:bg-surface-2"><n.icon className="h-4 w-4 text-indigo" /><span className="flex-1 text-[13px] font-medium text-fg-2">{l}</span><LuArrowRight className="h-3.5 w-3.5 text-faint transition group-hover:translate-x-0.5 group-hover:text-indigo" /></button>; })}</div>
+          <div className="mt-2 space-y-1">{[['/map', 'GIS Workspace'], ['/workspace-hub', 'Workspace Hub'], ['/workspaces', 'My Workspaces'], ['/earth', 'Earth Explorer']].map(([p, l]) => { const n = findNav(p)!; return <button key={p} onClick={() => navigate(p)} className="group flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition hover:bg-surface-2"><n.icon className="h-4 w-4 text-indigo" /><span className="flex-1 text-[13px] font-medium text-fg-2">{l}</span><LuArrowRight className="h-3.5 w-3.5 text-faint transition group-hover:translate-x-0.5 group-hover:text-indigo" /></button>; })}</div>
         </section>
       </div>
     </div>
@@ -55,7 +68,7 @@ function Planned({ path }: { path: string }) {
 }
 
 function Forbidden() {
-  return <EmptyState title="You don't have access to this page" description="Your role does not include the permission this page needs. Contact your platform administrator if you believe this is wrong." action={<Button onClick={() => navigate('/earth')}>Back to Earth Explorer</Button>} />;
+  return <EmptyState title="You don't have access to this page" description="Your role does not include the permission this page needs. Contact your platform administrator if you believe this is wrong." action={<Button onClick={() => navigate('/overview')}>Back to overview</Button>} />;
 }
 
 function App() {
@@ -67,7 +80,7 @@ function App() {
   useEffect(() => {
     if (!booted) return;
     if (!user && !PUBLIC.includes(path)) navigate('/login', { replace: true });
-    else if (user && ['/', '/login', '/signup', '/onboarding', '/dashboard'].includes(path)) navigate('/earth', { replace: true });
+    else if (user && ['/', '/login', '/signup', '/onboarding', '/dashboard'].includes(path)) navigate('/overview', { replace: true });
   }, [booted, user, path]);
   if (!booted) return <div className="grid h-screen place-items-center text-muted"><Spinner className="h-5 w-5" /></div>;
   if (path === '/signup') return <SignupPage />;
@@ -75,14 +88,16 @@ function App() {
   if (path === '/reset-password') return <ResetPage />;
   if (path === '/accept-invite') return <AcceptInvitePage />;
   if (!user) return <LoginPage />;
-  if (path === '/earth') return <AppShell bleed><EarthExplorer /></AppShell>;
+  if (path === '/map') return <PlatformShell bleed><MapPage /></PlatformShell>;
+  if (path === '/earth') return <PlatformShell bleed><EarthExplorer /></PlatformShell>;
   const nav = findNav(path);
+  const pnav = findPNav(path);
   const Page = PAGES[path];
   let content: React.ReactNode;
-  if (nav && !can(nav.perm)) content = <Forbidden />;
+  if ((nav && !can(nav.perm)) || (pnav?.perm && !can(pnav.perm))) content = <Forbidden />;
   else if (Page) content = <Page />;
   else content = <Planned path={path} />;
-  return <AppShell>{content}</AppShell>;
+  return <PlatformShell>{content}</PlatformShell>;
 }
 
 createRoot(document.getElementById('root')!).render(<><App /><Toaster /><ConfirmHost /></>);

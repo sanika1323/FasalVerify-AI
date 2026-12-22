@@ -48,7 +48,7 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
 
 export function Field({ label, hint, error, children, htmlFor, className }: { label: React.ReactNode; hint?: React.ReactNode; error?: string; children: React.ReactNode; htmlFor?: string; className?: string }) {
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('min-w-0 space-y-1.5', className)}>
       <label htmlFor={htmlFor} className="block text-[12px] font-medium text-fg-2">{label}</label>
       {children}
       {error ? <p className="text-[11.5px] text-critical flex items-center gap-1"><LuCircleAlert className="h-3 w-3" />{error}</p> : hint ? <p className="text-[11.5px] text-muted">{hint}</p> : null}

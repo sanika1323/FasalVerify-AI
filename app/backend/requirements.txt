@@ -10,3 +10,14 @@ psycopg[binary]>=3.2
 # Tests
 pytest>=8
 requests>=2.31
+
+# Geospatial engine (GeoTIFF, vectors, tables, photos)
+numpy>=1.26
+tifffile>=2024.2.12
+imagecodecs>=2024.1.1          # LZW, JPEG, ZSTD and other TIFF compressions
+Pillow>=10.2
+openpyxl>=3.1
+
+# Model Studio (FasalFusion): Random Forest / gradient boosting, spatial cross-validation, model registry files
+scikit-learn>=1.4
+joblib>=1.3

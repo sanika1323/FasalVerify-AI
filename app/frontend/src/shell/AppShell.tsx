@@ -42,8 +42,8 @@ function setReduced(on: boolean) { fx.set({ reduced: on }); applyReducedMotion(o
 export const initials = (name: string) => name.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase() || '?';
 export const roleLabel = (u: User) => u.designation || u.roles.map((r) => r.name).join(', ') || 'Member';
 
-function Avatar({ user, size = 36, ring }: { user: User; size?: number; ring?: boolean }) {
-  return <span className={cn('relative grid shrink-0 place-items-center rounded-full bg-[conic-gradient(from_210deg,#2864DC,#24B9D0,#7167D9,#2864DC)] font-semibold text-white', ring && 'fv-avatar-ring')}
+export function Avatar({ user, size = 36, ring }: { user: User; size?: number; ring?: boolean }) {
+  return <span className={cn('relative grid shrink-0 place-items-center rounded-full bg-[conic-gradient(from_210deg,#203F66,#4779B8,#5E6FA8,#203F66)] font-semibold text-white', ring && 'fv-avatar-ring')}
     style={{ width: size, height: size, fontSize: size * 0.36 }}>{initials(user.full_name)}</span>;
 }
 
@@ -55,10 +55,10 @@ function NavButton({ item, active, collapsed, onGo }: { item: (typeof NAV)[numbe
     <button onClick={onGo} aria-current={active ? 'page' : undefined} data-tip={collapsed ? t(item.label) : undefined}
       className={cn('fv-nav-item group relative flex w-full items-center gap-3 rounded-xl text-left text-[13.5px] font-medium transition-all duration-200',
         collapsed ? 'h-11 justify-center' : 'h-10 px-3',
-        active ? 'fv-nav-active text-white' : 'text-[#B9C6DC] hover:bg-white/[0.07] hover:text-white')}>
-      <Icon className={cn('relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110', active ? 'text-white' : 'text-[#8EA3C4] group-hover:text-[#7FD8E8]')} />
+        active ? 'fv-nav-active text-white' : 'text-[#C2D3C8] hover:bg-white/[0.07] hover:text-white')}>
+      <Icon className={cn('relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110', active ? 'text-white' : 'text-[#93AE9E] group-hover:text-[#BFD3EC]')} />
       <span className={cn('relative flex-1 truncate transition-opacity duration-200', collapsed && 'sr-only')}>{t(item.label)}</span>
-      {!collapsed && !item.built && <span className="relative rounded-full bg-white/[0.08] px-1.5 py-px text-[9.5px] font-semibold uppercase tracking-wider text-[#8EA3C4]">Soon</span>}
+      {!collapsed && !item.built && <span className="relative rounded-full bg-white/[0.08] px-1.5 py-px text-[9.5px] font-semibold uppercase tracking-wider text-[#93AE9E]">Soon</span>}
     </button>
   );
 }
@@ -68,7 +68,7 @@ function SidebarProfile({ collapsed }: { collapsed: boolean }) {
   if (collapsed) return (
     <div className="flex flex-col items-center gap-1.5 py-1">
       <button onClick={() => navigate('/settings')} data-tip="Your profile" aria-label="Your profile" className="fv-nav-item rounded-full"><Avatar user={user} size={34} ring /></button>
-      <button onClick={() => signOut()} data-tip="Sign out" aria-label="Sign out" className="fv-nav-item grid h-9 w-9 place-items-center rounded-xl text-[#8EA3C4] hover:bg-white/[0.07] hover:text-white"><LuLogOut className="h-4 w-4" /></button>
+      <button onClick={() => signOut()} data-tip="Sign out" aria-label="Sign out" className="fv-nav-item grid h-9 w-9 place-items-center rounded-xl text-[#93AE9E] hover:bg-white/[0.07] hover:text-white"><LuLogOut className="h-4 w-4" /></button>
     </div>);
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
@@ -76,13 +76,13 @@ function SidebarProfile({ collapsed }: { collapsed: boolean }) {
         <Avatar user={user} size={38} ring />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13.5px] font-semibold text-white">{user.full_name}</div>
-          <div className="truncate text-[11.5px] text-[#9FB0CC]">{roleLabel(user)}</div>
+          <div className="truncate text-[11.5px] text-[#A3B9AB]">{roleLabel(user)}</div>
         </div>
       </div>
-      <div className="mt-2.5 flex items-center gap-1.5 truncate rounded-lg bg-black/15 px-2 py-1.5 text-[11.5px] text-[#B9C6DC]"><LuBuilding2 className="h-3.5 w-3.5 shrink-0 text-[#7FD8E8]" /><span className="truncate">{user.organisation?.name || 'No organisation'}</span></div>
+      <div className="mt-2.5 flex items-center gap-1.5 truncate rounded-lg bg-black/15 px-2 py-1.5 text-[11.5px] text-[#C2D3C8]"><LuBuilding2 className="h-3.5 w-3.5 shrink-0 text-[#BFD3EC]" /><span className="truncate">{user.organisation?.name || 'No organisation'}</span></div>
       <div className="mt-2 grid grid-cols-2 gap-1.5">
-        <button onClick={() => navigate('/settings')} className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] text-[12px] font-medium text-[#D5DEEC] transition hover:bg-white/[0.12] hover:text-white"><LuUser className="h-3.5 w-3.5" />Profile</button>
-        <button onClick={() => signOut()} className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] text-[12px] font-medium text-[#D5DEEC] transition hover:bg-[#D9534F]/80 hover:text-white"><LuLogOut className="h-3.5 w-3.5" />Logout</button>
+        <button onClick={() => navigate('/settings')} className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] text-[12px] font-medium text-[#D6E2DA] transition hover:bg-white/[0.12] hover:text-white"><LuUser className="h-3.5 w-3.5" />Profile</button>
+        <button onClick={() => signOut()} className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] text-[12px] font-medium text-[#D6E2DA] transition hover:bg-[#D9534F]/80 hover:text-white"><LuLogOut className="h-3.5 w-3.5" />Logout</button>
       </div>
     </div>
   );
@@ -107,16 +107,16 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
       <nav onMouseOver={c ? onTip : undefined} onMouseLeave={() => setTip(null)} onClick={() => setTip(null)} className={cn('fv-sidebar relative flex h-full flex-col overflow-hidden text-white transition-[width] duration-300 ease-[cubic-bezier(.2,.8,.2,1)]', c ? 'w-[76px]' : 'w-[268px]')} aria-label="Main navigation">
         <div className="fv-sidebar-aurora" aria-hidden />
         <div className={cn('relative flex h-[64px] shrink-0 items-center', c ? 'justify-center' : 'justify-between px-4')}>
-          <button onClick={() => { navigate('/earth'); onClose(); }} className="flex items-center gap-2.5" aria-label="FasalVerify AI home">
+          <button onClick={() => { navigate('/map'); onClose(); }} className="flex items-center gap-2.5" aria-label="FasalVerify AI home">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-white shadow-[0_8px_24px_-8px_rgba(36,185,208,.6)]"><LogoMark className="h-8 w-8" /></span>
-            {!c && <span className="fv-shine text-left leading-none"><span className="fv-wordmark block text-[17px] text-white">FasalVerify <span className="fv-ai">AI</span></span><span className="mt-1 block text-[9.5px] font-semibold uppercase tracking-[.24em] text-[#8EA3C4]">Agri Intelligence</span></span>}
+            {!c && <span className="fv-shine text-left leading-none"><span className="fv-wordmark block text-[17px] text-white">FasalVerify <span className="fv-ai">AI</span></span><span className="mt-1 block text-[9.5px] font-semibold uppercase tracking-[.24em] text-[#93AE9E]">Agri Intelligence</span></span>}
           </button>
-          {isMobile && <button onClick={onClose} aria-label="Close menu" className="rounded-lg p-2 text-[#B9C6DC] hover:bg-white/10 hover:text-white"><LuX className="h-4 w-4" /></button>}
+          {isMobile && <button onClick={onClose} aria-label="Close menu" className="rounded-lg p-2 text-[#C2D3C8] hover:bg-white/10 hover:text-white"><LuX className="h-4 w-4" /></button>}
         </div>
         <div className="fv-sidebar-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 pt-1">
           {sections.map((s, si) => (
             <div key={s.label} className="mb-4" style={{ animationDelay: `${si * 40}ms` }}>
-              {c ? <div className="mx-auto mb-2 mt-1 h-px w-8 bg-white/10" /> : <div className="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6F86AB]">{t(s.label)}</div>}
+              {c ? <div className="mx-auto mb-2 mt-1 h-px w-8 bg-white/10" /> : <div className="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#7C9888]">{t(s.label)}</div>}
               <div className="space-y-0.5">
                 {s.items.map((i) => <NavButton key={i.path} item={i} collapsed={c} active={path === i.path || path.startsWith(i.path + '/')} onGo={() => { navigate(i.path); onClose(); }} />)}
               </div>
@@ -126,7 +126,7 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
         <div className="relative space-y-2 border-t border-white/[0.07] p-3">
           <SidebarProfile collapsed={c} />
           {!isMobile && <button onClick={toggleSidebar} aria-label={c ? 'Expand sidebar' : 'Collapse sidebar'} data-tip={c ? 'Expand' : undefined}
-            className={cn('fv-nav-item flex h-9 w-full items-center gap-2 rounded-xl text-[12.5px] font-medium text-[#8EA3C4] transition hover:bg-white/[0.07] hover:text-white', c ? 'justify-center' : 'px-3')}>
+            className={cn('fv-nav-item flex h-9 w-full items-center gap-2 rounded-xl text-[12.5px] font-medium text-[#93AE9E] transition hover:bg-white/[0.07] hover:text-white', c ? 'justify-center' : 'px-3')}>
             {c ? <LuChevronsRight className="h-4 w-4" /> : <><LuChevronsLeft className="h-4 w-4" />Collapse sidebar</>}
           </button>}
         </div>
@@ -136,8 +136,8 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
   return (
     <>
       <div className="sticky top-0 z-50 hidden h-dvh shrink-0 lg:block">{content(false)}</div>
-      {tip && collapsedPref && <div role="tooltip" className="fv-tip pointer-events-none fixed z-[120] -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#0B1730] px-2.5 py-1.5 text-[12px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)]" style={{ top: tip.y, left: tip.x }}>{tip.text}</div>}
-      {mobileOpen && <div className="fixed inset-0 z-[80] lg:hidden"><div className="absolute inset-0 bg-[#0B1730]/55 backdrop-blur-sm animate-fade-in" onClick={onClose} /><div className="absolute left-0 top-0 h-full animate-slide-in">{content(true)}</div></div>}
+      {tip && collapsedPref && <div role="tooltip" className="fv-tip pointer-events-none fixed z-[120] -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#0F2B1F] px-2.5 py-1.5 text-[12px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)]" style={{ top: tip.y, left: tip.x }}>{tip.text}</div>}
+      {mobileOpen && <div className="fixed inset-0 z-[80] lg:hidden"><div className="absolute inset-0 bg-[#0F2B1F]/55 backdrop-blur-sm animate-fade-in" onClick={onClose} /><div className="absolute left-0 top-0 h-full animate-slide-in">{content(true)}</div></div>}
     </>
   );
 }
@@ -149,7 +149,7 @@ function Breadcrumb() {
   const t = useT();
   return (
     <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[13px]">
-      <button onClick={() => navigate('/earth')} className="flex items-center gap-1.5 text-muted transition hover:text-indigo"><LuHouse className="h-3.5 w-3.5" /><span className="hidden sm:inline">Home</span></button>
+      <button onClick={() => navigate('/map')} className="flex items-center gap-1.5 text-muted transition hover:text-indigo"><LuHouse className="h-3.5 w-3.5" /><span className="hidden sm:inline">Home</span></button>
       <LuChevronRight className="h-3.5 w-3.5 shrink-0 text-faint" />
       {nav && nav.section !== 'Account' && nav.section !== 'Workspace' && <><span className="hidden truncate text-muted md:inline">{t(nav.section)}</span><LuChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-faint md:inline" /></>}
       <span className="truncate font-semibold text-fg">{nav ? t(nav.label) : 'Not found'}</span>
@@ -171,14 +171,14 @@ const IconBtn = React.forwardRef<HTMLButtonElement, { children: React.ReactNode;
     className={cn('fv-icon-btn relative grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-fg-2 transition hover:-translate-y-px hover:border-indigo/40 hover:text-indigo', active && 'border-indigo/40 text-indigo', className)}>{children}</button>));
 
 const ThemePreview = ({ mode }: { mode: 'light' | 'dark' | 'system' }) => {
-  const L = <svg viewBox="0 0 60 40" className="h-full w-full"><rect width="60" height="40" fill="#F4F7FB" /><rect width="15" height="40" fill="#142B50" /><rect x="19" y="5" width="37" height="5" rx="2" fill="#fff" /><rect x="19" y="14" width="17" height="11" rx="2" fill="#fff" /><rect x="39" y="14" width="17" height="11" rx="2" fill="#fff" /><rect x="19" y="29" width="25" height="3" rx="1.5" fill="#2864DC" /></svg>;
+  const L = <svg viewBox="0 0 60 40" className="h-full w-full"><rect width="60" height="40" fill="#F4F7FB" /><rect width="15" height="40" fill="#142B4A" /><rect x="19" y="5" width="37" height="5" rx="2" fill="#fff" /><rect x="19" y="14" width="17" height="11" rx="2" fill="#fff" /><rect x="39" y="14" width="17" height="11" rx="2" fill="#fff" /><rect x="19" y="29" width="25" height="3" rx="1.5" fill="#203F66" /></svg>;
   const D = <svg viewBox="0 0 60 40" className="h-full w-full"><rect width="60" height="40" fill="#14161C" /><rect width="15" height="40" fill="#0B0D12" /><rect x="19" y="5" width="37" height="5" rx="2" fill="#22252E" /><rect x="19" y="14" width="17" height="11" rx="2" fill="#22252E" /><rect x="39" y="14" width="17" height="11" rx="2" fill="#22252E" /><rect x="19" y="29" width="25" height="3" rx="1.5" fill="#6558F5" /></svg>;
   if (mode === 'light') return L;
   if (mode === 'dark') return D;
   return <div className="relative h-full w-full">{L}<div className="absolute inset-0 [clip-path:polygon(100%_0,100%_100%,0_100%)]">{D}</div></div>;
 };
 
-function ThemeSettings() {
+export function ThemeSettings() {
   const theme = app.use((s) => s.theme);
   const lang = app.use((s) => s.lang);
   const { ambient, reduced } = fx.use((s) => s);
@@ -219,7 +219,7 @@ function ThemeSettings() {
   );
 }
 
-function Notifications() {
+export function Notifications() {
   const q = useQuery<{ items: any[]; unread: number }>('notifications', () => api('/notifications'), { refetchMs: 60000, staleMs: 20000 });
   const [tab, setTab] = useState<'all' | 'unread'>('all');
   const t = useT();
@@ -254,7 +254,7 @@ function Notifications() {
   );
 }
 
-function ProfileMenu() {
+export function ProfileMenu() {
   const user = app.use((s) => s.user)!;
   const t = useT();
   return (

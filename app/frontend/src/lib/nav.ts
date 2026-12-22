@@ -1,7 +1,7 @@
 import type { IconType } from 'react-icons';
 import {
   LuLayoutGrid, LuFolderKanban, LuGlobe, LuMap, LuUpload, LuDatabase, LuSatellite, LuSprout, LuClipboardCheck, LuFolderSearch,
-  LuChartLine, LuBot, LuShieldCheck, LuScrollText, LuUsers, LuKeyRound, LuPlug, LuActivity, LuSettings,
+  LuChartLine, LuLayoutDashboard, LuBot, LuShieldCheck, LuScrollText, LuUsers, LuKeyRound, LuPlug, LuActivity, LuSettings,
 } from 'react-icons/lu';
 
 export type NavItem = {
@@ -13,6 +13,7 @@ export type NavSection = { label: string; items: NavItem[]; hideInSidebar?: bool
 
 export const NAV: NavSection[] = [
   { label: 'Workspace', items: [
+    { path: '/map', label: 'GIS Workspace', icon: LuLayoutDashboard, perm: '', built: true, description: 'The map workspace with floating widgets.' },
     { path: '/workspace-hub', label: 'Workspace Hub', icon: LuLayoutGrid, perm: '', built: true, description: 'Overview of your workspaces and recent activity.' },
     { path: '/workspaces', label: 'My Workspaces', icon: LuFolderKanban, perm: '', built: true, description: 'Every workspace you belong to.' },
     { path: '/earth', label: 'Earth Explorer', icon: LuGlobe, perm: '', built: true, description: '3D Earth with your workspaces and administrative boundaries.' },

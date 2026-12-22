@@ -84,9 +84,9 @@ export function Columns({ data, width, height, color = '#6558F5', unit, max, lin
 }
 
 // ------------------------------------------------------------------ donut
-export function Donut({ slices, width, height, unit, onSelect }: { slices: { key: string; label: string; color: string; value: number }[]; width: number; height: number; unit?: string; onSelect?: (k: string) => void }) {
+export function Donut({ slices, width, height, unit, onSelect, legend = true }: { slices: { key: string; label: string; color: string; value: number }[]; width: number; height: number; unit?: string; onSelect?: (k: string) => void; legend?: boolean }) {
   const [hover, setHover] = useState<string | null>(null);
-  const size = Math.max(60, Math.min(height, width * 0.5));
+  const size = Math.max(60, Math.min(height, legend ? width * 0.5 : width));
   const r = size / 2;
   const total = slices.reduce((a, s) => a + s.value, 0);
   const arcs = pie<any>().value((d) => d.value).sort(null).padAngle(0.012)(slices);
@@ -101,14 +101,14 @@ export function Donut({ slices, width, height, unit, onSelect }: { slices: { key
           <text textAnchor="middle" dy="1.3em" fontSize="10" fill={AXIS}>{active ? active.label : `total ${unit || ''}`}</text>
         </g>
       </svg>
-      <div className="min-w-0 flex-1 space-y-1.5">
+      {legend && <div className="min-w-0 flex-1 space-y-1.5">
         {slices.map((s) => (
           <div key={s.key} onMouseEnter={() => setHover(s.key)} onMouseLeave={() => setHover(null)} className={cn('flex items-center gap-2 text-[12px]', hover && hover !== s.key && 'opacity-50')}>
             <span className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: s.color }} /><span className="flex-1 truncate text-fg-2">{s.label}</span>
             <span className="tabular text-muted">{total ? `${((s.value / total) * 100).toFixed(0)}%` : '—'}</span>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }

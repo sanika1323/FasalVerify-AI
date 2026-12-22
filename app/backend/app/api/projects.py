@@ -90,6 +90,9 @@ class WorkspaceIn(BaseModel):
     period_start: Optional[date] = None
     period_end: Optional[date] = None
     members: list[MemberIn] = Field(default_factory=list, max_length=50)
+    study_region: Optional[str] = Field(default=None, max_length=120)
+    focus_lon: Optional[float] = Field(default=None, ge=-180, le=180)
+    focus_lat: Optional[float] = Field(default=None, ge=-85, le=85)
 
 
 class WorkspacePatch(BaseModel):
@@ -103,6 +106,9 @@ class WorkspacePatch(BaseModel):
     period_start: Optional[date] = None
     period_end: Optional[date] = None
     preferences: Optional[dict] = None
+    study_region: Optional[str] = Field(default=None, max_length=120)
+    focus_lon: Optional[float] = Field(default=None, ge=-180, le=180)
+    focus_lat: Optional[float] = Field(default=None, ge=-85, le=85)
 
 
 class MapStateIn(BaseModel):
@@ -177,7 +183,11 @@ def _bbox_union(areas: list[dict]) -> list | None:
 def _payload(w: dict, m: dict, detail: bool = False) -> dict:
     areas = _areas_for(w["id"])
     out = {"id": w["id"], "name": w["name"], "description": w["description"], "purpose": w["purpose"], "icon": w["icon"], "scope_mode": w["scope_mode"],
-           "coverage": _coverage(areas), "zone_count": 0, "dataset_count": 0,   # zones and datasets arrive in later steps; none can exist yet
+           "coverage": _coverage(areas), "zone_count": 0,
+           "dataset_count": db.scalar("SELECT COUNT(*) AS n FROM geo_datasets WHERE workspace_id=:w", {"w": w["id"]}) or 0,
+           "aoi_count": db.scalar("SELECT COUNT(*) AS n FROM aois WHERE workspace_id=:w", {"w": w["id"]}) or 0,
+           "study_region": w.get("study_region"),
+           "focus": {"lon": w["focus_lon"], "lat": w["focus_lat"]} if w.get("focus_lon") is not None and w.get("focus_lat") is not None else None,
            "season_kind": w["season_kind"], "season_label": SEASONS.get(w["season_kind"] or "", None), "season_year": w["season_year"],
            "period_start": w["period_start"], "period_end": w["period_end"], "status": _status(w), "created_at": w["created_at"],
            "updated_at": w["updated_at"], "archived_at": w["archived_at"], "my_role": m["role"], "my_role_label": ROLES[m["role"]],
@@ -262,7 +272,8 @@ def create_workspace(ctx: Ctx):
                                  "season_year": b.season_year, "period_start": b.period_start.isoformat() if b.period_start else None,
                                  "period_end": b.period_end.isoformat() if b.period_end else None, "status": "active", "map_state": "{}", "preferences": "{}",
                                  "created_by": ctx.user.id, "updated_by": ctx.user.id, "created_at": t, "updated_at": t, "archived_at": None,
-                                 "is_draft": 1 if not ids else 0})
+                                 "is_draft": 1 if not ids else 0, "study_region": (b.study_region or "").strip() or None,
+                                 "focus_lon": b.focus_lon if b.focus_lat is not None else None, "focus_lat": b.focus_lat if b.focus_lon is not None else None})
         db.insert("workspace_members", {"workspace_id": wid, "user_id": ctx.user.id, "role": "owner", "function": b.function, "added_by": ctx.user.id,
                                         "added_at": t, "last_opened_at": t})
         for a in areas:
@@ -373,10 +384,12 @@ def delete_workspace(ctx: Ctx):
     _require(m, {"owner"}, "delete this workspace")
     if w["status"] != "archived" and not w.get("is_draft"):
         raise ApiError(409, "not_archived", "Archive the workspace before deleting it.")
+    from ..services import geodata
     with db.transaction():
-        db.execute("DELETE FROM workspace_geographies WHERE workspace_id=:w", {"w": w["id"]})
-        db.execute("DELETE FROM workspace_members WHERE workspace_id=:w", {"w": w["id"]})
+        for t in ("processing_jobs", "processing_presets", "aois", "geo_datasets", "workspace_geographies", "workspace_members"):
+            db.execute(f"DELETE FROM {t} WHERE workspace_id=:w", {"w": w["id"]})
         db.execute("DELETE FROM workspaces WHERE id=:w", {"w": w["id"]})
+    geodata.remove_workspace_files(w["id"])
     audit.record("workspace.deleted", "workspace", actor=ctx.user, entity_type="workspace", entity_id=w["id"], ip=ctx.ip, detail={"name": w["name"]})
     return {"ok": True}
 

@@ -163,7 +163,7 @@ export default function EarthExplorer() {
       <div className="absolute bottom-24 left-4 top-[84px] z-10 w-[min(500px,calc(100%-96px))] sm:left-5">
         {setupId ? (
           <SetupPanel id={setupId} initialAreaId={query.get('area')} onPreview={(a) => { setSelected(a); flyArea(a); }}
-            onDone={async (w) => { setSelected(null); navigate('/earth', { replace: true }); if (w) { toast('success', 'Workspace is ready', `“${w.name}” is now active.`); await openWorkspace(w); } }} />
+            onDone={(w) => { setSelected(null); if (w) { setActive(w.id); toast('success', 'Workspace is ready', `“${w.name}” is now active.`); navigate('/map', { replace: true }); } else navigate('/earth', { replace: true }); }} />
         ) : panel.kind === 'manage' ? (
           <Manager id={panel.id} onClose={() => setPanel({ kind: 'none' })} onFly={(a) => flyArea(a)} onChanged={() => {}}
             onDeleted={() => { setPanel({ kind: 'none' }); if (activeId === panel.id) setActive(null); }}

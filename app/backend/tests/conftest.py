@@ -30,7 +30,7 @@ def _start(sample_data: bool):
     port = _free_port()
     env = {**os.environ, "FV_DATABASE_URL": f"sqlite:///{tmp}/test.db", "FV_ENV": "development", "FV_SECRET_KEY": "test-secret",
            "FV_AUTH_RATE_LIMIT": "500", "FV_PUBLIC_BASE_URL": f"http://127.0.0.1:{port}",
-           "FV_GEO_PROVIDER": f"fixture:{BACKEND / 'tests' / 'fixtures' / 'geo.json'}"}
+           "FV_GEO_PROVIDER": f"fixture:{BACKEND / 'tests' / 'fixtures' / 'geo.json'}", "FV_STORAGE_DIR": f"{tmp}/files"}
     if sample_data:   # test-only generated records for the legacy parcel / case / dashboard modules
         subprocess.run([sys.executable, "-c", "from app.main import bootstrap; bootstrap()\nfrom app.db import db\n"
                         "from tests.sample_data import seed_demo\nwith db.transaction(): seed_demo()"], cwd=BACKEND, env=env, check=True)

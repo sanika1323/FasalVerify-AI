@@ -44,7 +44,7 @@ const spotlight = (e: React.MouseEvent<HTMLElement>) => {
 
 const STATUS: Record<string, { label: string; cls: string; dot: string }> = {
   active: { label: 'Active', cls: 'bg-success/12 text-success ring-success/25', dot: 'bg-success' },
-  draft: { label: 'Draft', cls: 'bg-warning/15 text-[#A46A0C] ring-warning/30', dot: 'bg-warning' },
+  draft: { label: 'Draft', cls: 'bg-warning/15 text-[#8F6413] ring-warning/30', dot: 'bg-warning' },
   archived: { label: 'Archived', cls: 'bg-slate/12 text-muted ring-line-strong', dot: 'bg-slate' },
 };
 function StatusChip({ status }: { status: string }) {
@@ -216,7 +216,7 @@ function WorkspaceCard({ w, onEdit }: { w: Workspace; onEdit: (w: Workspace) => 
   }
   const open = () => {
     if (w.status === 'draft') navigate(`/earth?setup=${encodeURIComponent(w.id)}`);
-    else { setActive(w.id); navigate('/earth'); }
+    else { setActive(w.id); navigate('/map'); }
   };
   const canDelete = w.is_owner && (w.status === 'draft' || w.status === 'archived');
   return (
@@ -225,7 +225,7 @@ function WorkspaceCard({ w, onEdit }: { w: Workspace; onEdit: (w: Workspace) => 
         <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(var(--fv-grid-dot)_1px,transparent_1px)] [background-size:14px_14px]" />
         <Silhouette areas={w.geographies} className="absolute right-14 top-1/2 h-[88px] w-[88px] -translate-y-1/2 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-3deg]" />
         <div className="absolute left-4 top-3.5"><StatusChip status={w.status} /></div>
-        {w.status === 'draft' && <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-[11.5px] font-medium text-[#A46A0C]"><LuMap className="h-3.5 w-3.5" />Geography not chosen yet</div>}
+        {w.status === 'draft' && <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-[11.5px] font-medium text-[#8F6413]"><LuMap className="h-3.5 w-3.5" />Geography not chosen yet</div>}
         {w.status !== 'draft' && <div className="absolute bottom-3 left-4 max-w-[60%] truncate text-[11.5px] font-medium text-muted"><LuGlobe className="mr-1 inline h-3.5 w-3.5 text-indigo" />{place || 'Location details unavailable'}</div>}
         <Popover className="w-52" trigger={({ toggle, ref }) => (
           <button ref={ref} onClick={toggle} aria-label={`Actions for ${w.name}`} className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-surface/80 text-muted shadow-[var(--shadow-card)] backdrop-blur transition hover:text-fg">
@@ -388,7 +388,7 @@ function Hero({ name, onCreate }: { name: string; onCreate: () => void }) {
       <div className="pointer-events-none absolute -right-16 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 md:block" aria-hidden>
         <div className="fv-hero-orbit inset-0"><i /></div>
         <div className="fv-hero-orbit inset-[38px] [animation-duration:26s] [animation-direction:reverse]"><i style={{ background: 'var(--fv-violet)', boxShadow: '0 0 14px var(--fv-violet)' }} /></div>
-        <div className="absolute inset-[86px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#7FD8E8,#2864DC_55%,#142B50)] shadow-[0_20px_60px_-10px_rgb(40_100_220/.6),inset_-10px_-14px_30px_rgb(0_0_0/.35)]">
+        <div className="absolute inset-[86px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#BFD3EC,#203F66_55%,#142B4A)] shadow-[0_20px_60px_-10px_rgb(31_94_59/.6),inset_-10px_-14px_30px_rgb(0_0_0/.35)]">
           <div className="absolute inset-0 rounded-full opacity-40 [background:repeating-linear-gradient(0deg,transparent_0_9px,rgb(255_255_255/.25)_9px_10px)] [mask:radial-gradient(circle,#000_60%,transparent_72%)]" />
         </div>
         <LuSatellite className="absolute right-[34px] top-[58px] h-6 w-6 text-indigo [animation:fv-float_4s_ease-in-out_infinite]" />
@@ -399,7 +399,7 @@ function Hero({ name, onCreate }: { name: string; onCreate: () => void }) {
         <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">Manage your agricultural intelligence projects and continue exploring your geographical workspaces.</p>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <button onClick={onCreate} className="fv-btn-glow inline-flex h-10 items-center gap-2 overflow-hidden rounded-full px-5 text-[13.5px] font-semibold text-white transition"><LuPlus className="h-4 w-4" />Create Workspace</button>
-          <button onClick={() => navigate('/earth')} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface/80 px-5 text-[13.5px] font-semibold text-fg-2 backdrop-blur transition hover:border-indigo/40 hover:text-indigo"><LuGlobe className="h-4 w-4" />Open Earth Explorer</button>
+          <button onClick={() => navigate('/map')} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface/80 px-5 text-[13.5px] font-semibold text-fg-2 backdrop-blur transition hover:border-indigo/40 hover:text-indigo"><LuGlobe className="h-4 w-4" />Open GIS workspace</button>
         </div>
       </div>
     </section>
@@ -411,7 +411,7 @@ function FirstWorkspace({ onCreate }: { onCreate: () => void }) {
     <section className="relative overflow-hidden rounded-3xl border border-dashed border-indigo/30 bg-surface/70 px-6 py-14 text-center backdrop-blur">
       <div className="relative mx-auto grid h-20 w-20 place-items-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-indigo/10 [animation-duration:2.6s]" />
-        <span className="relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo via-[#3B7BEA] to-cyan text-white shadow-[0_18px_40px_-14px_var(--fv-primary)]"><LuGlobe className="h-8 w-8" /></span>
+        <span className="relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo via-[#2D5A8C] to-cyan text-white shadow-[0_18px_40px_-14px_var(--fv-primary)]"><LuGlobe className="h-8 w-8" /></span>
       </div>
       <h2 className="mt-5 text-[22px] font-bold tracking-[-0.02em] text-fg">Your intelligence journey starts here.</h2>
       <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-muted">Create your first workspace to define an agricultural region, explore satellite geography and manage your datasets.</p>
@@ -434,10 +434,10 @@ export function WorkspaceHubPage() {
     <div className="space-y-6">
       <Hero name={first} onCreate={() => setCreating(true)} />
       <div className="fv-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatTile i={0} label="Total workspaces" value={c?.total} icon={LuFolderKanban} tone="linear-gradient(135deg,#2864DC,#4A82EA)" hint="All workspaces you belong to" />
-        <StatTile i={1} label="Active" value={c?.active} icon={LuCircleCheck} tone="linear-gradient(135deg,#269B70,#3DBB8C)" hint="Geography chosen and in use" />
-        <StatTile i={2} label="Draft" value={c?.draft} icon={LuFilePen} tone="linear-gradient(135deg,#E9A83B,#F1BE5E)" hint="Waiting for a geography" />
-        <StatTile i={3} label="Archived" value={c?.archived} icon={LuArchive} tone="linear-gradient(135deg,#7167D9,#8F87E6)" hint="Read-only, restorable" />
+        <StatTile i={0} label="Total workspaces" value={c?.total} icon={LuFolderKanban} tone="linear-gradient(135deg,#203F66,#2D5A8C)" hint="All workspaces you belong to" />
+        <StatTile i={1} label="Active" value={c?.active} icon={LuCircleCheck} tone="linear-gradient(135deg,#2E8A57,#43A56E)" hint="Geography chosen and in use" />
+        <StatTile i={2} label="Draft" value={c?.draft} icon={LuFilePen} tone="linear-gradient(135deg,#D3962F,#E0AE55)" hint="Waiting for a geography" />
+        <StatTile i={3} label="Archived" value={c?.archived} icon={LuArchive} tone="linear-gradient(135deg,#5E6FA8,#7886B4)" hint="Read-only, restorable" />
       </div>
       {q.error && !q.data ? <ErrorState error={q.error as any} onRetry={q.refetch} /> : (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -460,7 +460,7 @@ export function WorkspaceHubPage() {
 
 export function MyWorkspacesPage() {
   const q = useWorkspaces();
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useState(() => window.location.hash.includes('new=1'));
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">

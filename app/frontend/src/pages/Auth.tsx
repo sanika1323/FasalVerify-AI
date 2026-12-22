@@ -91,7 +91,7 @@ function Alert({ tone = 'error', children }: { tone?: 'error' | 'success' | 'inf
 async function afterLogin(res: any) {
   await loadReference();
   acceptSession(res);
-  navigate('/earth', { replace: true });
+  navigate('/map', { replace: true });
 }
 
 export function LoginPage() {

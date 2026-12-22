@@ -33,6 +33,171 @@ macOS/Linux: `sh scripts/run-dev.sh`.
 
 ---
 
+## Platform overview (Workspaces → Projects)
+
+FasalVerify AI is now a generic geospatial and AI platform. The hierarchy is **Platform → Workspace → Project → Datasets → Pipelines → Models → Results**. FasalVerify crop verification is the first **project template**; other templates are generic geospatial analysis and land-use/land-cover classification.
+
+**Two independent ways to navigate**, sharing the same workspace and project state:
+- **Sidebar** (collapsible, navy): Overview, Workspaces, Projects, Data Management, Geospatial Map, Processing Pipeline, AI Model Studio, Intelligence (with sub-items from the active project's configuration), Agentic AI, Reports, Settings, and platform administration.
+- **Workflow widget** (floating, draggable, collapsible): renders the active project's configured stages. Each stage's completion is checked by the server against stored data, for example "a confirmed AOI exists" or "an approved crop-type model exists". The widget shows the next action and the pending requirements, and lets you go back to any stage without losing work.
+
+**Projects keep their data separate.** Every dataset, AOI, job, model, verification run, agent run, approval and report belongs to one project. The browser sends the active project with each request (`X-Project-Id`), and the server checks that the project belongs to the workspace. Data created before projects existed was moved into a "General analysis" project.
+
+**Templates** are in `backend/app/services/templates.py`. Each one declares:
+- dataset roles (required or optional, with rules for recognising matching files);
+- stages, with their dependencies and completion checks;
+- model tasks;
+- intelligence modules;
+- whether the project uses agents.
+
+A new project gets a copy of its template, so later template changes never alter an existing project. Yield estimation is marked **Planned (Phase 2)** and computes nothing.
+
+### Walkthrough with the Amravati pilot data (`C:\FasalVerify-AI\Data\Amravati`)
+
+1. **Projects → New project**: choose *Agriculture*, which uses the "FasalVerify AI — crop verification" template.
+2. **Data Management**: drop these files:
+   - the Sentinel-2 band files (B02–B12, SCL) and the Sentinel-1 `vv.tif` and `vh.tif`;
+   - `Derived/parcels_…geojson`, `Derived/dcs_records_…csv` and `Derived/field_observations_…csv`;
+   - the NASA POWER CSV.
+
+   Each file is inspected on the server. The DCS records and field observations say they are synthetic, so they carry a **Synthetic** label everywhere they are used.
+3. **Readiness & quality**:
+   - **Stack into one scene**: first the Sentinel-2 bands (they are pre-selected), then the VV/VH pair. Band names and the 0.0001 reflectance scale are kept.
+   - **Apply suggestions**: assigns parcels, DCS, field observations and weather to their roles.
+4. **Geospatial Map → Area → Whole raster**: pick the Sentinel-2 scene, then **Confirm area**. You can also draw the area as a polygon, rectangle, circle or freehand shape, or use an uploaded boundary.
+   - The map shows the raster at its real position, the 845 parcels, and later the estimated crop and verification outcome layers with a legend.
+   - Map tools: identify (click a parcel), measure distance or area, and export the view as PNG.
+5. **Processing Pipeline → Parcel feature engineering**: computes 34 features per parcel (described below).
+6. **AI Model Studio**:
+   - Train a *crop type* model (Random Forest). You can also train *sown status*.
+   - Review the cross-validation, confusion matrix and feature importance.
+   - **Approve** the version, with a note.
+7. **Intelligence → Crop intelligence → Run predictions**, then **Crop verification → Run verification**.
+8. **Agentic AI → Start agent run**:
+   - The Supervisor routes the work through the Orchestrator, Crop Intelligence, DCS Reconciliation and Field Investigation agents.
+   - The field worklist waits for **District Officer approval**.
+   - After approval, the Reporting Agent prepares the report.
+9. **Reports**: the detailed HTML report (open it and print or save as PDF), the CSV files, and exports of datasets, models and the workflow.
+
+The **Soil** TIFFs in the pilot folder have no pixel data: they declare a world-wide grid, but every data strip is empty. The app reports this clearly and does not use them. Re-export them clipped to 77.615–77.661 E, 20.896–20.936 N.
+
+### The AI model (FasalFusion): what is used and how it is trained
+
+- **Algorithm**: Random Forest (scikit-learn).
+  - 300 trees, square root of the number of features at each split, minimum 2 samples per leaf, balanced class weights.
+  - This is what the Agentic AI architecture specifies ("Random Forest / XGBoost").
+  - Histogram gradient boosting is offered as the XGBoost-style comparison, without adding the `xgboost` dependency.
+- **Separate models per task**: crop type, sown status and growth stage.
+- **Features per parcel** (zonal means and spreads inside each parcel polygon):
+  - Sentinel-2 L2A reflectance, B02–B12, using the scale read from the file.
+  - Pixels that SCL classes as cloud, shadow, cirrus or snow are excluded.
+  - Optical indices: NDVI, NDRE, NDMI, NDWI, BSI and EVI.
+  - Sentinel-1 VV and VH in dB, the VH−VV ratio and RVI.
+  - The weather is a single point, so it is kept as context and not used as a model feature.
+- **Labels**: geotagged field observations, joined by `parcel_id`.
+  - DCS declarations are never used as training labels, because they are what the model is checked against.
+  - Parcels with less than 60 % valid pixels are excluded.
+- **Validation**: spatial block cross-validation. Parcels are grouped into ~1 km blocks, and whole blocks are held out together.
+  - The app reports accuracy, balanced accuracy, macro-F1, Cohen's κ, per-class precision and recall, the confusion matrix, and accuracy by confidence band.
+  - On the synthetic pilot labels the crop model reaches about 0.73 accuracy. That shows the pipeline works. It is **not** a real-world accuracy.
+- **Registry and release**:
+  - Each version is stored with its SHA-256, parameters, features and lineage.
+  - Only a version **approved by a person** (Owner, Administrator or Agriculture Officer, with a note) can produce estimates.
+  - Approving a version retires the previous one. The checksum is verified again before every prediction.
+- **Recommended for production**:
+  - A season time series: monthly Sentinel-2 and Sentinel-1 composites from sowing to harvest.
+  - At least 50–100 field observations per crop, spread across villages.
+  - Retraining every season, with the previous season held out.
+  - A crop calendar for the district.
+
+### Agentic AI: implementation of the architecture document
+
+| Document | Implementation |
+|---|---|
+| Supervisor (FasalAgent) routes work, manages retries, escalates failures | `services/agents.py::_execute`. It plans and routes, makes up to 3 attempts per tool with back-off, and escalates to a person with a clear message. |
+| Orchestrator: checks that required outputs exist; retries; time limits | Tools `project.status` and `pipeline.latest`. It runs approved predictions and verification only when they are missing or stale. Each tool has a 600 s limit. |
+| Crop Intelligence: evidence-based summaries in English and Marathi | Reads stored FasalFusion and FasalHealth outputs plus the weather indicators, and fills English and Marathi templates. There is no LLM, so the agent writes no numbers itself. |
+| DCS Reconciliation: discrepancy evidence; never declares a record incorrect | Summarises cases and collects evidence. The FasalTrust gateway blocks wording such as "fraud". |
+| Field Investigation: prioritised worklists routed for District Officer approval | Builds a worklist with inspection instructions and a nearest-neighbour visiting route. The run **waits** until the approval decision. Talathis record observations; officers record outcomes. |
+| Reporting: detailed village/district reports, PDF/CSV drafts | Produces an HTML report (print it to PDF) and three CSV files. The report is a draft until it is approved. |
+| FasalTrust: permissions, approved tools, approvals, tamper-evident audit | Each agent has its own list of allowed tools, and calls run with the signed-in user's role. Every output is stored with its SHA-256, and every tool call is written to the hash-chained audit log. |
+
+Agents never classify imagery, compute indices, create scores or edit DCS records. Optical indicators are shown as unavailable when cloud cover or the data does not allow them. Mixed cropping, low confidence and unmapped crops give an *Inconclusive* outcome. Small parcels and parcels with too few valid pixels give *Not assessable*.
+
+## Map tools (inside the Geospatial Map)
+
+The map page has its own floating **map-tools** panel for data, the area of interest, raster processing and results. It is separate from the project workflow widget.
+
+**Workflow:** WORKSPACE → DATA → AREA → CONFIGURE → PROCESS → RESULTS.
+- **Progress indicator.** The bar at the top of the widget shows where you are. A step becomes clickable once what it needs exists.
+- **Moving and resizing.** Drag the widget by its header. Use the corner button to switch between compact and expanded.
+
+**1. Workspace**
+- **Create new:** enter a name, description and study region. Choose Single or Multi-region, then the country, state and districts (from the geography service). Coordinates are optional.
+- **Open existing:** pick a workspace from your list.
+- The map then flies to the region and draws its boundary.
+
+**2. Data**
+- **Accepted files:** GeoTIFF/TIFF, GeoJSON, GeoPackage, zipped Shapefile, CSV and XLSX (detects lat/lon columns), and JPG/PNG photos (reads EXIF GPS).
+- **How to upload:** drop files on the widget or anywhere on the map. Several files can upload at once, with progress shown for each.
+- **What the server reads from each file:**
+  - from rasters: CRS, extent, dimensions, resolution, bands, NoData and data type;
+  - from vectors: feature counts and attributes.
+- **Nothing is assumed from the file name or extension.** A TIFF without georeferencing is labelled as such and is not placed on the map.
+- **On the map:** rasters appear at their true position as a preview reprojected to Web Mercator. Finer-resolution rasters are drawn above coarser ones.
+
+**3. Area of interest**
+- **How to define it:** draw a polygon or a rectangle, or use a polygon from an uploaded boundary file.
+- **Editing:** drag the vertices, drag a midpoint to add a vertex, or Alt-click a vertex to delete it.
+- **Shown for the area:** its size, bounding coordinates, and how much of each raster it covers.
+- **Confirming:** processing is refused until the area is confirmed (HTTP 422 `aoi_not_confirmed`). Changing the geometry clears the confirmation.
+
+**4. Configure**
+- **Choose:** which datasets to process, the reference grid, the output resolution and the resampling method.
+- **Optional index:** a normalised-difference index, (A − B)/(A + B), for example NDVI from NIR and Red. Band meanings are only suggested from band names that are stored in the file.
+- **Checks:** CRS, alignment and NoData compatibility are checked before the run.
+- **Presets:** the configuration can be saved as a preset.
+
+**5. Process**
+
+A real background job runs seven stages:
+1. Validation
+2. AOI clipping
+3. Spatial alignment
+4. Quality checks
+5. Raster processing
+6. Feature extraction
+7. Preparation
+
+How the job runs:
+- **Progress:** the percentage, the stage durations and the log are written by the server and polled. No progress is simulated.
+- **Cancelling:** you can cancel a running job.
+- **After a restart:** a job interrupted by a server restart is marked as failed.
+
+**6. Results**
+- **Run summary:** duration, valid-pixel share per dataset, index statistics, and the share of pixels in each value range. These are measurements, not crop or health labels.
+- **Output files:** a clipped GeoTIFF per dataset, aligned GeoTIFFs, the index GeoTIFF, the AOI as GeoJSON, and a manifest with SHA-256 checksums.
+- **Viewing and downloading:** switch between the original and processed data, show any single output on the map, or download it.
+- **Source files:** your uploaded files are never modified.
+
+**How the processing engine works**
+
+The engine is in `backend/app/geo/` and is written in pure Python with numpy and tifffile.
+- **Supported CRSs:** WGS 84, Web Mercator and UTM (WGS 84) zones.
+- **Rasters in any other CRS** are rejected with a clear message asking you to reproject them.
+- **Compression:** LZW- and JPEG-compressed TIFFs need `imagecodecs`. It is listed in `requirements.txt` and is installed by `run-dev.ps1`.
+- **Where files are stored:** `backend/data/files/workspaces/<id>/` (set with `FV_STORAGE_DIR`).
+- **Size limits:** uploads are limited by `FV_MAX_UPLOAD_MB` (default 4096). The clip window is limited by `FV_MAX_CLIP_MB` (default 1536).
+
+**Basemaps**
+- Satellite: Sentinel-2 cloudless by EOX.
+- Streets: OpenStreetMap.
+- Terrain: OpenTopoMap.
+- An optional Esri place-labels layer.
+- Use your own or keyed tile providers in production.
+
+**Not built yet:** satellite provider connectors (Pixxel, Sentinel-1/2) and crop-verification analysis. "Continue to analysis" says so.
+
 ## What Phase 1 · Workspace Hub adds
 
 **Application shell (light theme by default)**

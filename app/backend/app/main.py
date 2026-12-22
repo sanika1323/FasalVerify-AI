@@ -18,7 +18,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from . import api  # noqa: F401  (registers routes)
-from .api import admin, auth, dashboard, data, projects  # noqa: F401
+from .api import admin, auth, dashboard, data, datasets, gis, platform, projects  # noqa: F401
 from .config import settings
 from .db import db
 from .http import openapi_spec, starlette_routes
@@ -40,6 +40,11 @@ def bootstrap() -> None:
     from .rbac import ensure_rbac
     with db.transaction():
         ensure_rbac()
+    from .services.geodata import recover_interrupted
+    recover_interrupted()
+    from .services import agents, pipelines, platform as _platform  # noqa: F401  (pipelines register themselves)
+    agents.recover_interrupted()
+    _platform.backfill_default_projects()
 
 
 
@@ -57,7 +62,8 @@ class SecurityHeaders(BaseHTTPMiddleware):
         h.setdefault("X-Frame-Options", "DENY")
         h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         h.setdefault("Permissions-Policy", "geolocation=(self), camera=(self), microphone=()")
-        tiles = settings.imagery_hosts
+        # Basemap tile hosts of the 2D map are always allowed, even if an older .env lists only the globe's hosts.
+        tiles = " ".join(dict.fromkeys((settings.imagery_hosts + " https://tiles.maps.eox.at https://tile.openstreetmap.org https://server.arcgisonline.com https://*.tile.opentopomap.org").split()))
         h.setdefault("Content-Security-Policy", f"default-src 'self'; img-src 'self' data: blob: {tiles}; style-src 'self' 'unsafe-inline'; "
                                                 # CesiumJS starts its web workers from blob: URLs that call importScripts(), so blob: must be
                                                 # allowed for scripts and workers; WebAssembly is used by its decoders.
@@ -117,6 +123,8 @@ def spa_routes() -> list:
     async def sw(request: Request):
         return FileResponse(dist / "assets" / "sw.js", media_type="application/javascript", headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"})
     routes = [Mount("/assets", StaticFiles(directory=dist / "assets"), name="assets"), Route("/sw.js", sw), Route("/", index)]
+    if (dist / "maplibre" / "maplibre-gl.js").exists():   # 2D map engine, copied in by the front-end build
+        routes.insert(0, Mount("/maplibre", StaticFiles(directory=dist / "maplibre"), name="maplibre"))
     if (dist / "cesium" / "Cesium.js").exists():          # 3D globe engine, copied in by the front-end build
         routes.insert(0, Mount("/cesium", StaticFiles(directory=dist / "cesium"), name="cesium"))
     return routes
