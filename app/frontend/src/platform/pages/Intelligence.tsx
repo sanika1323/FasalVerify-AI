@@ -11,7 +11,7 @@ import { ws } from '../../gis/store';
 import { MiniMap } from '../MiniMap';
 import { refreshProject, useActiveProject, type Project } from '../store';
 import { GREENNESS_TAB, INTEL_MODULES } from '../nav';
-import { CropGreennessTab } from './CropGreenness';
+import { CropGreennessTab } from './GreennessRun';
 import { Chip, Empty, KV, OUTCOME_COLORS, OUTCOME_LABEL, PageTitle, Panel, Stat, colorFor, num, pct } from '../ui';
 import { JobDetail, useProjectJobs } from './Processing';
 
@@ -258,7 +258,7 @@ export default function IntelligencePage() {
       {tab === 'crop' && <CropTab project={project} />}
       {tab === 'verification' && <VerificationTab project={project} />}
       {tab === 'outputs' && <OutputsTab project={project} />}
-      {tab === GREENNESS_TAB.tab && hasGreenness && <CropGreennessTab />}
+      {tab === GREENNESS_TAB.tab && hasGreenness && <CropGreennessTab project={project} />}
     </>
   );
 }

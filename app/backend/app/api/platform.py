@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import shutil
+from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -13,6 +14,7 @@ from ..db import db, dumps, loads
 from ..http import ApiError, Ctx, route
 from ..services import agents as AG
 from ..services import geodata as G
+from ..services import greenness as GR
 from ..services import ml as ML
 from ..services import pipelines as PL  # noqa: F401  (registers pipelines)
 from ..services import platform as P
@@ -222,6 +224,11 @@ class VerifyIn(BaseModel):
     thresholds: dict = Field(default_factory=dict)
 
 
+class GreennessIn(BaseModel):
+    features_job_id: str = Field(pattern=ID)
+    image_date: date
+
+
 ALLOWED_PARAMS = {"random_forest": {"n_estimators": (10, 1000), "max_depth": (1, 64), "min_samples_leaf": (1, 50)},
                   "gradient_boosting": {"max_iter": (10, 1000), "learning_rate": (0.001, 1.0), "max_depth": (1, 64), "l2_regularization": (0.0, 10.0)}}
 
@@ -313,6 +320,23 @@ def pipe_verify(ctx: Ctx):
     p, _, _ = _project(ctx, ctx.path["pid"], edit=True)
     _own_datasets(p, [ctx.body.dcs_dataset_id])
     return _new_job(ctx, p, "verify", ctx.body.model_dump(), "DCS verification")
+
+
+@route("GET", "/projects/{pid}/greenness/options", tags=["pipelines"], summary="Whether leaf area and chlorophyll can be estimated from this project's data")
+def greenness_options(ctx: Ctx):
+    p, _, _ = _project(ctx, ctx.path["pid"])
+    return GR.options(p["id"])
+
+
+@route("POST", "/projects/{pid}/pipelines/greenness", body=GreennessIn, status=201, tags=["pipelines"], summary="Estimate leaf area and chlorophyll per parcel")
+def pipe_greenness(ctx: Ctx):
+    p, _, _ = _project(ctx, ctx.path["pid"], edit=True)
+    b = ctx.body
+    if not db.one("SELECT id FROM processing_jobs WHERE id=:id AND project_id=:p AND kind='parcel_features' AND status='succeeded'", {"id": b.features_job_id, "p": p["id"]}):
+        raise ApiError(422, "validation_error", "Choose a finished parcel feature run from this project.")
+    if b.image_date > date.today():
+        raise ApiError(422, "validation_error", "The image date cannot be in the future.")
+    return _new_job(ctx, p, "greenness", {"features_job_id": b.features_job_id, "image_date": b.image_date.isoformat()}, "Leaf area and chlorophyll")
 
 
 @route("GET", "/projects/{pid}/jobs", tags=["pipelines"], summary="Jobs in a project (optionally by kind)")

@@ -11,8 +11,8 @@ import type { Job } from '../../gis/api';
 import { refreshProject, useActiveProject, type Project } from '../store';
 import { Chip, Empty, JobStatus, PageTitle, Panel, Progress } from '../ui';
 
-export const KIND_LABEL: Record<string, string> = { aoi_processing: 'AOI raster processing', stack: 'Scene stacking', parcel_features: 'Parcel feature engineering', train: 'Model training', predict: 'Predictions', verify: 'DCS verification' };
-const KIND_ICON: Record<string, any> = { aoi_processing: LuScanLine, stack: LuSquareStack, parcel_features: LuGrid3X3, train: LuBrainCircuit, predict: LuRadar, verify: LuRadar };
+export const KIND_LABEL: Record<string, string> = { aoi_processing: 'AOI raster processing', stack: 'Scene stacking', parcel_features: 'Parcel feature engineering', train: 'Model training', predict: 'Predictions', verify: 'DCS verification', greenness: 'Leaf area and chlorophyll' };
+const KIND_ICON: Record<string, any> = { aoi_processing: LuScanLine, stack: LuSquareStack, parcel_features: LuGrid3X3, train: LuBrainCircuit, predict: LuRadar, verify: LuRadar, greenness: LuGrid3X3 };
 
 export const useProjectJobs = (pid: string | null, kind?: string) =>
   useQuery<{ items: Job[] }>(pid ? `pjobs:${pid}:${kind || 'all'}` : null, () => api(`/projects/${pid}/jobs${kind ? `?kind=${kind}` : ''}`), { staleMs: 3000, refetchMs: 4000 });
