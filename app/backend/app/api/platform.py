@@ -498,9 +498,12 @@ def cases_geojson(ctx: Ctx):
     if not o:
         raise ApiError(404, "not_found", "Map layer not available.")
     fc = json.load(open(o["path"]))
-    cases = {c["parcel_id"]: c for c in db.all("SELECT parcel_id, outcome, status, id FROM project_cases WHERE run_id=:r", {"r": r["id"]})}
+    cases = {c["parcel_id"]: c for c in db.all("SELECT parcel_id, outcome, status, id, evidence FROM project_cases WHERE run_id=:r", {"r": r["id"]})}
     for f in fc["features"]:
         c = cases.get(str(f["properties"].get("parcel_id")))
+        ev = loads(c["evidence"], {}) if c else {}
+        # Village comes from the DCS record (its "village" column); blank when the DCS file has none.
+        f["properties"]["village"] = ev.get("village") or None
         f["properties"]["outcome"] = c["outcome"] if c else "no_record"
         f["properties"]["case_status"] = c["status"] if c else None
         f["properties"]["case_id"] = c["id"] if c else None

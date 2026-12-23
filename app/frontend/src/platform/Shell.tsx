@@ -11,7 +11,7 @@ import { Kbd, MenuItem, MenuSep, Popover } from '../components/ui';
 import { Avatar, CommandPalette, LogoMark, Notifications, ProfileMenu, ThemeSettings, roleLabel, useAmbient } from '../shell/AppShell';
 import { setActive } from '../earth/data';
 import { plat, selectProject, useActiveProject, useProjectSync, useWorkspaces } from './store';
-import { ADMIN, INTEL_MODULES, PRIMARY, findPNav } from './nav';
+import { ADMIN, GREENNESS_TAB, INTEL_MODULES, PRIMARY, findPNav } from './nav';
 import { CAT_ICONS, GlobalTooltip } from './ui';
 import { WorkflowWidget } from './WorkflowWidget';
 
@@ -29,6 +29,7 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
     setTip({ text: el.dataset.tip!, y: r.top + r.height / 2, x: r.right + 12 });
   };
   const intel = (project?.config.modules.intelligence || []).map((m) => INTEL_MODULES[m]).filter((m, i, a) => m && a.findIndex((x) => x?.tab === m.tab) === i);
+  if (project?.config.modules.intelligence.includes('crop_type')) intel.push(GREENNESS_TAB);
   const admin = ADMIN.filter((a) => !a.perm || can(a.perm));
   const content = (isMobile: boolean) => {
     const c = collapsedPref && !isMobile;

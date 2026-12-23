@@ -651,7 +651,7 @@ function IdentifyCard({ at, onClose }: { at: { x: number; y: number; items: { la
   const [i, setI] = useState(0);
   const it = at.items[Math.min(i, at.items.length - 1)];
   const skip = new Set(['source', 'data_status', 'case_id']);
-  const ORDER = ['outcome', 'case_status', 'parcel_id', 'farm_id', 'crop_type', 'crop_type_confidence', 'sown_status', 'growth_stage', 'vigour', 'water_stress_ndmi', 'area_ha', 'NDVI_mean', 'NDMI_mean', 'S1_VH_dB_mean', 'valid_fraction'];
+  const ORDER = ['outcome', 'case_status', 'parcel_id', 'village', 'farm_id', 'crop_type', 'crop_type_confidence', 'sown_status', 'growth_stage', 'vigour', 'water_stress_ndmi', 'area_ha', 'NDVI_mean', 'NDMI_mean', 'S1_VH_dB_mean', 'valid_fraction'];
   const rank = (k: string) => { const r = ORDER.indexOf(k); return r < 0 ? 99 : r; };
   const entries = Object.entries(it.properties || {}).filter(([k, v]) => v !== null && v !== '' && !skip.has(k) && !k.endsWith('_margin')).sort((a, b) => rank(a[0]) - rank(b[0])).slice(0, 16);
   const outcome = it.properties?.outcome;
