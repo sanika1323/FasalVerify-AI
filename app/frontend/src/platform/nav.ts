@@ -36,4 +36,7 @@ export const INTEL_MODULES: Record<string, { label: string; tab: string }> = {
   land_cover: { label: 'Land cover', tab: 'crop' }, processing_outputs: { label: 'Processing outputs', tab: 'outputs' },
 };
 
+/** Shown for crop projects after the tabs above. */
+export const GREENNESS_TAB = { label: 'Crop greenness', tab: 'greenness' };
+
 export const findPNav = (path: string) => [...PRIMARY, ...ADMIN].find((n) => path === n.path || path.startsWith(n.path + '/'));

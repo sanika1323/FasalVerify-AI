@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   LuRadar, LuPlay, LuMap, LuSprout, LuScale, LuTriangleAlert, LuCloudRain, LuSearch, LuFlaskConical, LuCircleCheck, LuDroplets, LuLeaf,
-  LuClipboardCheck, LuSave, LuMapPinned, LuDownload, LuClock,
+  LuClipboardCheck, LuSave, LuMapPinned, LuDownload,
 LuScanSearch, } from 'react-icons/lu';
 import { api, cn, fmtDate, navigate, setQuery, useDebounced, useLocation, useQuery } from '../../lib/core';
 import { Button, Drawer, Field, Input, Select, Tabs, toast, toastError } from '../../components/ui';
@@ -10,7 +10,8 @@ import { useDatasets } from '../../gis/workflow/shared';
 import { ws } from '../../gis/store';
 import { MiniMap } from '../MiniMap';
 import { refreshProject, useActiveProject, type Project } from '../store';
-import { INTEL_MODULES } from '../nav';
+import { GREENNESS_TAB, INTEL_MODULES } from '../nav';
+import { CropGreennessTab } from './CropGreenness';
 import { Chip, Empty, KV, OUTCOME_COLORS, OUTCOME_LABEL, PageTitle, Panel, Stat, colorFor, num, pct } from '../ui';
 import { JobDetail, useProjectJobs } from './Processing';
 
@@ -248,16 +249,16 @@ export default function IntelligencePage() {
   const { query } = useLocation();
   if (!project) return <Empty icon={LuRadar} title="Select a project" action={<Button variant="primary" onClick={() => navigate('/projects')}>Choose a project</Button>} />;
   const tabs = project.config.modules.intelligence.map((m) => INTEL_MODULES[m]).filter((m, i, a) => m && a.findIndex((x) => x?.tab === m.tab) === i);
-  const yieldPlanned = project.config.stages.some((s) => s.key === 'yield' && s.planned);
+  const hasGreenness = project.config.modules.intelligence.includes('crop_type');
   const tab = query.get('tab') || tabs[0]?.tab || 'outputs';
   return (
     <>
       <PageTitle icon={LuScanSearch} title="Intelligence" description="Crop estimates, health signals and DCS verification." />
-      <Tabs value={tab} onChange={(v) => setQuery({ tab: v })} className="mb-5" items={[...tabs.map((t) => ({ value: t.tab, label: t.label })), ...(yieldPlanned ? [{ value: 'yield', label: 'Yield estimation' }] : [])]} />
+      <Tabs value={tab} onChange={(v) => setQuery({ tab: v })} className="mb-5" items={[...tabs.map((t) => ({ value: t.tab, label: t.label })), ...(hasGreenness ? [{ value: GREENNESS_TAB.tab, label: GREENNESS_TAB.label }] : [])]} />
       {tab === 'crop' && <CropTab project={project} />}
       {tab === 'verification' && <VerificationTab project={project} />}
       {tab === 'outputs' && <OutputsTab project={project} />}
-      {tab === 'yield' && <div className="rounded-2xl border border-dashed border-line-strong bg-surface"><Empty icon={LuClock} title="Yield estimation is planned for Phase 2">The FasalVerify architecture scopes YES-TECH yield intelligence out of this MVP. Nothing is estimated or shown until that module and its data exist.</Empty></div>}
+      {tab === GREENNESS_TAB.tab && hasGreenness && <CropGreennessTab />}
     </>
   );
 }
