@@ -25,8 +25,7 @@ def field_layout() -> list:
 
 
 def ml_layout() -> list:
-    return [_item("ai
-    _model_performance", 0, 0, 4, 3), _item("crop_confidence_distribution", 4, 0, 8, 3), _item("sat_data_quality", 0, 3, 4, 3),
+    return [_item("ai_model_performance", 0, 0, 4, 3), _item("crop_confidence_distribution", 4, 0, 8, 3), _item("sat_data_quality", 0, 3, 4, 3),
             _item("sat_s1_coverage", 4, 3, 4, 3), _item("sat_s2_coverage", 8, 3, 4, 3), _item("ai_processing_queue", 0, 6, 4, 3),
             _item("ai_agent_status", 4, 6, 3, 3), _item("ai_prediction_confidence", 7, 6, 5, 3), _item("crop_growth_trends", 0, 9, 6, 3)]
 
