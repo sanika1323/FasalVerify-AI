@@ -1,18 +1,18 @@
-// The Crop greenness tab of Intelligence: leaf area, chlorophyll and greenness per field, with the June to December season.
-// Read-only results for two villages, made outside the app and stored in public/crop-greenness.json.
-// They are model estimates that have not been checked in the field, and are separate from the active project's data.
+// The greenness map: leaf area, chlorophyll and NDVI per field. GreennessRun.tsx feeds it the project's own results.
+// ExampleVillages shows two villages with their June to December season, made outside the app and stored in public/crop-greenness.json.
+// All values are model estimates that have not been checked in the field.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LuMaximize2, LuMinus, LuPlus, LuSearch } from 'react-icons/lu';
 import { cn, useQuery } from '../../lib/core';
 import { ErrorState, Input, Tabs } from '../../components/ui';
 import { Skel } from '../ui';
 
-type Field = {
-  farm_id: string; area_ha: number; lat: number; lon: number; crop: string; quality: string; pixels: number; path: string; season: (number | null)[];
+export type Field = {
+  farm_id: string; area_ha: number | null; quality: string; pixels: number; path: string; season: (number | null)[];
   lai: number | null; lai_sd: number | null; chlorophyll: number | null; chlorophyll_sd: number | null; ndvi: number | null;
 };
-type Village = { name: string; picture: string; size: [number, number]; dates: string[]; fields: Field[] };
-type Results = { villages: Village[]; limits: Record<'lai' | 'chlorophyll' | 'ndvi', number> };
+type Village = { name: string; picture: string | null; pictureBox?: [number, number, number, number]; size: [number, number]; dates: string[]; fields: Field[] };
+export type Results = { villages: Village[]; limits: Record<'lai' | 'chlorophyll' | 'ndvi', number> };
 type Layer = 'chlorophyll' | 'lai' | 'ndvi' | 'season' | 'photo';
 type View = { x: number; y: number; w: number; h: number };
 
@@ -40,10 +40,10 @@ const readable = (date: string) => new Date(date).toLocaleDateString('en-GB', { 
 const mainDate = (v: Village) => Math.max(0, v.dates.indexOf(MAIN_DATE));
 
 const Fields = React.memo(function Fields({ village, results, layer, date, picked }: { village: Village; results: Results; layer: Layer; date: number; picked: number | null }) {
-  const limit = limitOf(results, layer);
+  const limit = limitOf(results, layer), [px, py, pw, ph] = village.pictureBox || [0, 0, ...village.size];
   return (
     <>
-      <image href={village.picture} width={village.size[0]} height={village.size[1]} />
+      {village.picture && <image href={village.picture} x={px} y={py} width={pw} height={ph} preserveAspectRatio="none" />}
       {village.fields.map((f, i) => {
         const v = valueOf(f, layer, date);
         return <path key={f.farm_id} data-i={i} d={f.path} fill={layer === 'photo' ? 'transparent' : v === null ? '#A9B0AC' : colour(v / limit)} stroke="#fff" strokeWidth={1} vectorEffect="non-scaling-stroke" className="cursor-pointer"><title>{f.farm_id}</title></path>;
@@ -90,14 +90,18 @@ function SeasonChart({ field, dates, date }: { field: Field; dates: string[]; da
     </div>);
 }
 
-export function CropGreennessTab() {
+export function ExampleVillages() {
   const q = useQuery<Results>('crop-greenness', async () => { const r = await fetch('/assets/crop-greenness.json'); if (!r.ok) throw new Error('The crop greenness results could not be loaded.'); return r.json(); }, { staleMs: 3600000 });
   if (q.error) return <ErrorState error={q.error} onRetry={q.refetch} />;
   if (!q.data) return <Skel className="h-[560px]" />;
-  return <Explorer results={q.data} />;
+  return (
+    <>
+      <p className="mb-3 text-[14px] text-fg-2">Two example villages on 16 December 2026, and how they changed from June. These are not your project's data.</p>
+      <Explorer results={q.data} about="Outlines are estimated from satellite images and are not legal boundaries." />
+    </>);
 }
 
-function Explorer({ results }: { results: Results }) {
+export function Explorer({ results, about }: { results: Results; about: string }) {
   const [vi, setVi] = useState(0);
   const village = results.villages[vi];
   const [layer, setLayer] = useState<Layer>('chlorophyll');
@@ -108,6 +112,7 @@ function Explorer({ results }: { results: Results }) {
   const [find, setFind] = useState('');
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; view: View; scale: number; target: EventTarget; moved: boolean } | null>(null);
+  const layers = (Object.keys(LAYERS) as Layer[]).filter((k) => (k === 'season' ? village.dates.length > 1 : k !== 'photo' || !!village.picture));
   const field = picked === null ? null : village.fields[picked];
   const limit = limitOf(results, layer);
   const good = useMemo(() => village.fields.filter((f) => f.quality === 'ok').length, [village]);
@@ -119,10 +124,10 @@ function Explorer({ results }: { results: Results }) {
   });
   const search = (text: string) => {
     setFind(text);
-    const id = text.trim().toUpperCase(), i = results.villages.findIndex((v) => v.fields.some((f) => f.farm_id === id));
+    const id = text.trim().toUpperCase(), i = results.villages.findIndex((v) => v.fields.some((f) => f.farm_id.toUpperCase() === id));
     if (i < 0) return;
     if (i !== vi) open(i);
-    setPicked(results.villages[i].fields.findIndex((f) => f.farm_id === id));
+    setPicked(results.villages[i].fields.findIndex((f) => f.farm_id.toUpperCase() === id));
   };
   useEffect(() => {
     if (!playing) return;
@@ -137,11 +142,10 @@ function Explorer({ results }: { results: Results }) {
   const zoomButton = 'grid h-9 w-9 place-items-center text-fg-2 hover:bg-surface-2 hover:text-fg';
   return (
     <>
-      <p className="mb-3 text-[14px] text-fg-2">How leafy and green each field was on 16 December 2026, and how it changed from June.</p>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Tabs value={String(vi)} onChange={(v) => open(Number(v))} items={results.villages.map((v, i) => ({ value: String(i), label: v.name }))} />
-        <Tabs value={layer} onChange={(v) => { setLayer(v); setPlaying(false); }} items={(Object.keys(LAYERS) as Layer[]).map((k) => ({ value: k, label: LAYERS[k].label }))} />
-        <label className="relative w-[190px]"><span className="sr-only">Find a field ID</span><LuSearch className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" /><Input value={find} onChange={(e) => search(e.target.value)} placeholder="Field ID, e.g. TAL-0564" className="pl-8" /></label>
+        {results.villages.length > 1 && <Tabs value={String(vi)} onChange={(v) => open(Number(v))} items={results.villages.map((v, i) => ({ value: String(i), label: v.name }))} />}
+        <Tabs value={layer} onChange={(v) => { setLayer(v); setPlaying(false); }} items={layers.map((k) => ({ value: k, label: LAYERS[k].label }))} />
+        <label className="relative w-[190px]"><span className="sr-only">Find a field ID</span><LuSearch className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" /><Input value={find} onChange={(e) => search(e.target.value)} placeholder={`Field ID, e.g. ${village.fields[0]?.farm_id}`} className="pl-8" /></label>
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="relative h-[62vh] min-h-[380px] overflow-hidden rounded-xl border border-line bg-[var(--fv-map-bg)]">
@@ -169,16 +173,16 @@ function Explorer({ results }: { results: Results }) {
         <aside aria-live={playing ? 'off' : 'polite'} className="overflow-y-auto rounded-xl border border-line bg-surface p-4 lg:max-h-[62vh]">
           {!field ? <>
             <h2 className="text-[18px] font-semibold text-fg">{village.name}</h2><p className="text-[13.5px] text-muted">{village.fields.length} fields, {good} with a good estimate</p>
-            <p className="mt-3 text-[14px] text-fg-2">Click a field to see its chlorophyll, leaf area and season.</p>
+            <p className="mt-3 text-[14px] text-fg-2">Click a field to see its chlorophyll, leaf area and greenness.</p>
           </> : <>
-            <h2 className="text-[18px] font-semibold text-fg">{field.farm_id}</h2><p className="text-[13.5px] text-muted">{village.name}, {field.area_ha} ha</p>
+            <h2 className="text-[18px] font-semibold text-fg">{field.farm_id}</h2><p className="text-[13.5px] text-muted">{village.name}{field.area_ha !== null && `, ${field.area_ha.toFixed(2)} ha`}</p>
             <p className={cn('mt-3 rounded-lg px-3 py-2 text-[13.5px]', field.quality === 'ok' ? 'bg-success/10 text-fg' : 'bg-warning/12 text-warning-fg')}>{QUALITY[field.quality] || field.quality}</p>
             <Measure label="Chlorophyll" unit={LAYERS.chlorophyll.unit} value={field.chlorophyll} sd={field.chlorophyll_sd} limit={results.limits.chlorophyll} note="Green pigment in all the leaves together." />
             <Measure label="Leaf area" unit={LAYERS.lai.unit} value={field.lai} sd={field.lai_sd} limit={results.limits.lai} note="" />
             <Measure label="Greenness" unit={LAYERS.ndvi.unit} value={field.ndvi} limit={results.limits.ndvi} note="Calculated from red and near-infrared light." />
-            <SeasonChart field={field} dates={village.dates} date={date} />
+            {village.dates.length > 1 && <SeasonChart field={field} dates={village.dates} date={date} />}
           </>}
-          <p className="mt-3 text-[12.5px] leading-relaxed text-muted">Chlorophyll and leaf area are model estimates, not checked in the field. The likely range is the model's own uncertainty. Outlines are estimated from satellite images and are not legal boundaries. These results are separate from the active project.</p>
+          <p className="mt-3 text-[12.5px] leading-relaxed text-muted">Chlorophyll and leaf area are model estimates, not checked in the field. The likely range is the model's own uncertainty. {about}</p>
         </aside>
       </div>
     </>

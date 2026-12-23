@@ -21,3 +21,7 @@ openpyxl>=3.1
 # Model Studio (FasalFusion): Random Forest / gradient boosting, spatial cross-validation, model registry files
 scikit-learn>=1.4
 joblib>=1.3
+
+# Crop greenness: PROSAIL canopy simulator for leaf area and chlorophyll
+prosail>=2.0.5,<3
+scipy>=1.11
