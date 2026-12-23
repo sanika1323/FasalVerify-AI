@@ -229,11 +229,11 @@
 .fv-ai-glow { filter: drop-shadow(0 6px 24px rgb(55 201 232 / .55)); }
 .fv-card-in { animation: fv-card-in 1.2s cubic-bezier(.16,1,.3,1) both; }
 @keyframes fv-card-in { from { opacity: 0; transform: translateY(40px) scale(.97); filter: blur(8px) } to { opacity: 1; transform: none; filter: blur(0) } }
-.fv-auth-card {
-  background: color-mix(in oklab, var(--fv-surface) 84%, transparent);
-  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: 0 40px 100px -30px rgb(20 12 60 / .55), 0 0 0 1px rgb(255 255 255 / .35) inset, 0 0 0 1px rgb(20 20 40 / .06);
-}
+.fv-auth-card { background: var(--fv-surface); box-shadow: 0 24px 60px -28px rgb(18 48 74 / .55), 0 2px 8px rgb(18 48 74 / .08); }
+/* Sign-in pages use Inter's standard letter shapes and flat controls. */
+.fv-auth { font-feature-settings: normal; }
+.fv-auth .fv-btn-primary, [data-theme="dark"] .fv-auth .fv-btn-primary { background: #2468A6 !important; box-shadow: none; }
+.fv-auth .fv-btn-primary:hover:not(:disabled) { background: #1C5689 !important; filter: none; transform: none; box-shadow: none; }
 [data-theme="dark"] .fv-auth-card { box-shadow: 0 40px 100px -30px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .08) inset; }
 .fv-chip { background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .22); backdrop-filter: blur(10px); }
 .fv-skip-intro .fv-reveal, .fv-skip-intro .fv-word, .fv-skip-intro .fv-letter, .fv-skip-intro .fv-logo-in, .fv-skip-intro .fv-card-in { animation-delay: 0s !important; animation-duration: .45s !important; }
