@@ -63,7 +63,7 @@ class SecurityHeaders(BaseHTTPMiddleware):
         h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         h.setdefault("Permissions-Policy", "geolocation=(self), camera=(self), microphone=()")
         # Basemap tile hosts of the 2D map are always allowed, even if an older .env lists only the globe's hosts.
-        tiles = " ".join(dict.fromkeys((settings.imagery_hosts + " https://tiles.maps.eox.at https://tile.openstreetmap.org https://server.arcgisonline.com https://*.tile.opentopomap.org").split()))
+        tiles = " ".join(dict.fromkeys((settings.imagery_hosts + " https://tiles.maps.eox.at https://tile.openstreetmap.org https://server.arcgisonline.com https://*.tile.opentopomap.org https://*.basemaps.cartocdn.com").split()))
         h.setdefault("Content-Security-Policy", f"default-src 'self'; img-src 'self' data: blob: {tiles}; style-src 'self' 'unsafe-inline'; "
                                                 # CesiumJS starts its web workers from blob: URLs that call importScripts(), so blob: must be
                                                 # allowed for scripts and workers; WebAssembly is used by its decoders.

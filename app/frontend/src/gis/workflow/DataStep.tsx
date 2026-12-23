@@ -22,17 +22,17 @@ export function PrepareStep({ w }: { w: Workspace }) {
   const place = [w.coverage?.districts.join(', '), w.coverage?.states.join(', '), w.coverage?.countries.join(', ')].filter(Boolean).join(' · ');
   return (
     <>
-      <StepHeader eyebrow="Data" icon={LuSparkles} title="Let's prepare your geospatial intelligence project.">
-        Add the imagery, boundaries and field data for <span className="font-medium text-fg">{w.name}</span>. Each file is inspected on the server — its location, coordinate system and structure are read from the file itself.
+      <StepHeader eyebrow="Data" icon={LuSparkles} title="Add geospatial data">
+        Imagery, boundaries and field data for <span className="font-medium text-fg">{w.name}</span>, inspected on the server.
       </StepHeader>
       <Section>
         <div className="rounded-xl bg-surface-2 p-3 ring-1 ring-line">
           <div className="flex items-start gap-2.5">
             <LuMapPinned className="mt-0.5 h-4 w-4 shrink-0 text-indigo" />
-            <div className="min-w-0 text-[12.5px]">
+            <div className="min-w-0 text-[13.5px]">
               <div className="font-medium text-fg">{w.study_region || 'Study region'}</div>
               <div className="text-muted">{place || 'No administrative area'}</div>
-              {w.focus && <div className="mt-0.5 font-mono text-[11px] text-faint">{w.focus.lat.toFixed(5)}, {w.focus.lon.toFixed(5)}</div>}
+              {w.focus && <div className="mt-0.5 font-mono text-[12px] text-faint">{w.focus.lat.toFixed(5)}, {w.focus.lon.toFixed(5)}</div>}
             </div>
           </div>
         </div>
@@ -40,7 +40,7 @@ export function PrepareStep({ w }: { w: Workspace }) {
       <Section title="What you can add">
         <div className="grid grid-cols-2 gap-2">
           {([[LuSatellite, 'Imagery & rasters', 'GeoTIFF / TIFF'], [LuShapes, 'Boundaries', 'GeoJSON · GPKG · SHP (.zip)'], [LuTable, 'Tables', 'CSV · XLSX'], [LuCamera, 'Field evidence', 'Photos with GPS']] as const).map(([I, t, d]) => (
-            <div key={t} className="rounded-xl p-2.5 ring-1 ring-line"><I className="h-4 w-4 text-indigo" /><div className="mt-1.5 text-[12.5px] font-semibold text-fg">{t}</div><div className="text-[11px] text-muted">{d}</div></div>))}
+            <div key={t} className="rounded-xl p-2.5 ring-1 ring-line"><I className="h-4 w-4 text-indigo" /><div className="mt-1.5 text-[13.5px] font-semibold text-fg">{t}</div><div className="text-[12px] text-muted">{d}</div></div>))}
         </div>
       </Section>
       <Footer>
@@ -105,27 +105,27 @@ export function DataUploadWidget({ w, uploader }: { w: Workspace; uploader: Retu
           aria-label="Upload files: drop them here or press to browse"
           className={cn('fv-drop group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed px-4 py-6 text-center transition', over ? 'fv-drop-over border-indigo bg-indigo/[0.06]' : 'border-line-strong hover:border-indigo/50 hover:bg-surface-2', !canEdit && 'pointer-events-none opacity-60')}>
           <span className={cn('mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-indigo/10 text-indigo transition', over ? 'scale-110 bg-indigo text-white' : 'group-hover:scale-105')}><LuUpload className="h-5 w-5" /></span>
-          <div className="mt-2.5 text-[13.5px] font-semibold text-fg">{over ? 'Release to upload' : 'Drop files here or browse'}</div>
-          <div className="mt-0.5 text-[11.5px] text-muted">GeoTIFF · GeoJSON · GeoPackage · Shapefile (.zip) · CSV · XLSX · JPG/PNG</div>
+          <div className="mt-2.5 text-[14.5px] font-semibold text-fg">{over ? 'Release to upload' : 'Drop files here or browse'}</div>
+          <div className="mt-0.5 text-[12.5px] text-muted">GeoTIFF · GeoJSON · GeoPackage · Shapefile (.zip) · CSV · XLSX · JPG/PNG</div>
           <input ref={input} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => { if (e.target.files?.length) uploader.add(e.target.files); e.target.value = ''; }} />
         </div>
-        {!canEdit && <p className="mt-2 text-[11.5px] text-muted">Your role in this workspace can view data but not upload.</p>}
+        {!canEdit && <p className="mt-2 text-[12.5px] text-muted">Your role in this workspace can view data but not upload.</p>}
       </Section>
       {!!uploader.items.length && (
-        <Section title="Uploads" action={uploader.items.some((x) => x.status === 'done') && <button onClick={uploader.clearDone} className="text-[11px] font-medium text-indigo hover:underline">Clear finished</button>}>
+        <Section title="Uploads" action={uploader.items.some((x) => x.status === 'done') && <button onClick={uploader.clearDone} className="text-[12px] font-medium text-indigo hover:underline">Clear finished</button>}>
           <ul className="space-y-1.5">
             {uploader.items.map((it) => {
               const pct = it.total ? Math.round((it.sent / it.total) * 100) : 0;
               return (
                 <li key={it.key} className="rounded-xl bg-surface-2 px-3 py-2 ring-1 ring-line">
                   <div className="flex items-center gap-2">
-                    <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-fg">{it.file.name}</span>
-                    <span className="text-[11px] tabular-nums text-muted">{fmtBytes(it.file.size)}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-fg">{it.file.name}</span>
+                    <span className="text-[12px] tabular-nums text-muted">{fmtBytes(it.file.size)}</span>
                     {(it.status === 'done' || it.status === 'error') && <button onClick={() => uploader.dismiss(it.key)} aria-label="Dismiss" className="rounded p-0.5 text-faint hover:text-fg"><LuX className="h-3.5 w-3.5" /></button>}
                     {it.status === 'uploading' && <button onClick={() => it.abort?.()} aria-label={`Cancel ${it.file.name}`} className="rounded p-0.5 text-faint hover:text-critical"><LuX className="h-3.5 w-3.5" /></button>}
                   </div>
                   <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line"><div className={cn('h-full rounded-full transition-all', it.status === 'error' || it.dataset?.status === 'failed' ? 'bg-critical' : it.status === 'done' ? 'bg-success' : 'bg-indigo', it.status === 'inspecting' && 'fv-indeterminate')} style={{ width: `${it.status === 'done' || it.status === 'error' ? 100 : it.status === 'inspecting' ? 100 : pct}%` }} /></div>
-                  <div className="mt-1 text-[11px] text-muted">
+                  <div className="mt-1 text-[12px] text-muted">
                     {it.status === 'queued' && 'Waiting…'}
                     {it.status === 'uploading' && `Uploading · ${pct}%`}
                     {it.status === 'inspecting' && <span className="inline-flex items-center gap-1"><LuLoader className="h-3 w-3 animate-spin" />Inspecting on the server…</span>}
@@ -141,7 +141,7 @@ export function DataUploadWidget({ w, uploader }: { w: Workspace; uploader: Retu
       <Footer onBack={() => go('prepare')}>
         <Primary onClick={() => go('aoi')} disabled={!rasters.length || uploader.busy}>Select area of interest<LuArrowRight className="h-4 w-4" /></Primary>
       </Footer>
-      {!rasters.length && !!items.length && <p className="-mt-1 px-5 pb-3 text-right text-[11px] text-muted">Processing needs at least one georeferenced raster.</p>}
+      {!rasters.length && !!items.length && <p className="-mt-1 px-5 pb-3 text-right text-[12px] text-muted">Processing needs at least one georeferenced raster.</p>}
     </>
   );
 }
@@ -153,10 +153,10 @@ export function DatasetCollection({ w, items, loading, compact }: { w: Workspace
   return (
     <Section title={`Dataset collection · ${items.length}`}>
       {loading ? <div className="h-16 animate-pulse rounded-xl bg-surface-2" />
-        : !items.length ? <div className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-center text-[12.5px] text-muted"><LuFiles className="mx-auto mb-1.5 h-5 w-5 text-faint" />No datasets yet.</div>
+        : !items.length ? <div className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-center text-[13.5px] text-muted"><LuFiles className="mx-auto mb-1.5 h-5 w-5 text-faint" />No datasets yet.</div>
         : <div className="space-y-3">{groups.map((g) => { const I = CAT_ICON[g.c]; return (
           <div key={g.c}>
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-muted"><I className="h-3.5 w-3.5" />{g.list[0].category_label} · {g.list.length}</div>
+            <div className="mb-1 flex items-center gap-1.5 text-[12px] font-medium text-muted"><I className="h-3.5 w-3.5" />{g.list[0].category_label} · {g.list.length}</div>
             <ul className="space-y-1">{g.list.map((d) => <DatasetRow key={d.id} d={d} w={w} processed={processed.has(d.id)} compact={compact} />)}</ul>
           </div>); })}</div>}
     </Section>
@@ -180,17 +180,17 @@ function DatasetRow({ d, w, processed, compact }: { d: Dataset; w: Workspace; pr
         {d.has_preview ? <img src={`/api/v1/datasets/${d.id}/preview.png?v=${encodeURIComponent(d.updated_at)}`} alt="" className="fv-thumb h-9 w-9 shrink-0 rounded-md bg-surface-2 object-contain ring-1 ring-line" />
           : <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-surface-2 text-muted ring-1 ring-line"><I className="h-4 w-4" /></span>}
         <button onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left" aria-expanded={open}>
-          <span className="block truncate text-[12.5px] font-semibold text-fg" title={d.filename}>{d.name}</span>
-          <span className="block truncate text-[11px] text-muted">{d.status === 'failed' ? <span className="text-critical">{d.error}</span> : `${d.kind_label || d.category_label} · ${fmtBytes(d.size_bytes)}`}</span>
-          <span className="mt-0.5 flex items-center gap-2"><StatusDot status={d.status} />{processed && <span className="text-[11px] font-medium text-success">· Processed</span>}{!onMap && d.status === 'ready' && <span className="text-[11px] text-faint">· not on map</span>}</span>
+          <span className="block truncate text-[13.5px] font-semibold text-fg" title={d.filename}>{d.name}</span>
+          <span className="block truncate text-[12px] text-muted">{d.status === 'failed' ? <span className="text-critical">{d.error}</span> : `${d.kind_label || d.category_label} · ${fmtBytes(d.size_bytes)}`}</span>
+          <span className="mt-0.5 flex items-center gap-2"><StatusDot status={d.status} />{processed && <span className="text-[12px] font-medium text-success">· Processed</span>}{!onMap && d.status === 'ready' && <span className="text-[12px] text-faint">· not on map</span>}</span>
         </button>
         {onMap && <button onClick={() => setLayer(`ds:${d.id}`, { visible: !pref.visible })} aria-label={pref.visible ? `Hide ${d.name}` : `Show ${d.name}`} aria-pressed={pref.visible} className="grid h-7 w-7 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-fg">{pref.visible ? <LuEye className="h-4 w-4" /> : <LuEyeOff className="h-4 w-4" />}</button>}
         <button onClick={() => setOpen(!open)} aria-label="Details" className="grid h-7 w-7 place-items-center rounded-md text-muted hover:bg-surface-2"><LuChevronDown className={cn('h-4 w-4 transition', open && 'rotate-180')} /></button>
       </div>
       {open && (
         <div className="space-y-2.5 border-t border-line px-3 pb-3 pt-2.5">
-          {m.note && <p className="flex gap-1.5 rounded-lg bg-warning/10 px-2.5 py-1.5 text-[11.5px] text-fg-2"><LuTriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />{m.note}</p>}
-          <dl className="grid grid-cols-[110px_1fr] gap-x-2 gap-y-1 text-[11.5px]">
+          {m.note && <p className="flex gap-1.5 rounded-lg bg-warning/10 px-2.5 py-1.5 text-[12.5px] text-fg-2"><LuTriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />{m.note}</p>}
+          <dl className="grid grid-cols-[110px_1fr] gap-x-2 gap-y-1 text-[12.5px]">
             <KV k="Dataset type" v={d.kind_label || d.category_label} />
             <KV k="File" v={`${d.filename} · ${fmtBytes(d.size_bytes)}`} />
             <KV k="Uploaded" v={timeAgo(d.created_at)} />
@@ -211,13 +211,13 @@ function DatasetRow({ d, w, processed, compact }: { d: Dataset; w: Workspace; pr
             {m.location && <KV k="Photo location" v={`${m.location.lat.toFixed(5)}, ${m.location.lon.toFixed(5)}`} mono />}
           </dl>
           {onMap && !compact && (
-            <label className="flex items-center gap-2 text-[11.5px] text-muted"><span className="w-14">Opacity</span>
+            <label className="flex items-center gap-2 text-[12.5px] text-muted"><span className="w-14">Opacity</span>
               <input type="range" min={0} max={100} value={Math.round(pref.opacity * 100)} onChange={(e) => setLayer(`ds:${d.id}`, { opacity: Number(e.target.value) / 100 })} className="fv-range flex-1" aria-label={`Opacity of ${d.name}`} />
               <span className="w-9 text-right tabular-nums">{Math.round(pref.opacity * 100)}%</span></label>)}
           <div className="flex flex-wrap gap-1.5">
-            {m.bounds && <Secondary className="h-8 text-[12px]" onClick={() => mapHandle.get().map?.fitBounds(m.bounds!, { padding: { top: 80, bottom: 80, left: 520, right: 80 } })}><LuFocus className="h-3.5 w-3.5" />Zoom to</Secondary>}
-            <a href={`/api/v1/datasets/${d.id}/download`} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[12px] font-medium text-fg-2 ring-1 ring-line hover:bg-surface-2"><LuDownload className="h-3.5 w-3.5" />Original</a>
-            {w.can_edit_map && <button onClick={del} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium text-critical hover:bg-critical/10"><LuTrash2 className="h-3.5 w-3.5" />Delete</button>}
+            {m.bounds && <Secondary className="h-8 text-[13px]" onClick={() => mapHandle.get().map?.fitBounds(m.bounds!, { padding: { top: 80, bottom: 80, left: 520, right: 80 } })}><LuFocus className="h-3.5 w-3.5" />Zoom to</Secondary>}
+            <a href={`/api/v1/datasets/${d.id}/download`} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg-2 ring-1 ring-line hover:bg-surface-2"><LuDownload className="h-3.5 w-3.5" />Original</a>
+            {w.can_edit_map && <button onClick={del} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-critical hover:bg-critical/10"><LuTrash2 className="h-3.5 w-3.5" />Delete</button>}
           </div>
         </div>
       )}

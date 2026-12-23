@@ -44,7 +44,7 @@ const spotlight = (e: React.MouseEvent<HTMLElement>) => {
 
 const STATUS: Record<string, { label: string; cls: string; dot: string }> = {
   active: { label: 'Active', cls: 'bg-success/12 text-success ring-success/25', dot: 'bg-success' },
-  draft: { label: 'Draft', cls: 'bg-warning/15 text-[#8F6413] ring-warning/30', dot: 'bg-warning' },
+  draft: { label: 'Draft', cls: 'bg-warning/15 text-warning-fg ring-warning/30', dot: 'bg-warning' },
   archived: { label: 'Archived', cls: 'bg-slate/12 text-muted ring-line-strong', dot: 'bg-slate' },
 };
 function StatusChip({ status }: { status: string }) {
@@ -225,7 +225,7 @@ function WorkspaceCard({ w, onEdit }: { w: Workspace; onEdit: (w: Workspace) => 
         <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(var(--fv-grid-dot)_1px,transparent_1px)] [background-size:14px_14px]" />
         <Silhouette areas={w.geographies} className="absolute right-14 top-1/2 h-[88px] w-[88px] -translate-y-1/2 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-3deg]" />
         <div className="absolute left-4 top-3.5"><StatusChip status={w.status} /></div>
-        {w.status === 'draft' && <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-[11.5px] font-medium text-[#8F6413]"><LuMap className="h-3.5 w-3.5" />Geography not chosen yet</div>}
+        {w.status === 'draft' && <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-[11.5px] font-medium text-warning-fg"><LuMap className="h-3.5 w-3.5" />Geography not chosen yet</div>}
         {w.status !== 'draft' && <div className="absolute bottom-3 left-4 max-w-[60%] truncate text-[11.5px] font-medium text-muted"><LuGlobe className="mr-1 inline h-3.5 w-3.5 text-indigo" />{place || 'Location details unavailable'}</div>}
         <Popover className="w-52" trigger={({ toggle, ref }) => (
           <button ref={ref} onClick={toggle} aria-label={`Actions for ${w.name}`} className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-surface/80 text-muted shadow-[var(--shadow-card)] backdrop-blur transition hover:text-fg">

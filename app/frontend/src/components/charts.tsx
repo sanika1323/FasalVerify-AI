@@ -6,7 +6,7 @@ import { statusColor, statusLabel, StatusShape } from './ui';
 
 const AXIS = 'var(--fv-faint)';
 const GRID = 'var(--fv-line)';
-const SERIES = ['#6558F5', '#37C9E8', '#D7A94D', '#9B8AFB', '#E5675B', '#3FB68B', '#777F8C'];
+const SERIES = ['var(--fv-primary)', '#2E9AA0', '#D69A37', '#8C6FD1', '#D45B5B', '#25866A', '#8A97A8'];
 
 type Tip = { x: number; y: number; html: React.ReactNode } | null;
 function useTip() {
@@ -50,7 +50,7 @@ export function HBars({ rows, width, unit, stacked = true }: { rows: { key: stri
 }
 
 // ------------------------------------------------------------------ vertical bars / histogram
-export function Columns({ data, width, height, color = '#6558F5', unit, max, line: lineData, lineLabel, flags }: { data: { label: string; n: number; color?: string }[]; width: number; height: number; color?: string; unit?: string; max?: number; line?: number[]; lineLabel?: string; flags?: number[] }) {
+export function Columns({ data, width, height, color = 'var(--fv-primary)', unit, max, line: lineData, lineLabel, flags }: { data: { label: string; n: number; color?: string }[]; width: number; height: number; color?: string; unit?: string; max?: number; line?: number[]; lineLabel?: string; flags?: number[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { setTip, el } = useTip();
   const m = { t: 8, r: lineData ? 30 : 6, b: 22, l: 34 };

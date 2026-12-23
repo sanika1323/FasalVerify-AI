@@ -68,7 +68,7 @@ export default function EarthExplorer() {
   }, []);
 
   // ---------------------------------------------------------------- saving the view per workspace
-  const saveTimer = useRef<any>();
+  const saveTimer = useRef<any>(null);
   const scheduleSave = useCallback((c: Cam) => {
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
@@ -147,7 +147,7 @@ export default function EarthExplorer() {
     <div ref={rootRef} className="fv-earth relative h-full w-full overflow-hidden bg-[#01030A] text-[15px] text-hud">
       <div ref={holder} className="fv-globe absolute inset-0" />
       {engine !== 'ready' && <div className="fv-space absolute inset-0" aria-hidden />}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#01030A]/70 to-transparent" />
+      <div className="fv-earth-shade-top pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#01030A]/70 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#01030A]/70 to-transparent" />
 
       {/* top bar */}
@@ -225,8 +225,8 @@ function WorkspaceSwitcher({ items, active, loading, onOpen, onNew, onManage, ic
   const archived = useQuery<{ items: Workspace[] }>(showArchived ? listKey('archived') : null, () => loadList('archived'), { staleMs: 0 });
   const AI = active ? iconFor(active) : LuLayers;
   return (
-    <Popover className="w-[380px]" trigger={({ toggle, ref }) => (
-      <button ref={ref} onClick={toggle} className="flex h-12 min-w-0 max-w-[300px] shrink-0 items-center gap-3 rounded-xl border border-hud/12 bg-panel/[0.9] px-3.5 text-left backdrop-blur-xl hover:bg-hud/10">
+    <Popover className="w-[380px]" trigger={({ toggle, ref, open }) => (
+      <button ref={ref} onClick={toggle} aria-expanded={open} className="fv-earth-glass flex h-12 min-w-0 max-w-[300px] shrink-0 items-center gap-3 rounded-xl border border-hud/12 px-3.5 text-left backdrop-blur-xl transition">
         <AI className="h-5 w-5 shrink-0 text-violet" />
         <span className="min-w-0"><span className="block truncate text-[14.5px] font-semibold text-hud">{loading ? 'Loading…' : active ? active.name : 'No workspace'}</span>
           <span className="block truncate text-[12.5px] text-hud/60">{active ? [active.season_label && `${active.season_label} ${active.season_year ?? ''}`, active.my_role_label].filter(Boolean).join(' · ') : 'Create one to begin'}</span></span>

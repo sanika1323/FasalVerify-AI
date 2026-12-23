@@ -3,7 +3,7 @@ import { createStore } from '../lib/core';
 
 declare global { interface Window { maplibregl?: any } }
 
-export type BasemapId = 'satellite' | 'streets' | 'terrain';
+export type BasemapId = 'satellite' | 'streets' | 'terrain' | 'light' | 'dark';
 export type Camera = { lon: number; lat: number; zoom: number; bearing: number; pitch: number };
 
 /** The one live map, shared by the canvas, the toolbar and the workflow widget. */
@@ -44,6 +44,16 @@ export const BASEMAPS: Record<BasemapId, { name: string; description: string; ti
     tiles: ['a', 'b', 'c'].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`), maxzoom: 17,
     attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, SRTM · Style © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)',
   },
+  light: {
+    name: 'Light', description: 'Muted light map for analytical overlays (CARTO Positron)',
+    tiles: ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png`), maxzoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+  },
+  dark: {
+    name: 'Dark', description: 'Dark map for the dark theme and bright overlays (CARTO Dark Matter)',
+    tiles: ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png`), maxzoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+  },
 };
 const LABELS = {
   tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
@@ -52,12 +62,23 @@ const LABELS = {
 
 /** Something drawn above the basemap. The list order is the drawing order: first = top. */
 export type Overlay =
-  | { id: string; kind: 'image'; url: string; corners: number[][]; visible: boolean; opacity: number }
+  | { id: string; kind: 'image'; url: string; corners: number[][]; visible: boolean; opacity: number; title?: string }
   | { id: string; kind: 'geojson'; data: any; visible: boolean; opacity: number; color: string; dashed?: boolean; fill?: number; width?: number;
       /** Colour features by a property value (categorical). */
-      colorBy?: { prop: string; stops: Record<string, string>; fallback?: string }; title?: string }
+      colorBy?: { prop: string; stops: Record<string, string>; fallback?: string }; title?: string; bounds?: number[] | null }
   | { id: string; kind: 'labels'; visible: boolean; opacity: number };
 
+const HILITE = '#FFC94D';
+const HOVER_LINE = '#FFFFFF';
+function cssVar(name: string, fallback: string) { try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback; } catch { return fallback; } }
+function bboxOf(g: any): number[] | null {
+  if (!g) return null;
+  let b: number[] | null = null;
+  const walk = (c: any) => { if (typeof c[0] === 'number') { b = b ? [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])] : [c[0], c[1], c[0], c[1]]; } else for (const x of c) walk(x); };
+  if (g.type === 'GeometryCollection') for (const x of g.geometries) { const y = bboxOf(x); if (y) b = b ? [Math.min(b[0], y[0]), Math.min(b[1], y[1]), Math.max(b[2], y[2]), Math.max(b[3], y[3])] : y; }
+  else walk(g.coordinates);
+  return b;
+}
 const EMPTY = { type: 'FeatureCollection', features: [] as any[] };
 const parts = (o: Overlay) => (o.kind === 'image' ? [`${o.id}::img`] : o.kind === 'labels' ? [`${o.id}::lbl`] : [`${o.id}::fill`, `${o.id}::line`, `${o.id}::pt`]);
 
@@ -75,7 +96,7 @@ export class GisMap {
   constructor(ml: any, container: HTMLElement, opts: { basemap: BasemapId; camera: Camera | null; events: MapEvents }) {
     this.ml = ml;
     const sources: Record<string, any> = {};
-    const layers: any[] = [{ id: 'background', type: 'background', paint: { 'background-color': '#E7E6DF' } }];
+    const layers: any[] = [{ id: 'background', type: 'background', paint: { 'background-color': cssVar('--fv-map-bg', '#E7E6DF') } }];
     for (const [id, b] of Object.entries(BASEMAPS)) {
       sources[`basemap-${id}`] = { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom, attribution: b.attribution };
       layers.push({ id: `basemap-${id}`, type: 'raster', source: `basemap-${id}`, layout: { visibility: id === opts.basemap ? 'visible' : 'none' }, paint: { 'raster-fade-duration': 200 } });
@@ -102,6 +123,69 @@ export class GisMap {
   }
 
   whenReady() { return this.ready; }
+
+  /** Re-read theme tokens (map background behind tiles). */
+  applyTheme() { this.ready.then(() => { try { this.map.setPaintProperty('background', 'background-color', cssVar('--fv-map-bg', '#E7E6DF')); } catch { /* style not ready */ } }); }
+
+  // ---------------------------------------------------------------- hover & selection (vector overlays)
+  private hovered: { source: string; id: number } | null = null;
+  private selected = new Map<string, { source: string; id: number; feature: any }>();
+  private vectorLayers() { return [...this.overlays.values()].filter((o) => o.kind === 'geojson' && o.visible).flatMap((o) => parts(o)).filter((l) => this.map.getLayer(l)); }
+  /** Highlight the feature under the pointer; returns it (or null). */
+  hoverAt(point: { x: number; y: number } | null) {
+    const f = point ? this.map.queryRenderedFeatures([[point.x - 3, point.y - 3], [point.x + 3, point.y + 3]], { layers: this.vectorLayers() })[0] : null;
+    const next = f && f.id !== undefined ? { source: f.source, id: f.id as number } : null;
+    if (this.hovered && (!next || next.source !== this.hovered.source || next.id !== this.hovered.id)) this.setState(this.hovered, { hover: false });
+    if (next) this.setState(next, { hover: true });
+    this.hovered = next;
+    this.map.getCanvas().style.cursor = next ? 'pointer' : '';
+    return f ? { layer: String(f.layer.id).split('::')[0], title: (this.overlays.get(String(f.source)) as any)?.title || String(f.source), properties: f.properties } : null;
+  }
+  /** Select the top feature at a point. add=true keeps the existing selection (shift-click). Returns the selection size. */
+  selectAt(point: { x: number; y: number }, add: boolean) {
+    const f = this.map.queryRenderedFeatures([[point.x - 3, point.y - 3], [point.x + 3, point.y + 3]], { layers: this.vectorLayers() })[0];
+    if (!add) this.clearSelection();
+    if (!f || f.id === undefined) return this.selected.size;
+    const key = `${f.source}#${f.id}`;
+    if (this.selected.has(key)) { this.setState(this.selected.get(key)!, { selected: false }); this.selected.delete(key); }
+    else { const ref = { source: String(f.source), id: f.id as number, feature: { type: 'Feature', properties: f.properties, geometry: f.geometry } }; this.selected.set(key, ref); this.setState(ref, { selected: true }); }
+    return this.selected.size;
+  }
+  clearSelection() { for (const r of this.selected.values()) this.setState(r, { selected: false }); this.selected.clear(); }
+  selection() { return { type: 'FeatureCollection', features: [...this.selected.values()].map((r) => r.feature) }; }
+  private setState(r: { source: string; id: number }, st: Record<string, boolean>) { try { if (this.map.getSource(r.source)) this.map.setFeatureState({ source: r.source, id: r.id }, st); } catch { /* gone */ } }
+
+  /** Find features in visible vector overlays whose properties contain the text (e.g. a parcel id). */
+  search(text: string, limit = 8) {
+    const q = text.trim().toLowerCase(); if (!q) return [];
+    const out: { title: string; label: string; bounds: number[] }[] = []; const seen = new Set<string>();
+    for (const o of this.overlays.values()) {
+      if (o.kind !== 'geojson' || !o.visible || !this.map.getSource(o.id)) continue;
+      for (const f of this.map.querySourceFeatures(o.id)) {
+        const props = f.properties || {};
+        const hit = Object.entries(props).find(([, v]) => v !== null && String(v).toLowerCase().includes(q));
+        if (!hit) continue;
+        const key = `${o.id}:${f.id ?? JSON.stringify(props).slice(0, 80)}`; if (seen.has(key)) continue; seen.add(key);
+        const b = bboxOf(f.geometry); if (!b) continue;
+        out.push({ title: o.title || o.id, label: `${hit[0].replace(/_/g, ' ')}: ${hit[1]}`, bounds: b });
+        if (out.length >= limit) return out;
+      }
+    }
+    return out;
+  }
+  /** Bounds of an overlay, if known. */
+  boundsOf(id: string): number[] | null {
+    const o = this.overlays.get(id) as any; if (!o) return null;
+    if (o.kind === 'image') { const xs = o.corners.map((c: number[]) => c[0]), ys = o.corners.map((c: number[]) => c[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+    if (o.kind === 'geojson') {
+      if (o.bounds) return o.bounds;
+      const fs = this.map.getSource(id) ? this.map.querySourceFeatures(id) : [];
+      let b: number[] | null = null;
+      for (const f of fs) { const x = bboxOf(f.geometry); if (x) b = b ? [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])] : x; }
+      return b;
+    }
+    return null;
+  }
 
   setBasemap(id: BasemapId) {
     for (const k of Object.keys(BASEMAPS)) if (this.map.getLayer(`basemap-${k}`)) this.map.setLayoutProperty(`basemap-${k}`, 'visibility', k === id ? 'visible' : 'none');
@@ -164,7 +248,7 @@ export class GisMap {
       return;
     }
     const src = this.map.getSource(o.id);
-    if (!src) this.map.addSource(o.id, { type: 'geojson', data: o.data || EMPTY });
+    if (!src) this.map.addSource(o.id, { type: 'geojson', data: o.data || EMPTY, generateId: true });
     else if (prev && prev.data !== o.data) src.setData(o.data || EMPTY);
     const [fill, line, pt] = parts(o);
     const polys = ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, false];
@@ -174,10 +258,13 @@ export class GisMap {
     for (const p of [fill, line, pt]) this.map.setLayoutProperty(p, 'visibility', vis);
     const col = o.colorBy ? ['match', ['to-string', ['get', o.colorBy.prop]], ...Object.entries(o.colorBy.stops).flat(), o.colorBy.fallback || o.color] : o.color;
     this.map.setPaintProperty(fill, 'fill-color', col);
-    this.map.setPaintProperty(fill, 'fill-opacity', (o.fill ?? 0.12) * o.opacity);
-    this.map.setPaintProperty(line, 'line-color', col);
+    const base = (o.fill ?? 0.12) * o.opacity;
+    const st = (k: string) => ['boolean', ['feature-state', k], false];
+    this.map.setPaintProperty(fill, 'fill-opacity', ['case', st('selected'), Math.min(0.85, base + 0.35), st('hover'), Math.min(0.8, base + 0.22), base]);
+    this.map.setPaintProperty(line, 'line-color', ['case', st('selected'), HILITE, st('hover'), HOVER_LINE, col]);
     this.map.setPaintProperty(line, 'line-opacity', o.opacity);
-    this.map.setPaintProperty(line, 'line-width', o.width ?? 2);
+    const w = o.width ?? 2;
+    this.map.setPaintProperty(line, 'line-width', ['case', st('selected'), w + 2, st('hover'), w + 1.2, w]);
     if (o.dashed) this.map.setPaintProperty(line, 'line-dasharray', [2, 1.5]);
     this.map.setPaintProperty(pt, 'circle-color', col);
     this.map.setPaintProperty(pt, 'circle-opacity', o.opacity);
@@ -185,6 +272,8 @@ export class GisMap {
   }
 
   private remove(id: string) {
+    for (const [k, r] of this.selected) if (r.source === id) this.selected.delete(k);
+    if (this.hovered?.source === id) this.hovered = null;
     const o = this.overlays.get(id);
     if (o) for (const p of parts(o)) if (this.map.getLayer(p)) this.map.removeLayer(p);
     if (this.map.getSource(id)) this.map.removeSource(id);

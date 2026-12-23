@@ -1,7 +1,7 @@
 // Global platform navigation. Labels are domain-neutral; project-specific modules appear under Intelligence.
 import type { IconType } from 'react-icons';
 import {
-  LuLayoutDashboard, LuFolderKanban, LuBriefcase, LuDatabase, LuMap, LuWorkflow, LuBrainCircuit, LuRadar, LuBot, LuFileText, LuSettings,
+  LuLayoutDashboard, LuPanelsTopLeft, LuFolders, LuDatabase, LuMap, LuWorkflow, LuBrainCircuit, LuScanSearch, LuBot, LuChartNoAxesCombined, LuSettings2,
   LuUsers, LuKeyRound, LuPlug, LuScrollText, LuActivity, LuGlobe,
 } from 'react-icons/lu';
 
@@ -9,16 +9,16 @@ export type PNav = { path: string; label: string; icon: IconType; perm?: string;
 
 export const PRIMARY: PNav[] = [
   { path: '/overview', label: 'Overview', icon: LuLayoutDashboard, needsProject: true, description: 'Project status, readiness and recent activity.' },
-  { path: '/workspaces', label: 'Workspaces', icon: LuFolderKanban, description: 'Logical environments that hold related projects.' },
-  { path: '/projects', label: 'Projects', icon: LuBriefcase, description: 'Independent analytical initiatives in the active workspace.' },
-  { path: '/data', label: 'Data Management', icon: LuDatabase, needsProject: true, description: 'Dataset inventory, uploads, roles, provenance and readiness.' },
-  { path: '/map', label: 'Geospatial Map', icon: LuMap, needsProject: true, description: 'Layers, areas of interest, measurement and visualisation.' },
-  { path: '/processing', label: 'Processing Pipeline', icon: LuWorkflow, needsProject: true, description: 'Preprocessing, feature engineering and the job monitor.' },
+  { path: '/workspaces', label: 'Workspaces', icon: LuPanelsTopLeft, description: 'Logical environments that hold related projects.' },
+  { path: '/projects', label: 'Projects', icon: LuFolders, description: 'Independent analytical initiatives in the active workspace.' },
+  { path: '/data', label: 'Data', icon: LuDatabase, needsProject: true, description: 'Dataset inventory, uploads, roles, provenance and readiness.' },
+  { path: '/map', label: 'Map', icon: LuMap, needsProject: true, description: 'Layers, areas of interest, measurement and visualisation.' },
+  { path: '/processing', label: 'Processing', icon: LuWorkflow, needsProject: true, description: 'Preprocessing, feature engineering and the job monitor.' },
   { path: '/models', label: 'AI Model Studio', icon: LuBrainCircuit, needsProject: true, description: 'Train, evaluate, compare and approve model versions.' },
-  { path: '/intelligence', label: 'Intelligence', icon: LuRadar, needsProject: true, description: 'Analytical results configured for the active project.' },
+  { path: '/intelligence', label: 'Intelligence', icon: LuScanSearch, needsProject: true, description: 'Analytical results configured for the active project.' },
   { path: '/agents', label: 'Agentic AI', icon: LuBot, needsProject: true, description: 'Supervised agent runs, traces, approvals and audit.' },
-  { path: '/reports', label: 'Reports', icon: LuFileText, needsProject: true, description: 'Report drafts, approvals and exports.' },
-  { path: '/settings', label: 'Settings', icon: LuSettings, description: 'Profile, appearance, security and project settings.' },
+  { path: '/reports', label: 'Reports', icon: LuChartNoAxesCombined, needsProject: true, description: 'Report drafts, approvals and exports.' },
+  { path: '/settings', label: 'Settings', icon: LuSettings2, description: 'Profile, appearance, security and project settings.' },
 ];
 
 export const ADMIN: PNav[] = [

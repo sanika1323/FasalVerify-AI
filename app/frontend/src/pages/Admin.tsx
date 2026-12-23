@@ -377,8 +377,8 @@ export function SettingsPage() {
   return (
     <div>
       <PageHeader eyebrow="Settings" title="Application Settings" description={`Signed in as ${user.email}`} />
-      {section('Appearance', 'Porcelain (light) is the default. The Earth Explorer always uses a dark space theme. Your choice is saved to your account.', <div className="space-y-4">
-        <div className="grid max-w-md grid-cols-3 gap-2">{([['dark', LuMoon, 'Graphite'], ['light', LuSun, 'Porcelain'], ['system', LuMonitor, 'System']] as const).map(([v, I, l]) => <button key={v} onClick={() => setTheme(v)} className={cn('flex flex-col items-center gap-2 rounded-lg py-4 text-[12.5px] hairline', theme === v ? 'bg-indigo/10 ring-1 ring-indigo/60' : 'bg-surface hover:bg-surface-2')}><I className="h-5 w-5" />{l}</button>)}</div>
+      {section('Appearance', 'Light, dark, or follow your system. Saved on this device and to your account; the Earth Explorer keeps its space theme.', <div className="space-y-4">
+        <div className="grid max-w-md grid-cols-3 gap-2">{([['light', LuSun, 'Light'], ['dark', LuMoon, 'Dark'], ['system', LuMonitor, 'System']] as const).map(([v, I, l]) => <button key={v} onClick={() => setTheme(v)} className={cn('flex flex-col items-center gap-2 rounded-lg py-4 text-[12.5px] hairline', theme === v ? 'bg-[var(--fv-accent-soft)] text-indigo ring-2 ring-indigo' : 'bg-surface hover:bg-surface-2')}><I className="h-5 w-5" />{l}</button>)}</div>
         <div className="flex max-w-md items-center justify-between rounded-lg bg-surface px-4 py-3 hairline"><div><div className="text-[13px]">Reduce motion</div><div className="text-[12px] text-muted">Also respects your operating-system setting</div></div><Switch checked={reduced} onChange={(v) => { setReduced(v); applyReducedMotion(v); api('/me/preferences', { method: 'PATCH', body: { reduced_motion: v } }); }} /></div>
       </div>)}
       {section('Language', 'Applies to navigation and shared labels.', <div className="flex max-w-md flex-col gap-3">

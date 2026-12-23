@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Classes the scanner misses at the very end of a cn(...) call. */
+@source inline("w-[232px] w-[268px] translate-x-[2px] group-hover:text-[#D5E3F5] group-hover:text-[#BFD3EC] text-[#F3CF7A]");
 
 @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -46,6 +48,8 @@
   --color-slate: #777F8C;
   --color-hud: var(--fv-hud);
   --color-panel: var(--fv-panel);
+  --color-solid: var(--fv-solid);
+  --color-warning-fg: var(--fv-warning-fg);
 
   --radius-xs: 3px;
   --radius-sm: 5px;
@@ -65,32 +69,41 @@
 }
 
 [data-theme="dark"] {
-  --fv-bg: #17191F;
-  --fv-bg-2: #1B1D24;
-  --fv-surface: #20232B;
-  --fv-surface-2: #252932;
-  --fv-raised: #2A2E38;
-  --fv-line: rgb(255 255 255 / 0.07);
-  --fv-line-strong: rgb(255 255 255 / 0.13);
-  --fv-fg: #ECEDF0;
-  --fv-fg-2: #C9CCD3;
-  --fv-muted: #8E95A2;
-  --fv-faint: #5E6572;
-  --fv-grid-dot: rgb(255 255 255 / 0.045);
+  /* Platform dark design system — deep navy. Not an inversion of light: surfaces step up in lightness. */
+  --fv-bg: #0B1220;
+  --fv-bg-2: #0E1626;
+  --fv-surface: #111C2D;
+  --fv-surface-2: #142134;
+  --fv-raised: #172438;
+  --fv-line: #26364B;
+  --fv-line-strong: #33465F;
+  --fv-fg: #EDF3FA;
+  --fv-fg-2: #C9D5E4;
+  --fv-muted: #9AAAC0;
+  --fv-faint: #6C7E96;
+  --fv-grid-dot: rgb(237 243 250 / 0.05);
   color-scheme: dark;
-  --fv-primary: #4779B8;
-  --fv-primary-2: #7D72F7;
-  --fv-cyan: #37C9E8;
-  --fv-violet: #9B8AFB;
-  --fv-gold: #D7A94D;
-  --fv-success: #3FB68B;
-  --fv-warning: #E3A23B;
-  --fv-critical: #E5675B;
-  --fv-sidebar: #101219;
-  --fv-sidebar-2: #0B0D12;
-  --fv-hud: #FFFFFF;
-  --fv-panel: #0A0F24;
-  --shadow-lift: 0 22px 44px -22px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --fv-primary: #77A9ED;
+  --fv-primary-2: #4D83C4;
+  --fv-solid: #3E73B5;
+  --fv-solid-hover: #4D83C4;
+  --fv-cyan: #77A9ED;
+  --fv-violet: #A3A8F0;
+  --fv-gold: #E2B357;
+  --fv-success: #3FBF93;
+  --fv-warning: #E6AC4C;
+  --fv-warning-fg: #F0C27A;
+  --fv-critical: #EF7B7B;
+  --fv-sidebar: #0D1828;
+  --fv-sidebar-2: #08111E;
+  --fv-hud: #EDF3FA;
+  --fv-panel: #111C2D;
+  --fv-accent-soft: rgb(119 169 237 / 0.13);
+  --fv-map-bg: #0E1726;
+  --fv-code-bg: #070D18;
+  --shadow-pop: 0 18px 50px -18px rgb(0 0 0 / 0.7), 0 0 0 1px #26364B;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 22px 44px -22px rgb(0 0 0 / 0.75), 0 0 0 1px #33465F;
 }
 
 :root:not([data-theme="dark"]), [data-theme="light"] {
@@ -120,6 +133,11 @@
   --fv-hud: #172538;
   --fv-panel: #FFFFFF;
   --fv-accent-soft: #EAF1FA;
+  --fv-solid: #203F66;
+  --fv-solid-hover: #2A5184;
+  --fv-warning-fg: #8F6413;
+  --fv-map-bg: #E7E6DF;
+  --fv-code-bg: #0E1A2B;
   --shadow-pop: 0 18px 50px -18px rgb(20 43 74 / 0.28), 0 0 0 1px rgb(20 43 74 / 0.06);
   --shadow-card: 0 1px 2px 0 rgb(20 43 74 / 0.05), 0 1px 1px 0 rgb(20 43 74 / 0.03);
   --shadow-lift: 0 22px 44px -22px rgb(20 43 74 / 0.30), 0 0 0 1px rgb(32 63 102 / 0.10);
@@ -377,8 +395,8 @@
 .fv-step { animation: fv-step-in .38s cubic-bezier(.2,.8,.2,1) both; scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
 @keyframes fv-step-in { from { opacity: 0; transform: translateX(10px) } to { opacity: 1; transform: none } }
 .fv-step-now { box-shadow: 0 0 0 3px color-mix(in oklab, var(--fv-primary) 18%, transparent); }
-.fv-primary { background: var(--fv-primary); box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 0 8px 18px -10px var(--fv-primary); }
-.fv-primary:hover:not(:disabled) { background: var(--fv-primary-2); transform: translateY(-1px); }
+.fv-primary { background: var(--fv-solid); box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 0 8px 18px -10px var(--fv-primary); }
+.fv-primary:hover:not(:disabled) { background: var(--fv-solid-hover); transform: translateY(-1px); }
 .fv-primary:active:not(:disabled) { transform: translateY(0); }
 .fv-drop { transition: border-color .2s, background-color .2s, transform .2s; }
 .fv-drop-over { transform: scale(1.01); }
@@ -414,3 +432,72 @@
 .fv-page { animation: rise 260ms cubic-bezier(.2,.7,.2,1) both; }
 [data-theme="dark"] .fv-hero { background: linear-gradient(120deg, #0B1526, #142B4A 60%, #1E3A60); }
 [data-theme="dark"] { --fv-accent-soft: rgb(71 121 184 / .16); }
+
+/* ------------------------------------------------------------------ theme-consistency layer
+   Filled accent surfaces use the solid token, so white text keeps its contrast in both themes. */
+[data-theme="dark"] .bg-indigo { background-color: var(--fv-solid); }
+[data-theme="dark"] .hover\:bg-indigo-2:hover { background-color: var(--fv-solid-hover); }
+[data-theme="dark"] .fv-tool { box-shadow: 0 10px 28px -14px rgb(0 0 0 / .7), 0 0 0 1px var(--color-line); }
+[data-theme="dark"] .fv-flow-global { box-shadow: 0 30px 70px -26px rgb(0 0 0 / .8), 0 0 0 1px var(--color-line); }
+[data-theme="dark"] .fv-topbar { background: color-mix(in oklab, var(--color-bg) 80%, transparent); }
+[data-theme="dark"] .fv-map .maplibregl-ctrl-attrib.maplibregl-compact { background: var(--color-raised); color: var(--color-muted); }
+[data-theme="dark"] .fv-map .maplibregl-ctrl-attrib-button { filter: invert(1) hue-rotate(180deg); }
+[data-theme="dark"] .fv-measure-pop .maplibregl-popup-content { background: #172438; box-shadow: 0 0 0 1px #33465F, 0 8px 20px -8px rgb(0 0 0 / .6); }
+[data-theme="dark"] .fv-measure-pop .maplibregl-popup-tip { border-top-color: #172438 !important; border-bottom-color: #172438 !important; }
+[data-theme="dark"] select option { background: var(--fv-surface); color: var(--fv-fg); }
+html.fv-theme-switching *, html.fv-theme-switching *::before, html.fv-theme-switching *::after { transition: none !important; }
+:root { scrollbar-color: var(--fv-line-strong) transparent; }
+
+/* Tooltip: elements with data-tt get a floating label (rendered once, fixed-position, by <GlobalTooltip/>). */
+.fv-gtip { position: fixed; z-index: 400; pointer-events: none; max-width: 300px; padding: 6px 9px; border-radius: 7px;
+  font: 500 11.5px/1.45 var(--font-sans); color: #EDF3FA; background: #142B4A; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .45); animation: fv-gtip .14s ease-out both; }
+[data-theme="dark"] .fv-gtip { background: #22344D; box-shadow: 0 0 0 1px #33465F, 0 10px 30px -10px rgb(0 0 0 / .6); }
+@keyframes fv-gtip { from { opacity: 0; transform: translateY(3px) } to { opacity: 1; transform: none } }
+
+/* Skeleton shimmer */
+.fv-skel { background: linear-gradient(90deg, var(--color-surface-2) 0%, color-mix(in oklab, var(--color-surface-2) 60%, var(--color-line)) 50%, var(--color-surface-2) 100%); background-size: 200% 100%; animation: fv-skel 1.3s ease-in-out infinite; border-radius: 8px; }
+@keyframes fv-skel { from { background-position: 100% 0 } to { background-position: -100% 0 } }
+
+/* Map: hover / selection feedback and layer drag */
+.fv-layer-drag { opacity: .45; }
+.fv-layer-over { box-shadow: inset 0 2px 0 var(--fv-primary); }
+
+/* ------------------------------------------------------------------ "wow" layer: hero headers, icon tiles, cards, buttons */
+.fv-hero-lite { background:
+  radial-gradient(60% 160% at 100% 0%, color-mix(in oklab, var(--fv-cyan) 16%, transparent), transparent 60%),
+  radial-gradient(50% 140% at 0% 100%, color-mix(in oklab, var(--fv-violet) 10%, transparent), transparent 60%),
+  linear-gradient(120deg, var(--color-surface), color-mix(in oklab, var(--color-surface) 92%, var(--fv-primary)));
+  box-shadow: var(--shadow-card); }
+.fv-hero-lite > .fv-hero-orbit { width: 300px; height: 300px; right: -90px; top: -150px; opacity: .7; }
+.fv-hero-lite > .fv-hero-orbit::after { content: ''; position: absolute; top: 50%; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--fv-cyan); box-shadow: 0 0 14px var(--fv-cyan); }
+.fv-icon-solid { background: linear-gradient(135deg, #2B5FBF, #3C9BE0); box-shadow: 0 12px 26px -12px rgb(43 95 191 / .8), inset 0 1px 0 rgb(255 255 255 / .25); }
+.fv-icon-tile { color: var(--fv-primary); background: linear-gradient(135deg, color-mix(in oklab, var(--fv-primary) 16%, transparent), color-mix(in oklab, var(--fv-cyan) 14%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fv-primary) 14%, transparent); }
+.fv-card { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; }
+.fv-card:hover { box-shadow: 0 18px 40px -24px rgb(20 43 74 / .35), 0 0 0 1px color-mix(in oklab, var(--fv-primary) 14%, transparent); }
+button.fv-stat:hover, .fv-stat:hover { transform: translateY(-3px); }
+[data-theme="dark"] .fv-card:hover { box-shadow: 0 18px 40px -20px rgb(0 0 0 / .7), 0 0 0 1px color-mix(in oklab, var(--fv-primary) 30%, transparent); }
+.fv-btn-primary { color: #fff; background: linear-gradient(110deg, #2456B5, #3A8FDA); box-shadow: 0 10px 22px -12px rgb(36 86 181 / .9), inset 0 1px 0 rgb(255 255 255 / .2); }
+.fv-btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgb(36 86 181 / .95), inset 0 1px 0 rgb(255 255 255 / .2); }
+.fv-btn-primary:active:not(:disabled) { transform: none; }
+.fv-primary { background: linear-gradient(110deg, #2456B5, #3A8FDA) !important; color: #fff; }
+.fv-primary:hover:not(:disabled) { filter: brightness(1.08); }
+[data-theme="dark"] .fv-btn-primary, [data-theme="dark"] .fv-primary { background: linear-gradient(110deg, #2C63C4, #4A9BE6) !important; }
+/* Sidebar active pill like the Workspace Hub */
+.fv-nav-active { background: linear-gradient(110deg, #2456B5, #3A8FDA); box-shadow: 0 10px 24px -12px rgb(58 143 218 / .9), inset 0 1px 0 rgb(255 255 255 / .18); }
+/* Platform pages get the soft ambient glow behind them */
+.fv-main-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.fv-main-ambient::before { content: ''; position: absolute; width: 720px; height: 720px; right: -220px; top: -320px; border-radius: 50%; filter: blur(80px); opacity: .55;
+  background: radial-gradient(circle, color-mix(in oklab, var(--fv-cyan) 30%, transparent), transparent 65%); }
+.fv-main-ambient::after { content: ''; position: absolute; width: 620px; height: 620px; left: -260px; bottom: -300px; border-radius: 50%; filter: blur(90px); opacity: .45;
+  background: radial-gradient(circle, color-mix(in oklab, var(--fv-violet) 22%, transparent), transparent 65%); }
+[data-theme="dark"] .fv-main-ambient::before { opacity: .35; } [data-theme="dark"] .fv-main-ambient::after { opacity: .3; }
+.fv-page > * { animation: fv-page-in .5s cubic-bezier(.2,.8,.2,1) both; }
+.fv-page > *:nth-child(2) { animation-delay: 50ms } .fv-page > *:nth-child(3) { animation-delay: 100ms } .fv-page > *:nth-child(4) { animation-delay: 150ms } .fv-page > *:nth-child(n+5) { animation-delay: 200ms }
+[data-reduced-motion="1"] .fv-page > *, [data-reduced-motion="1"] .fv-hero-orbit { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .fv-page > *, .fv-hero-orbit { animation: none !important; } }
+
+/* Earth Explorer: controls that sit straight on the globe keep an opaque panel on hover / focus in both themes. */
+.fv-earth .fv-earth-glass { background: color-mix(in oklab, var(--fv-panel) 92%, transparent); }
+.fv-earth .fv-earth-glass:hover, .fv-earth .fv-earth-glass:focus, .fv-earth .fv-earth-glass:focus-within, .fv-earth .fv-earth-glass[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--fv-panel) 96%, var(--fv-primary)); border-color: color-mix(in oklab, var(--fv-primary) 45%, transparent); }
+:root:not([data-theme="dark"]) .fv-earth .fv-earth-shade-top { background: linear-gradient(to bottom, rgb(1 3 10 / .35), transparent) !important; }

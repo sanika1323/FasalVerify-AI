@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LuPlus, LuBriefcase, LuArchive, LuArchiveRestore, LuTrash2, LuArrowRight, LuDatabase, LuBrainCircuit, LuBot, LuFileText, LuCheck, LuPencil } from 'react-icons/lu';
+import { LuPlus, LuBriefcase, LuArchive, LuArchiveRestore, LuTrash2, LuArrowRight, LuDatabase, LuBrainCircuit, LuBot, LuFileText, LuCheck, LuPencil, LuFolders } from 'react-icons/lu';
 import { api, cn, fmtDate, navigate, useLocation, useQuery } from '../../lib/core';
 import { Button, Dialog, Field, Input, confirmDialog, toast, toastError } from '../../components/ui';
 import { refreshProject, selectProject, useActiveProject, useStatus, type Project } from '../store';
@@ -32,24 +32,24 @@ export function NewProjectDialog({ open, onClose }: { open: boolean; onClose: ()
         <Field label="Project name"><Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. FasalVerify — Rabi 2026-27, Amravati" maxLength={100} /></Field>
         <Field label="Description" hint="Optional"><Input value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="What this analysis is for" maxLength={1000} /></Field>
         <div>
-          <div className="mb-1.5 text-[12px] font-medium text-fg-2">Category</div>
+          <div className="mb-1.5 text-[13px] font-medium text-fg-2">Category</div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(t.data?.categories || []).map((c) => { const I = CAT_ICONS[c.key] || LuBriefcase; return (
-              <button key={c.key} onClick={() => setCat(c.key)} aria-pressed={cat === c.key} className={cn('flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[12px] font-medium transition', cat === c.key ? 'bg-indigo text-white shadow-[0_8px_20px_-10px_var(--fv-primary)]' : 'text-fg-2 ring-1 ring-line hover:bg-surface-2')}>
+              <button key={c.key} onClick={() => setCat(c.key)} aria-pressed={cat === c.key} className={cn('flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium transition', cat === c.key ? 'bg-indigo text-white shadow-[0_8px_20px_-10px_var(--fv-primary)]' : 'text-fg-2 ring-1 ring-line hover:bg-surface-2')}>
                 <I className="h-4 w-4 shrink-0" /><span className="leading-tight">{c.label}</span></button>); })}
           </div>
         </div>
         <div>
-          <div className="mb-1.5 text-[12px] font-medium text-fg-2">Workflow template</div>
+          <div className="mb-1.5 text-[13px] font-medium text-fg-2">Workflow template</div>
           <div className="grid gap-2">
             {(forCat.length ? forCat : tpls.filter((x) => x.key === 'generic_geospatial')).map((x) => (
               <button key={x.key} onClick={() => setTpl(x.key)} className={cn('rounded-xl p-3 text-left transition', chosen?.key === x.key ? 'bg-[var(--fv-accent-soft)] ring-2 ring-indigo' : 'ring-1 ring-line hover:bg-surface-2')}>
-                <div className="flex items-center gap-2 text-[13px] font-semibold text-fg">{chosen?.key === x.key && <LuCheck className="h-4 w-4 text-indigo" />}{x.label}</div>
-                <p className="mt-0.5 text-[12px] text-muted">{x.summary}</p>
-                <div className="mt-2 flex flex-wrap gap-1">{x.stages.map((s, i) => <span key={s} className="rounded-md bg-surface px-1.5 py-0.5 text-[10.5px] text-fg-2 ring-1 ring-line">{i + 1}. {s}</span>)}</div>
+                <div className="flex items-center gap-2 text-[14px] font-semibold text-fg">{chosen?.key === x.key && <LuCheck className="h-4 w-4 text-indigo" />}{x.label}</div>
+                <p className="mt-0.5 text-[13px] text-muted">{x.summary}</p>
+                <div className="mt-2 flex flex-wrap gap-1">{x.stages.map((s, i) => <span key={s} className="rounded-md bg-surface px-1.5 py-0.5 text-[11.5px] text-fg-2 ring-1 ring-line">{i + 1}. {s}</span>)}</div>
               </button>))}
           </div>
-          {!forCat.length && <p className="mt-1.5 text-[11.5px] text-faint">No specialised template for this category yet — it starts from the generic geospatial workflow, which you can extend.</p>}
+          {!forCat.length && <p className="mt-1.5 text-[12.5px] text-faint">No specialised template for this category yet — it starts from the generic geospatial workflow, which you can extend.</p>}
         </div>
       </div>
     </Dialog>
@@ -75,14 +75,14 @@ function ProjectCard({ p, active }: { p: Project; active: boolean }) {
           <div className="mt-1 flex flex-wrap items-center gap-1.5"><Chip tone="navy">{p.category_label}</Chip>{active && <Chip tone="success" icon={LuCheck}>Active</Chip>}{p.status === 'archived' && <Chip>Archived</Chip>}</div>
         </div>
       </div>
-      <p className="mt-3 line-clamp-2 min-h-[34px] text-[12.5px] text-muted">{p.description || p.config.summary}</p>
-      {st.data && <div className="mt-3"><div className="mb-1 flex justify-between text-[11.5px] text-muted"><span>{p.config.label}</span><span className="font-semibold text-fg-2">{st.data.completed}/{st.data.total} stages</span></div><Progress value={st.data.percent} /></div>}
+      <p className="mt-3 line-clamp-2 min-h-[34px] text-[13.5px] text-muted">{p.description || p.config.summary}</p>
+      {st.data && <div className="mt-3"><div className="mb-1 flex justify-between text-[12.5px] text-muted"><span>{p.config.label}</span><span className="font-semibold text-fg-2">{st.data.completed}/{st.data.total} stages</span></div><Progress value={st.data.percent} /></div>}
       <div className="mt-4 grid grid-cols-4 gap-2 text-center">
         {[[LuDatabase, p.counts?.datasets, 'Datasets'], [LuBrainCircuit, p.counts?.models, 'Models'], [LuBot, p.counts?.agent_runs, 'Agent runs'], [LuFileText, p.counts?.reports, 'Reports']].map(([Ic, v, l]: any) => (
-          <div key={l} className="rounded-lg bg-surface-2 px-1 py-2"><Ic className="mx-auto h-3.5 w-3.5 text-faint" /><div className="mt-0.5 text-[14px] font-semibold tabular-nums text-fg">{v ?? 0}</div><div className="text-[10px] text-muted">{l}</div></div>))}
+          <div key={l} className="rounded-lg bg-surface-2 px-1 py-2"><Ic className="mx-auto h-3.5 w-3.5 text-faint" /><div className="mt-0.5 text-[14px] font-semibold tabular-nums text-fg">{v ?? 0}</div><div className="text-[11px] text-muted">{l}</div></div>))}
       </div>
       <div className="mt-4 flex items-center gap-1.5 border-t border-line pt-3">
-        <span className="flex-1 text-[11px] text-faint">Created {fmtDate(p.created_at)}</span>
+        <span className="flex-1 text-[12px] text-faint">Created {fmtDate(p.created_at)}</span>
         <Button size="icon-sm" variant="ghost" title="Rename" aria-label="Rename" onClick={() => setEdit(true)}><LuPencil className="h-3.5 w-3.5" /></Button>
         {p.status === 'active' ? <Button size="icon-sm" variant="ghost" title="Archive" aria-label="Archive" onClick={() => act({ status: 'archived' }, 'Project archived')}><LuArchive className="h-3.5 w-3.5" /></Button>
           : <Button size="icon-sm" variant="ghost" title="Restore" aria-label="Restore" onClick={() => act({ status: 'active' }, 'Project restored')}><LuArchiveRestore className="h-3.5 w-3.5" /></Button>}
@@ -101,7 +101,7 @@ export default function ProjectsPage() {
   if (!w) return <Empty icon={LuBriefcase} title="Open a workspace first" action={<Button variant="primary" onClick={() => navigate('/workspaces')}>Go to workspaces</Button>}>Projects live inside workspaces.</Empty>;
   return (
     <>
-      <PageTitle eyebrow={w.name} title="Projects" description="Each project is an independent analytical initiative with its own workflow, datasets, processing, models, agents and reports. Switching projects never mixes their data."
+      <PageTitle icon={LuFolders} title="Projects" description="Independent analytical projects, each with its own data and models."
         actions={<Button variant="primary" size="lg" onClick={() => setOpen(true)}><LuPlus className="h-4 w-4" />New project</Button>} />
       {!loading && !projects.length && <div className="rounded-2xl border border-dashed border-line-strong bg-surface"><Empty icon={LuBriefcase} title="No projects yet" action={<Button variant="primary" onClick={() => setOpen(true)}><LuPlus className="h-4 w-4" />Create the first project</Button>}>Start with the FasalVerify crop-verification template, or a generic geospatial or land-cover workflow.</Empty></div>}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{projects.map((p) => <ProjectCard key={p.id} p={p} active={p.id === project?.id} />)}</div>

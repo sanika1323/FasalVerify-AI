@@ -98,17 +98,17 @@ export function AOISelectionWidget({ w, draw, uploader }: { w: Workspace; draw: 
               <button key={m} onClick={() => (m === 'upload' || m === 'extent' ? (setMethod(m), draw?.setMode('idle'), m === 'extent' && rasters.length === 1 && useExtent(rasters[0])) : start(m))} aria-pressed={on} disabled={!w.can_edit_map || (m === 'extent' && !rasters.length)}
                 title={m === 'extent' ? 'Use the full extent of an uploaded raster' : undefined}
                 className={cn('flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 text-center transition disabled:opacity-50', on ? 'bg-indigo text-white shadow-[0_10px_24px_-14px_var(--fv-primary)]' : 'text-fg-2 ring-1 ring-line hover:bg-surface-2 hover:ring-indigo/40')}>
-                <I className="h-[18px] w-[18px]" /><span className="text-[11.5px] font-semibold leading-tight">{l}</span>
+                <I className="h-[18px] w-[18px]" /><span className="text-[12.5px] font-semibold leading-tight">{l}</span>
               </button>);
           })}
         </div>
         {method === 'extent' && rasters.length > 1 && (
           <div className="mt-2.5 space-y-1.5 rounded-xl bg-surface-2 p-3 ring-1 ring-line">
-            <p className="text-[12px] text-muted">Process the whole of which raster?</p>
-            {rasters.map((d) => <button key={d.id} onClick={() => useExtent(d)} className="flex w-full items-center gap-2 rounded-lg bg-surface px-2.5 py-2 text-left text-[12.5px] font-medium text-fg ring-1 ring-line hover:ring-indigo/40"><LuScan className="h-4 w-4 text-indigo" /><span className="min-w-0 flex-1 truncate">{d.name}</span><LuArrowRight className="h-3.5 w-3.5 text-faint" /></button>)}
+            <p className="text-[13px] text-muted">Process the whole of which raster?</p>
+            {rasters.map((d) => <button key={d.id} onClick={() => useExtent(d)} className="flex w-full items-center gap-2 rounded-lg bg-surface px-2.5 py-2 text-left text-[13.5px] font-medium text-fg ring-1 ring-line hover:ring-indigo/40"><LuScan className="h-4 w-4 text-indigo" /><span className="min-w-0 flex-1 truncate">{d.name}</span><LuArrowRight className="h-3.5 w-3.5 text-faint" /></button>)}
           </div>)}
         {drawing && (
-          <div className="fv-hint mt-2.5 flex items-start gap-2 rounded-xl bg-indigo/[0.07] px-3 py-2 text-[12px] text-fg-2 ring-1 ring-indigo/20">
+          <div className="fv-hint mt-2.5 flex items-start gap-2 rounded-xl bg-indigo/[0.07] px-3 py-2 text-[13px] text-fg-2 ring-1 ring-indigo/20">
             <LuMousePointerClick className="mt-0.5 h-4 w-4 shrink-0 text-indigo" />
             {st?.mode === 'polygon'
               ? <span>Click on the map to add points. <b>Double-click</b>, click the first point or press <b>Enter</b> to finish. <b>Backspace</b> removes the last point, <b>Esc</b> cancels.{st.drafting.length ? ` · ${st.drafting.length} point${st.drafting.length > 1 ? 's' : ''}` : ''}</span>
@@ -118,13 +118,13 @@ export function AOISelectionWidget({ w, draw, uploader }: { w: Workspace; draw: 
           </div>)}
         {method === 'upload' && (
           <div className="mt-2.5 space-y-2 rounded-xl bg-surface-2 p-3 ring-1 ring-line">
-            <p className="text-[12px] text-muted">Use a polygon boundary you uploaded (GeoJSON, GeoPackage or zipped Shapefile), or add one now.</p>
+            <p className="text-[13px] text-muted">Use a polygon boundary you uploaded (GeoJSON, GeoPackage or zipped Shapefile), or add one now.</p>
             {vectors.length ? vectors.map((d) => (
               <button key={d.id} onClick={() => fromBoundary(d.id)} disabled={!!busy} className="flex w-full items-center gap-2 rounded-lg bg-surface px-2.5 py-2 text-left ring-1 ring-line transition hover:ring-indigo/40 disabled:opacity-60">
-                <LuShapes className="h-4 w-4 text-indigo" /><span className="min-w-0 flex-1"><span className="block truncate text-[12.5px] font-medium text-fg">{d.name}</span><span className="block text-[11px] text-muted">{d.meta.feature_count} feature(s) · {d.meta.crs?.name}</span></span>
+                <LuShapes className="h-4 w-4 text-indigo" /><span className="min-w-0 flex-1"><span className="block truncate text-[13.5px] font-medium text-fg">{d.name}</span><span className="block text-[12px] text-muted">{d.meta.feature_count} feature(s) · {d.meta.crs?.name}</span></span>
                 {busy === 'upload' ? <Spinner className="h-3.5 w-3.5" /> : <LuArrowRight className="h-3.5 w-3.5 text-faint" />}
-              </button>)) : <p className="text-[12px] text-faint">No polygon boundaries uploaded yet.</p>}
-            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-line-strong py-2 text-[12px] font-medium text-indigo hover:bg-surface">
+              </button>)) : <p className="text-[13px] text-faint">No polygon boundaries uploaded yet.</p>}
+            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-line-strong py-2 text-[13px] font-medium text-indigo hover:bg-surface">
               <LuUpload className="h-3.5 w-3.5" />Upload a boundary file
               <input type="file" accept=".geojson,.json,.gpkg,.zip" className="hidden" onChange={(e) => { if (e.target.files?.length) uploader.add(e.target.files); e.target.value = ''; }} />
             </label>
@@ -135,21 +135,21 @@ export function AOISelectionWidget({ w, draw, uploader }: { w: Workspace; draw: 
         <Section title={current?.confirmed && !dirty ? 'Confirmed area' : 'Selected area'} className="border-t border-line">
           <div className={cn('rounded-xl p-3 ring-1', current?.confirmed && !dirty ? 'bg-success/[0.07] ring-success/30' : 'bg-warning/[0.08] ring-warning/30')}>
             <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} aria-label="Area name" className="w-full bg-transparent text-[14px] font-semibold text-fg outline-none" />
-            <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+            <div className="mt-2 grid grid-cols-3 gap-2 text-[12px]">
               <div><div className="text-muted">Area</div><div className="text-[14px] font-semibold tabular-nums text-fg">{fmtArea(area)}</div></div>
               <div><div className="text-muted">Vertices</div><div className="text-[14px] font-semibold tabular-nums text-fg">{vertices}</div></div>
-              <div><div className="text-muted">Status</div><div className={cn('text-[12.5px] font-semibold', current?.confirmed && !dirty ? 'text-success' : 'text-[#8F6413]')}>{current?.confirmed && !dirty ? 'Confirmed' : dirty && current ? 'Edited' : 'Not confirmed'}</div></div>
+              <div><div className="text-muted">Status</div><div className={cn('text-[13.5px] font-semibold', current?.confirmed && !dirty ? 'text-success' : 'text-warning-fg')}>{current?.confirmed && !dirty ? 'Confirmed' : dirty && current ? 'Edited' : 'Not confirmed'}</div></div>
             </div>
-            {box && <div className="mt-2 font-mono text-[10.5px] leading-relaxed text-fg-2">N {box[3].toFixed(5)}° · S {box[1].toFixed(5)}°<br />W {box[0].toFixed(5)}° · E {box[2].toFixed(5)}°</div>}
+            {box && <div className="mt-2 font-mono text-[11.5px] leading-relaxed text-fg-2">N {box[3].toFixed(5)}° · S {box[1].toFixed(5)}°<br />W {box[0].toFixed(5)}° · E {box[2].toFixed(5)}°</div>}
             <CoverageNote box={box} rasters={rasters} />
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {geom.type === 'Polygon' && <Secondary className="h-8 text-[12px]" onClick={() => draw?.setMode(st?.mode === 'edit' ? 'idle' : 'edit')}><LuPencil className="h-3.5 w-3.5" />{st?.mode === 'edit' ? 'Done editing' : 'Edit shape'}</Secondary>}
-            <Secondary className="h-8 text-[12px]" onClick={() => box && mapHandle.get().map?.fitBounds(box, { padding: PAD })}><LuFocus className="h-3.5 w-3.5" />Zoom to</Secondary>
-            {(dirty || !current) && <Secondary className="h-8 text-[12px]" onClick={reset}><LuRotateCcw className="h-3.5 w-3.5" />Reset</Secondary>}
-            {current && <button onClick={() => remove(current)} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium text-critical hover:bg-critical/10"><LuTrash2 className="h-3.5 w-3.5" />Delete</button>}
+            {geom.type === 'Polygon' && <Secondary className="h-8 text-[13px]" onClick={() => draw?.setMode(st?.mode === 'edit' ? 'idle' : 'edit')}><LuPencil className="h-3.5 w-3.5" />{st?.mode === 'edit' ? 'Done editing' : 'Edit shape'}</Secondary>}
+            <Secondary className="h-8 text-[13px]" onClick={() => box && mapHandle.get().map?.fitBounds(box, { padding: PAD })}><LuFocus className="h-3.5 w-3.5" />Zoom to</Secondary>
+            {(dirty || !current) && <Secondary className="h-8 text-[13px]" onClick={reset}><LuRotateCcw className="h-3.5 w-3.5" />Reset</Secondary>}
+            {current && <button onClick={() => remove(current)} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-critical hover:bg-critical/10"><LuTrash2 className="h-3.5 w-3.5" />Delete</button>}
           </div>
-          {st?.mode === 'edit' && <p className="mt-2 text-[11.5px] text-muted">Drag the white points to move them, drag a small dot to add a point, Alt-click a point to remove it.</p>}
+          {st?.mode === 'edit' && <p className="mt-2 text-[12.5px] text-muted">Drag the white points to move them, drag a small dot to add a point, Alt-click a point to remove it.</p>}
         </Section>
       )}
 
@@ -161,7 +161,7 @@ export function AOISelectionWidget({ w, draw, uploader }: { w: Workspace; draw: 
                 <button onClick={() => { ws.set({ aoiId: a.id }); setMethod(null); draw?.setMode('idle'); mapHandle.get().map?.fitBounds(a.bbox, { padding: PAD }); }}
                   className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition', a.id === aoiId ? 'bg-indigo/[0.07] ring-1 ring-indigo/30' : 'hover:bg-surface-2')}>
                   <span className={cn('grid h-7 w-7 shrink-0 place-items-center rounded-md', a.confirmed ? 'bg-success/12 text-success' : 'bg-surface-2 text-muted ring-1 ring-line')}>{a.confirmed ? <LuCircleCheck className="h-4 w-4" /> : <LuPentagon className="h-3.5 w-3.5" />}</span>
-                  <span className="min-w-0 flex-1"><span className="block truncate text-[12.5px] font-medium text-fg">{a.name}</span><span className="block text-[11px] text-muted">{fmtArea(a.area_m2)} · {a.source === 'upload' ? 'from boundary file' : a.source}{a.confirmed ? ' · confirmed' : ''}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-[13.5px] font-medium text-fg">{a.name}</span><span className="block text-[12px] text-muted">{fmtArea(a.area_m2)} · {a.source === 'upload' ? 'from boundary file' : a.source}{a.confirmed ? ' · confirmed' : ''}</span></span>
                 </button>
               </li>))}
           </ul>
@@ -183,10 +183,10 @@ function CoverageNote({ box, rasters }: { box: number[] | null; rasters: { id: s
   const rows = rasters.map((r) => ({ r, c: extentCover(box, r.meta.bounds) ?? 0 }));
   const none = rows.every((x) => x.c === 0);
   return (
-    <div className="mt-2 space-y-0.5 border-t border-black/5 pt-2 text-[11px]">
+    <div className="mt-2 space-y-0.5 border-t border-black/5 pt-2 text-[12px]">
       {rows.slice(0, 4).map(({ r, c }) => (
         <div key={r.id} className="flex items-center gap-2"><span className="min-w-0 flex-1 truncate text-muted">{r.name}</span>
-          <span className={cn('font-medium', c >= 0.999 ? 'text-success' : c > 0 ? 'text-[#8F6413]' : 'text-critical')}>{c >= 0.999 ? 'covers the area' : c > 0 ? `covers ~${Math.round(c * 100)} % of its extent` : 'outside the area'}</span></div>))}
+          <span className={cn('font-medium', c >= 0.999 ? 'text-success' : c > 0 ? 'text-warning-fg' : 'text-critical')}>{c >= 0.999 ? 'covers the area' : c > 0 ? `covers ~${Math.round(c * 100)} % of its extent` : 'outside the area'}</span></div>))}
       {none && <div className="text-critical">The area is outside every raster — processing would have nothing to clip.</div>}
     </div>
   );

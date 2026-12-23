@@ -8,7 +8,7 @@ import { go, ws } from '../store';
 import { CAT_ICON } from './DataStep';
 import { Footer, Primary, Secondary, Section, StepHeader, useAois, useDatasets } from './shared';
 
-const sel = 'h-8 w-full rounded-lg bg-surface px-2 text-[12.5px] text-fg outline-none ring-1 ring-line focus:ring-2 focus:ring-indigo/50';
+const sel = 'h-8 w-full rounded-lg bg-surface px-2 text-[13.5px] text-fg outline-none ring-1 ring-line focus:ring-2 focus:ring-indigo/50';
 
 function readiness(d: Dataset, cover: number | null): { ok: boolean; label: string; tone: 'ok' | 'warn' | 'bad' | 'ref' } {
   if (d.status !== 'ready') return { ok: false, label: d.status === 'failed' ? 'Could not be read' : 'Not ready', tone: 'bad' };
@@ -100,14 +100,14 @@ export function DatasetConfigurationWidget({ w }: { w: Workspace }) {
 
   if (!aoi) return (
     <>
-      <StepHeader eyebrow="Configure" icon={LuSlidersHorizontal} title="Configure Your Analysis">Confirm an area of interest first: processing only ever runs inside it.</StepHeader>
+      <StepHeader eyebrow="Configure" icon={LuSlidersHorizontal} title="Configure analysis">Confirm an area of interest first: processing only ever runs inside it.</StepHeader>
       <Footer onBack={() => go('aoi')}><Primary onClick={() => go('aoi')}>Choose the area</Primary></Footer>
     </>
   );
 
   return (
     <>
-      <StepHeader eyebrow="Configure" icon={LuSlidersHorizontal} title="Configure Your Analysis">
+      <StepHeader eyebrow="Configure" icon={LuSlidersHorizontal} title="Configure analysis">
         Choose the datasets to process inside <span className="font-medium text-fg">{aoi.name}</span> ({fmtArea(aoi.area_m2)}). Compatibility is checked against the area automatically.
       </StepHeader>
       <Section title="Datasets">
@@ -119,62 +119,62 @@ export function DatasetConfigurationWidget({ w }: { w: Workspace }) {
                 <label className={cn('flex cursor-pointer gap-2.5 rounded-xl px-2.5 py-2 ring-1 transition', !r.ok && 'cursor-not-allowed opacity-60', on ? 'bg-indigo/[0.05] ring-indigo/30' : 'ring-line hover:ring-line-strong')}>
                   <input type="checkbox" checked={on} disabled={!r.ok} onChange={() => setPicked((p) => (on ? p.filter((x) => x !== d.id) : [...p, d.id]))} className="mt-1 h-4 w-4 accent-[var(--fv-primary)]" />
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5"><I className="h-3.5 w-3.5 shrink-0 text-muted" /><span className="truncate text-[12.5px] font-semibold text-fg">{d.name}</span></span>
-                    <span className="mt-0.5 block truncate text-[11px] text-muted">{d.kind_label}</span>
-                    <span className="mt-1 grid grid-cols-3 gap-1 text-[10.5px]">
+                    <span className="flex items-center gap-1.5"><I className="h-3.5 w-3.5 shrink-0 text-muted" /><span className="truncate text-[13.5px] font-semibold text-fg">{d.name}</span></span>
+                    <span className="mt-0.5 block truncate text-[12px] text-muted">{d.kind_label}</span>
+                    <span className="mt-1 grid grid-cols-3 gap-1 text-[11.5px]">
                       <span><span className="block text-faint">CRS</span><span className="block truncate text-fg-2">{d.meta.crs ? `EPSG:${d.meta.crs.epsg}` : '—'}</span></span>
                       <span><span className="block text-faint">Resolution</span><span className="block truncate text-fg-2">{d.category === 'raster' ? fmtRes(d) : '—'}</span></span>
                       <span><span className="block text-faint">In area</span><span className="block truncate text-fg-2">{cover === null ? '—' : cover >= 0.999 ? 'Full' : cover > 0 ? `~${Math.round(cover * 100)} %` : 'None'}</span></span>
                     </span>
                   </span>
-                  <span className={cn('h-fit shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold', r.tone === 'ok' ? 'bg-success/12 text-success' : r.tone === 'warn' ? 'bg-warning/15 text-[#8F6413]' : r.tone === 'ref' ? 'bg-surface-2 text-muted ring-1 ring-line' : 'bg-critical/10 text-critical')} title={r.label}>{r.tone === 'bad' ? 'Unavailable' : r.label}</span>
+                  <span className={cn('h-fit shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-semibold', r.tone === 'ok' ? 'bg-success/12 text-success' : r.tone === 'warn' ? 'bg-warning/15 text-warning-fg' : r.tone === 'ref' ? 'bg-surface-2 text-muted ring-1 ring-line' : 'bg-critical/10 text-critical')} title={r.label}>{r.tone === 'bad' ? 'Unavailable' : r.label}</span>
                 </label>
               </li>);
           })}
         </ul>
-        {warnPartial && <p className="mt-2 flex gap-1.5 text-[11.5px] text-[#8F6413]"><LuTriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />Part of the area lies outside some rasters; those pixels will be NoData.</p>}
+        {warnPartial && <p className="mt-2 flex gap-1.5 text-[12.5px] text-warning-fg"><LuTriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />Part of the area lies outside some rasters; those pixels will be NoData.</p>}
       </Section>
 
       {chosenRasters.length > 1 && (
         <Section title="Spatial alignment" className="border-t border-line">
           <div className="grid grid-cols-2 gap-2">
-            <label className="col-span-2 text-[11.5px] text-muted">Reference grid (CRS and pixel grid)
+            <label className="col-span-2 text-[12.5px] text-muted">Reference grid (CRS and pixel grid)
               <select value={ref?.id} onChange={(e) => setAlignTo(e.target.value)} className={cn(sel, 'mt-1')}>{chosenRasters.map((d) => <option key={d.id} value={d.id}>{d.name} · {d.meta.crs?.name} · {fmtRes(d)}</option>)}</select></label>
-            <label className="text-[11.5px] text-muted">Resolution
+            <label className="text-[12.5px] text-muted">Resolution
               <select value={resolution} onChange={(e) => setResolution(e.target.value as any)} className={cn(sel, 'mt-1')}><option value="reference">Reference raster</option><option value="finest">Finest</option><option value="coarsest">Coarsest</option></select></label>
-            <label className="text-[11.5px] text-muted">Resampling
+            <label className="text-[12.5px] text-muted">Resampling
               <select value={resampling} onChange={(e) => setResampling(e.target.value as any)} className={cn(sel, 'mt-1')}><option value="nearest">Nearest (classes, masks)</option><option value="bilinear">Bilinear (continuous)</option></select></label>
           </div>
         </Section>
       )}
 
       <Section title="Optional index" className="border-t border-line">
-        {!multi.length ? <p className="text-[12px] text-muted">An index needs a selected raster with at least two bands.</p> : (
+        {!multi.length ? <p className="text-[13px] text-muted">An index needs a selected raster with at least two bands.</p> : (
           <>
             <label className="flex items-center gap-2.5">
-              <LuLeaf className="h-4 w-4 text-indigo" /><span className="flex-1"><span className="block text-[12.5px] font-medium text-fg">Normalised difference index</span><span className="block text-[11px] text-muted">(A − B) / (A + B), e.g. NDVI = (NIR − Red) / (NIR + Red)</span></span>
+              <LuLeaf className="h-4 w-4 text-indigo" /><span className="flex-1"><span className="block text-[13.5px] font-medium text-fg">Normalised difference index</span><span className="block text-[12px] text-muted">(A − B) / (A + B), e.g. NDVI = (NIR − Red) / (NIR + Red)</span></span>
               <Switch checked={idxOn} onChange={setIdxOn} label="Compute an index" />
             </label>
             {idxOn && idxDataset && (
               <div className="mt-2.5 grid grid-cols-2 gap-2 rounded-xl bg-surface-2 p-2.5 ring-1 ring-line">
-                <label className="col-span-2 text-[11.5px] text-muted">Raster
+                <label className="col-span-2 text-[12.5px] text-muted">Raster
                   <select value={idxDataset.id} onChange={(e) => { setIdxDs(e.target.value); setBandA(0); setBandB(0); }} className={cn(sel, 'mt-1')}>{multi.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.meta.bands} bands)</option>)}</select></label>
                 {([['Band A', bandA, setBandA], ['Band B', bandB, setBandB]] as const).map(([l, v, set]) => (
-                  <label key={l} className="text-[11.5px] text-muted">{l}
+                  <label key={l} className="text-[12.5px] text-muted">{l}
                     <select value={v} onChange={(e) => (set as any)(Number(e.target.value))} className={cn(sel, 'mt-1')}>
                       {Array.from({ length: idxDataset.meta.bands || 0 }, (_, i) => <option key={i} value={i + 1}>Band {i + 1}{idxDataset.meta.band_names?.[i] ? ` · ${idxDataset.meta.band_names[i]}` : ''}</option>)}
                     </select></label>))}
-                <label className="col-span-2 text-[11.5px] text-muted">Name
+                <label className="col-span-2 text-[12.5px] text-muted">Name
                   <input value={idxLabel} onChange={(e) => setIdxLabel(e.target.value)} maxLength={60} placeholder="e.g. NDVI" className={cn(sel, 'mt-1 px-2.5')} /></label>
-                {bandA === bandB && <p className="col-span-2 text-[11px] text-critical">Choose two different bands.</p>}
-                <p className="col-span-2 flex gap-1.5 text-[11px] text-muted"><LuInfo className="mt-0.5 h-3 w-3 shrink-0" />Band meanings are not assumed: pick the bands that hold the wavelengths you need.</p>
+                {bandA === bandB && <p className="col-span-2 text-[12px] text-critical">Choose two different bands.</p>}
+                <p className="col-span-2 flex gap-1.5 text-[12px] text-muted"><LuInfo className="mt-0.5 h-3 w-3 shrink-0" />Band meanings are not assumed: pick the bands that hold the wavelengths you need.</p>
               </div>)}
           </>)}
       </Section>
 
       {!!notes.length && (
         <Section title="Compatibility" className="border-t border-line">
-          <ul className="space-y-1">{notes.map((n, i) => <li key={i} className="flex gap-1.5 text-[11.5px] leading-snug text-fg-2"><LuCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />{n}</li>)}</ul>
+          <ul className="space-y-1">{notes.map((n, i) => <li key={i} className="flex gap-1.5 text-[12.5px] leading-snug text-fg-2"><LuCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />{n}</li>)}</ul>
         </Section>)}
 
       <Footer onBack={() => go('aoi')}>

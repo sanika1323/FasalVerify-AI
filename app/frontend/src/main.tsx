@@ -76,7 +76,7 @@ function App() {
   const user = app.use((s) => s.user);
   const { path } = useLocation();
   const can = useCan();
-  useEffect(() => onUnauthenticated(() => { if (app.get().user) { app.set({ user: null, sessionNotice: 'Your session expired. Please sign in again.' }); navigate('/login', { replace: true }); } }), []);
+  useEffect(() => { const off = onUnauthenticated(() => { if (app.get().user) { app.set({ user: null, sessionNotice: 'Your session expired. Please sign in again.' }); navigate('/login', { replace: true }); } }); return () => { off(); }; }, []);
   useEffect(() => {
     if (!booted) return;
     if (!user && !PUBLIC.includes(path)) navigate('/login', { replace: true });

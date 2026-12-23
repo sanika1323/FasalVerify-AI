@@ -25,12 +25,28 @@ export const app = createStore<AppState>({
 export const can = (perm: string) => !perm || !!app.get().user?.permissions.includes(perm);
 export const useCan = () => { const u = app.use((s) => s.user); return (p: string) => !p || !!u?.permissions.includes(p); };
 
+export const resolveTheme = (theme: AppState['theme']): 'light' | 'dark' =>
+  theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+
+/** Theme that is actually on screen; listeners (map, charts) re-style when it changes. */
+export const resolvedTheme = createStore<{ mode: 'light' | 'dark' }>({ mode: (document.documentElement.getAttribute('data-theme') as any) === 'dark' ? 'dark' : 'light' });
+
 export function applyTheme(theme: AppState['theme']) {
-  const resolved = theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
-  document.documentElement.setAttribute('data-theme', resolved);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', resolved === 'light' ? '#F4F7FB' : '#17191F');
-  localStorage.setItem('fv.theme', theme);
+  const resolved = resolveTheme(theme);
+  const root = document.documentElement;
+  if (root.getAttribute('data-theme') !== resolved) {
+    // Switch without every transition animating at once (no colour "flash" across the page).
+    root.classList.add('fv-theme-switching');
+    root.setAttribute('data-theme', resolved);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('fv-theme-switching')));
+  }
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', resolved === 'light' ? '#F5F7FA' : '#0B1220');
+  try { localStorage.setItem('fv.theme', theme); } catch { /* private mode */ }
+  resolvedTheme.set({ mode: resolved });
 }
+try {
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (app.get().theme === 'system') applyTheme('system'); });
+} catch { /* old browsers */ }
 
 export function applyReducedMotion(on: boolean) {
   if (on) document.documentElement.setAttribute('data-reduced-motion', '1'); else document.documentElement.removeAttribute('data-reduced-motion');
@@ -52,7 +68,9 @@ export function acceptSession(res: { csrf_token: string; user: User }) {
   setCsrf(res.csrf_token);
   const prefs = res.user.preferences || {};
   const current = app.get().seasons.find((s) => s.is_current)?.code || '';
-  const theme = (prefs.theme as any) || app.get().theme;
+  // This device's choice wins (it is applied before first paint); the account preference fills in on a new device.
+  const local = (() => { try { return localStorage.getItem('fv.theme'); } catch { return null; } })();
+  const theme = ((local || prefs.theme) as any) || app.get().theme;
   app.set({ user: res.user, season: prefs.season || current, theme, lang: prefs.language || app.get().lang, sessionNotice: undefined });
   applyTheme(theme);
   applyReducedMotion(!!prefs.reduced_motion);

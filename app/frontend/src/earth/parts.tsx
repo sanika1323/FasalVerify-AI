@@ -83,10 +83,10 @@ export function PlaceSearch({ onPick, level, within, placeholder = 'Search a cou
   return (
     <div ref={box} className={cn('relative', className)}>
       <div className="relative">
-        <LuSearch className={cn('pointer-events-none absolute left-3.5 text-hud/55', compact ? 'top-3 h-4 w-4' : 'top-3.5 h-[18px] w-[18px]')} />
+        <LuSearch className={cn('pointer-events-none absolute left-3.5 z-[1] text-hud/55', compact ? 'top-3 h-4 w-4' : 'top-3.5 h-[18px] w-[18px]')} />
         <input value={q} autoFocus={autoFocus} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key}
           placeholder={placeholder} aria-label="Search places" role="combobox" aria-expanded={open} aria-autocomplete="list"
-          className={cn(inputCls, 'pl-10 pr-10', compact ? 'h-10 text-[14.5px]' : 'h-12 bg-panel/[0.9] backdrop-blur-xl')} />
+          className={cn(inputCls, 'pl-10 pr-10', compact ? 'h-10 text-[14.5px]' : 'fv-earth-glass h-12 backdrop-blur-xl')} />
         {busy ? <Spinner className="absolute right-3.5 top-3.5 h-4 w-4 text-hud/60" /> : q && <button onClick={() => setQ('')} aria-label="Clear search" className="absolute right-3 top-3 rounded p-0.5 text-hud/55 hover:text-hud"><LuX className="h-4 w-4" /></button>}
       </div>
       {open && (list.length > 0 || err || (q.trim().length >= 2 && !busy)) && (
