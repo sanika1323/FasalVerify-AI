@@ -1,69 +1,42 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { LuEye, LuEyeOff, LuShieldCheck, LuArrowRight, LuArrowLeft, LuKeyRound, LuCircleAlert, LuCircleCheck, LuBuilding2, LuLock, LuMail } from 'react-icons/lu';
+import { LuEye, LuEyeOff, LuShieldCheck, LuArrowLeft, LuKeyRound, LuCircleAlert, LuCircleCheck, LuBuilding2, LuLock, LuMail } from 'react-icons/lu';
 import { api, ApiError, cn, navigate, useLocation } from '../lib/core';
 import { acceptSession, app, loadReference } from '../lib/app';
 import { Button, Checkbox, Field, Input, Spinner } from '../components/ui';
 import { LogoMark } from '../shell/AppShell';
-import CinematicScene from './CinematicScene';
+import FieldScene from './FieldScene';
 
-// ------------------------------------------------------------------ cinematic layout shared by every sign-in screen
-const WORD = 'FasalVerify';
+// ------------------------------------------------------------------ layout shared by every sign-in screen
+function Brand({ className }: { className?: string }) {
+  return (
+    <div className={cn('flex items-center gap-3.5', className)}>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white shadow-[0_4px_14px_-6px_rgba(18,48,74,.45)]"><LogoMark className="h-10 w-10" /></span>
+      <span className="text-[22px] font-semibold tracking-[-0.01em] text-white">FasalVerify <span className="text-[#FFD08F]">AI</span></span>
+    </div>
+  );
+}
 
 function Hero() {
   return (
-    <div className="flex h-full flex-col justify-center p-8 xl:p-14">
-      <div className="max-w-[740px] pb-[4vh]">
-        <div className="fv-reveal mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[.22em] text-white fv-chip" style={{ animationDelay: '1.7s' }}>
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_#37C9E8]" />Agricultural Intelligence Platform
-        </div>
-        <div className="flex items-center gap-5">
-          <div className="fv-logo-in shrink-0" style={{ animationDelay: '1.6s' }}>
-            <div className="fv-float grid h-[92px] w-[92px] place-items-center rounded-[28px] bg-white/95 shadow-[0_20px_60px_-12px_rgba(255,180,80,.75),0_0_0_6px_rgba(255,255,255,.18)] xl:h-[112px] xl:w-[112px]">
-              <LogoMark className="h-[76px] w-[76px] xl:h-[94px] xl:w-[94px]" />
-            </div>
-          </div>
-          <h1 className="fv-wordmark fv-shine text-[clamp(44px,4.7vw,92px)] leading-[0.95]" aria-label="FasalVerify AI" style={{ perspective: '600px' }}>
-            <span className="whitespace-nowrap">{WORD.split('').map((ch, i) => <span key={i} className="fv-letter" style={{ animationDelay: `${1.75 + i * 0.055}s` }}><span className="fv-hero-word">{ch}</span></span>)}</span>{' '}
-            <span className="fv-letter" style={{ animationDelay: `${1.75 + WORD.length * 0.055 + 0.1}s` }}><span className="fv-ai fv-ai-glow">AI</span></span>
-          </h1>
-        </div>
-        <p className="fv-reveal mt-6 text-balance text-[clamp(20px,2vw,28px)] font-semibold leading-tight tracking-[-0.01em] text-white [font-family:var(--font-display)] [text-shadow:0_2px_18px_rgba(0,0,10,.6)]" style={{ animationDelay: '2.5s' }}>
-          Where Satellite Intelligence <span className="text-[#FFE3A3]">Meets Ground Reality.</span>
-        </p>
-        <p className="fv-reveal mt-4 max-w-[580px] text-[17px] leading-[1.65] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,10,.7)]" style={{ animationDelay: '2.7s' }}>
-          Radar-first crop intelligence that checks Digital Crop Survey records against Sentinel-1 and Sentinel-2 observations — with every final decision made by an authorised officer.
-        </p>
-        <div className="fv-reveal mt-7 flex flex-wrap gap-2.5" style={{ animationDelay: '2.9s' }}>
-          {[['Sentinel-1 · Sentinel-2', 'SAR + optical fusion'], ['Parcel-level', 'evidence & confidence'], ['Human-in-the-loop', 'audited decisions']].map(([a, b]) => (
-            <div key={a} className="fv-chip rounded-xl px-4 py-3 text-[13.5px] text-white"><div className="font-semibold">{a}</div><div className="text-white/70">{b}</div></div>))}
-        </div>
+    <div className="flex h-full flex-col p-10 xl:p-14">
+      <Brand />
+      <div className="mt-[8vh] max-w-[620px]">
+        <h1 className="text-balance text-[clamp(32px,3.3vw,52px)] font-semibold leading-[1.12] tracking-[-0.025em] text-white">Where satellite intelligence meets ground reality.</h1>
+        <p className="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-white">Check crop survey records against satellite images. Officers make every final decision.</p>
       </div>
     </div>
   );
 }
 
-let introPlayed = false; // the opening sequence plays once per visit, not on every auth screen change
-
 function AuthLayout({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
-  const [skip] = useState(() => introPlayed);
-  useEffect(() => { introPlayed = true; }, []);
   return (
-    <div className={cn('relative min-h-dvh overflow-x-hidden lg:h-dvh lg:overflow-hidden', skip && 'fv-skip-intro')}>
-      <CinematicScene instant={skip} />
-      {!skip && <><div className="fv-fade-black" aria-hidden /><div className="fv-letterbox top" aria-hidden /><div className="fv-letterbox bottom" aria-hidden /></>}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(2,4,18,.62)_0%,rgba(2,4,18,.35)_40%,transparent_62%)] max-lg:bg-[linear-gradient(180deg,rgba(2,4,18,.4),rgba(2,4,18,.15)_40%,rgba(2,4,18,.45))]" aria-hidden />
+    <div className="fv-auth relative min-h-dvh overflow-x-hidden lg:h-dvh lg:overflow-hidden">
+      <FieldScene />
       <div className="relative z-10 grid min-h-dvh lg:h-dvh lg:grid-cols-[1.3fr_minmax(440px,1fr)]">
         <div className="hidden lg:block"><Hero /></div>
-        <div className="fv-noscroll flex min-h-dvh flex-col items-center justify-center px-4 py-8 sm:px-8 lg:h-dvh lg:min-h-0 lg:overflow-y-auto">
-          <div className="fv-reveal mb-6 flex flex-col items-center text-center lg:hidden" style={{ animationDelay: '1.4s' }}>
-            <div className="fv-float grid h-20 w-20 place-items-center rounded-3xl bg-white/95 shadow-[0_16px_50px_-10px_rgba(255,180,80,.8)]"><LogoMark className="h-16 w-16" /></div>
-            <h1 className="fv-wordmark fv-shine mt-4 text-[40px] leading-none"><span className="fv-hero-word">FasalVerify</span> <span className="fv-ai">AI</span></h1>
-            <p className="mt-2 text-[14px] font-semibold text-white [text-shadow:0_1px_10px_rgba(0,0,10,.7)]">Where Satellite Intelligence Meets Ground Reality.</p>
-          </div>
-          <div className={cn('fv-card-in fv-auth-card w-full rounded-[22px] p-7 sm:p-9', wide ? 'max-w-[480px]' : 'max-w-[440px]')} style={{ animationDelay: '2.1s' }}>{children}</div>
-          <p className="fv-reveal mt-5 max-w-[440px] text-center text-[11px] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,10,.7)]" style={{ animationDelay: '2.6s' }}>
-            Protected by two-step verification, session controls and a tamper-evident audit trail.
-          </p>
+        <div className="fv-noscroll flex min-h-dvh flex-col items-center justify-center px-4 py-8 sm:px-8 lg:h-dvh lg:min-h-0 lg:overflow-y-auto" style={{ justifyContent: 'safe center' }}>
+          <Brand className="mb-7 lg:hidden" />
+          <div className={cn('fv-auth-card w-full rounded-2xl p-7 sm:p-9', wide ? 'max-w-[480px]' : 'max-w-[430px]', 'shrink-0')}>{children}</div>
         </div>
       </div>
     </div>
@@ -105,8 +78,11 @@ export function LoginPage() {
   const [err, setErr] = useState<string | null>(null);
   const [challenge, setChallenge] = useState<string | null>(null);
   const [code, setCode] = useState('');
-  const [sso, setSso] = useState<string | null>(null);
+  const [ssoUrl, setSsoUrl] = useState<string | null>(null);
   const [fieldErr, setFieldErr] = useState<{ email?: string; password?: string }>({});
+
+  // Offer single sign-on only when this deployment has it set up.
+  useEffect(() => { api('/auth/sso').then((r) => { if (r?.configured) setSsoUrl(r.authorize_url); }).catch(() => {}); }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -151,7 +127,7 @@ export function LoginPage() {
     <AuthLayout>
       <AuthTabs active="login" />
       <form onSubmit={submit} className="space-y-5" noValidate>
-        <div><h2 className="fv-wordmark text-[26px] font-bold">Welcome back</h2><p className="mt-1 text-[13px] text-muted">Sign in with your email and password to continue.</p></div>
+        <div><h2 className="text-[24px] font-semibold tracking-[-0.02em]">Sign in</h2><p className="mt-1.5 text-[14px] text-muted">Use your FasalVerify AI account.</p></div>
         {notice && <Alert tone="info">{notice}</Alert>}
         {err && <Alert>{err}</Alert>}
         <Field label="Email" htmlFor="email" error={fieldErr.email}><Input id="email" type="email" autoComplete="username" autoFocus value={email} invalid={!!fieldErr.email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="h-11" /></Field>
@@ -160,10 +136,11 @@ export function LoginPage() {
             <button type="button" onClick={() => setShow(!show)} className="absolute right-2 top-2.5 rounded p-1 text-muted hover:text-fg" aria-label={show ? 'Hide password' : 'Show password'}>{show ? <LuEyeOff className="h-4 w-4" /> : <LuEye className="h-4 w-4" />}</button></div>
         </Field>
         <Checkbox checked={remember} onChange={setRemember} label={<span className="text-[12.5px] text-fg-2">Remember this device for 30 days</span>} />
-        <Button type="submit" variant="primary" size="lg" className="h-11 w-full text-[14px] shadow-[0_10px_30px_-10px_rgba(101,88,245,.8)]" loading={busy}>Sign in<LuArrowRight className="h-4 w-4" /></Button>
-        <div className="flex items-center gap-3 text-[11px] uppercase tracking-[.1em] text-faint"><div className="h-px flex-1 bg-line" />or<div className="h-px flex-1 bg-line" /></div>
-        <Button type="button" variant="outline" size="lg" className="w-full" onClick={async () => { const r = await api('/auth/sso').catch(() => null); if (r?.configured) location.href = r.authorize_url; else setSso(r?.message || 'Single sign-on is unavailable.'); }}><LuBuilding2 className="h-4 w-4" />Continue with institutional SSO</Button>
-        {sso && <Alert tone="info">{sso}</Alert>}
+        <Button type="submit" variant="primary" size="lg" className="h-11 w-full text-[14px]" loading={busy}>Sign in</Button>
+        {ssoUrl && <>
+          <div className="flex items-center gap-3 text-[12px] text-muted"><div className="h-px flex-1 bg-line" />or<div className="h-px flex-1 bg-line" /></div>
+          <Button type="button" variant="outline" size="lg" className="w-full" onClick={() => { location.href = ssoUrl; }}><LuBuilding2 className="h-4 w-4" />Continue with institutional SSO</Button>
+        </>}
         {allowSignup && <p className="text-center text-[12.5px] text-muted">New to FasalVerify AI? <button type="button" onClick={() => navigate('/signup')} className="font-semibold text-indigo hover:underline">Create an account</button></p>}
       </form>
     </AuthLayout>
@@ -287,7 +264,7 @@ export function SignupPage() {
   if (!allow) return (
     <AuthLayout>
       <div className="space-y-5">
-        <div><h2 className="fv-wordmark text-[24px] font-bold">Sign-up is closed</h2><p className="mt-1 text-[13px] text-muted">This deployment only accepts accounts created by an administrator. Ask your department for an invitation.</p></div>
+        <div><h2 className="text-[24px] font-semibold tracking-[-0.02em]">Sign-up is closed</h2><p className="mt-1 text-[13px] text-muted">This deployment only accepts accounts created by an administrator. Ask your department for an invitation.</p></div>
         <Button variant="primary" size="lg" className="w-full" onClick={() => navigate('/login')}>Back to sign in</Button>
       </div>
     </AuthLayout>
@@ -297,7 +274,7 @@ export function SignupPage() {
     <AuthLayout wide>
       <AuthTabs active="signup" />
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <div><h2 className="fv-wordmark text-[26px] font-bold">Create your account</h2><p className="mt-1 text-[13px] text-muted">Any email address works, including Gmail or Outlook.</p></div>
+        <div><h2 className="text-[24px] font-semibold tracking-[-0.02em]">Create your account</h2><p className="mt-1 text-[13px] text-muted">Any email address works, including Gmail or Outlook.</p></div>
         {err && <Alert>{err}</Alert>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Full name" error={fe.full_name}><Input autoFocus autoComplete="name" value={f.full_name} invalid={!!fe.full_name} onChange={set('full_name')} placeholder="Sanika Satpute" className="h-11" /></Field>
@@ -314,7 +291,7 @@ export function SignupPage() {
           <Checkbox checked={terms} onChange={setTerms} label={<span className="text-[12.5px] text-fg-2">I understand this account starts with <b>read-only access</b>, and that my activity is recorded in the audit trail.</span>} />
           {fe.accept_terms && <p className="mt-1 text-[12px] text-critical">{fe.accept_terms}</p>}
         </div>
-        <Button type="submit" variant="primary" size="lg" className="h-11 w-full text-[14px] shadow-[0_10px_30px_-10px_rgba(101,88,245,.8)]" loading={busy}>Create account<LuArrowRight className="h-4 w-4" /></Button>
+        <Button type="submit" variant="primary" size="lg" className="h-11 w-full text-[14px]" loading={busy}>Create account</Button>
         <p className="text-center text-[12.5px] text-muted">Already have an account? <button type="button" onClick={() => navigate('/login')} className="font-semibold text-indigo hover:underline">Sign in</button></p>
         
       </form>
