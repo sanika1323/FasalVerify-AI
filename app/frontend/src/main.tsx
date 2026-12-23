@@ -9,6 +9,7 @@ import { AppShell } from './shell/AppShell';
 import { Button, ConfirmHost, EmptyState, PageHeader, Spinner, Toaster } from './components/ui';
 import { AcceptInvitePage, ForgotPage, LoginPage, ResetPage, SignupPage } from './pages/Auth';
 import EarthExplorer from './earth/EarthExplorer';
+import Welcome, { introSeen } from './studio/Intro';
 import { PlatformShell } from './platform/Shell';
 import OverviewPage from './platform/pages/Overview';
 import ProjectsPage from './platform/pages/Projects';
@@ -80,7 +81,7 @@ function App() {
   useEffect(() => {
     if (!booted) return;
     if (!user && !PUBLIC.includes(path)) navigate('/login', { replace: true });
-    else if (user && ['/', '/login', '/signup', '/onboarding', '/dashboard'].includes(path)) navigate('/overview', { replace: true });
+    else if (user && ['/', '/login', '/signup', '/onboarding', '/dashboard'].includes(path)) navigate(introSeen() ? '/overview' : '/welcome', { replace: true });
   }, [booted, user, path]);
   if (!booted) return <div className="grid h-screen place-items-center text-muted"><Spinner className="h-5 w-5" /></div>;
   if (path === '/signup') return <SignupPage />;
@@ -89,6 +90,7 @@ function App() {
   if (path === '/accept-invite') return <AcceptInvitePage />;
   if (!user) return <LoginPage />;
   if (path === '/map') return <PlatformShell bleed><MapPage /></PlatformShell>;
+  if (path === '/welcome' && user) return <Welcome />;
   if (path === '/earth') return <PlatformShell bleed><EarthExplorer /></PlatformShell>;
   const nav = findNav(path);
   const pnav = findPNav(path);
